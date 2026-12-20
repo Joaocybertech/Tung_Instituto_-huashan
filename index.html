@@ -1,0 +1,3567 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Tung &amp; Equilíbrio Studio — Instituto Huashan de Artes Taoístas</title>
+<meta name="theme-color" content="#fbf8f3">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Aplicativo clínico mobile-first de Acupuntura de Mestre Tung (Dǒng Shì Qí Xué): Atlas Anatômico Interativo, Prontuário de Protocolos, Filtros Cruzados e Calculadora dos 5 Sistemas — Instituto Huashan.">
+<link rel="icon" type="image/x-icon" href="instituto_huashan.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f4efe6;
+    --surface: #fcfaf6;
+    --surface-elev: #ffffff;
+    --card: #f5efe4;
+    --border: #e3dacb;
+    --border-strong: #cfc2ad;
+    --text: #1f1a16;
+    --muted: #695e52;
+    --accent: #b83b28;
+    --accent-dark: #8f2919;
+    --accent-soft: #fcefed;
+    --gold: #9a6d14;
+    --gold-soft: #fdf5e4;
+    --wood: #216e29;
+    --fire: #b8251e;
+    --earth: #8c5d19;
+    --metal: #455a64;
+    --water: #14539e;
+    --font-scale: 1;
+    --radius-lg: 18px;
+    --radius-md: 13px;
+    --radius-sm: 9px;
+    --shadow-sm: 0 2px 8px rgba(31, 26, 22, 0.05);
+    --shadow-md: 0 8px 24px rgba(31, 26, 22, 0.09);
+    --shadow-sheet: 0 -10px 40px rgba(24, 19, 15, 0.24);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    font-size: calc(15.5px * var(--font-scale));
+    scroll-behavior: smooth;
+    background: var(--bg);
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.48;
+    overflow-x: hidden;
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+
+  /* Previne zoom forçado no iOS ao tocar em campos de busca/select */
+  input, select, textarea, button {
+    font-family: inherit;
+  }
+  @media (max-width: 959px) {
+    input[type="search"], input[type="text"], select {
+      font-size: 16px !important;
+    }
+  }
+
+  .hidden { display: none !important; }
+
+  /* ==================== LAYOUT SHELL (MOBILE APP -> DESKTOP SIDEBAR) ==================== */
+  .app-layout {
+    display: flex;
+    min-height: 100dvh;
+    width: 100%;
+  }
+
+  /* Rail Lateral Desktop (visível apenas >= 960px) */
+  .desk-rail {
+    display: none;
+  }
+
+  .app-main-col {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
+  }
+
+  /* ==================== TOP APP BAR & BUSCA STICKY ==================== */
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 800;
+    background: rgba(252, 250, 246, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: max(8px, env(safe-area-inset-top)) 14px 10px;
+  }
+
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .topbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand-mini {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    min-width: 0;
+  }
+
+  .brand-seal-icon {
+    width: 30px;
+    height: 38px;
+    flex-shrink: 0;
+  }
+
+  .brand-titles {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .brand-title-main {
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 700;
+    font-size: 1.04rem;
+    color: var(--text);
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-title-sub {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .icon-pill-btn {
+    height: 36px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-elev);
+    color: var(--text);
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .icon-pill-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .icon-pill-btn:active {
+    transform: scale(0.96);
+  }
+
+  /* Linha de Busca Unificada + Botão de Filtros */
+  .search-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+  }
+
+  .search-input-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-ico {
+    position: absolute;
+    left: 12px;
+    font-size: 0.92rem;
+    pointer-events: none;
+    opacity: 0.65;
+  }
+
+  .search-input {
+    width: 100%;
+    height: 44px;
+    padding: 0 38px 0 36px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface-elev);
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .search-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(184, 59, 40, 0.12);
+  }
+
+  .search-clear-btn {
+    position: absolute;
+    right: 7px;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    border: none;
+    background: var(--card);
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .search-clear-btn:hover {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .filter-trigger-btn {
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface-elev);
+    color: var(--text);
+    font-size: 0.84rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .filter-trigger-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .filter-trigger-btn.has-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .filter-count-dot {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .filter-trigger-btn.has-active .filter-count-dot {
+    background: rgba(255,255,255,0.25);
+    color: #fff;
+  }
+
+  /* Dropdown de Sugestões Instantâneas */
+  .omni-dropdown {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    z-index: 950;
+    background: var(--surface-elev);
+    border: 1.5px solid var(--accent);
+    border-radius: 15px;
+    box-shadow: 0 16px 40px rgba(24, 19, 15, 0.22);
+    max-height: min(62dvh, 420px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 6px;
+  }
+  .omni-hdr {
+    font-size: 0.69rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    padding: 8px 10px 4px;
+  }
+  .omni-row {
+    padding: 10px 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.86rem;
+    min-height: 44px;
+    border-bottom: 1px solid #f3ede3;
+  }
+  .omni-row:last-child { border-bottom: none; }
+  .omni-row:hover, .omni-row.kbd-active {
+    background: var(--accent-soft);
+  }
+  mark.hl {
+    background: #ffe099;
+    color: #1f1a16;
+    padding: 0 3px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+
+  /* Carrossel Horizontal de Filtros Ativos (Some quando vazio!) */
+  .active-filters-strip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-top: 2px;
+  }
+  .active-filters-strip::-webkit-scrollbar { display: none; }
+  .active-pill {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+  }
+  .active-pill.clear-all {
+    background: #2b231d;
+  }
+  .active-kpi {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--muted);
+    padding-right: 4px;
+  }
+
+  /* ==================== CONTEÚDO PRINCIPAL (VIEWS) ==================== */
+  .view-container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 12px 28px;
+  }
+
+  /* Trilhos horizontais deslizáveis (Chips de Zonas / Categorias / Sub-abas) */
+  .h-scroll-strip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding: 2px 1px 6px;
+  }
+  .h-scroll-strip::-webkit-scrollbar { display: none; }
+
+  .pill-tab {
+    flex-shrink: 0;
+    height: 36px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-elev);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.14s;
+    white-space: nowrap;
+  }
+  .pill-tab:hover {
+    border-color: var(--accent);
+  }
+  .pill-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(184, 59, 40, 0.22);
+  }
+  .pill-tab.has-hit:not(.active) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .pill-badge {
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--muted);
+  }
+  .pill-tab.active .pill-badge {
+    background: rgba(255,255,255,0.24);
+    color: #fff;
+  }
+
+  /* Segmented Control estilo iOS */
+  .seg-control {
+    display: flex;
+    background: #e9e1d3;
+    padding: 3px;
+    border-radius: 12px;
+    gap: 3px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .seg-control::-webkit-scrollbar { display: none; }
+  .seg-btn {
+    flex: 1 1 auto;
+    min-height: 36px;
+    padding: 6px 11px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.79rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.14s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .seg-btn.active {
+    background: var(--surface-elev);
+    color: var(--accent);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+
+  /* ==================== ABA 1: ATLAS ANATÔMICO MOBILE-FIRST ==================== */
+  .atlas-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 4px;
+  }
+
+  .atlas-stage-card {
+    background: var(--surface-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 12px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  /* Seletor de Sub-prancha (Ex: Palmar | Dorsal) + Setas */
+  .plate-subbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .plate-step-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    color: var(--text);
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .plate-step-btn:active { background: var(--accent); color: #fff; }
+
+  .plate-title-btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.81rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .plate-title-btn span.t-txt {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .subplate-variants {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .subplate-chip {
+    padding: 5px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .subplate-chip.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Palco Vetorial Interativo com Controles Flutuantes */
+  .svg-viewport-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    aspect-ratio: 192 / 196;
+    background: #fffdf9;
+    border: 1px solid #ebe2d3;
+    border-radius: 14px;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+  }
+  .svg-viewport-wrap.panning { cursor: grabbing; }
+  .svg-panzoom-inner {
+    width: 100%;
+    height: 100%;
+    transform-origin: 0 0;
+    will-change: transform;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .svg-panzoom-inner svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .floating-zoom-dock {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    background: rgba(255, 253, 249, 0.92);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 3px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  }
+  .fz-btn {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .fz-btn:hover { background: var(--card); }
+  .fz-pct {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--accent);
+    padding: 0 4px;
+    cursor: pointer;
+  }
+
+  .svg-pt-dot { cursor: pointer; transition: opacity 0.15s, fill 0.15s; }
+  .svg-pt-hit { cursor: pointer; fill: transparent; pointer-events: all; }
+  .svg-pt-dot.dimmed { opacity: 0.16; }
+  @keyframes pulseTung {
+    0% { stroke-width: 2px; stroke-opacity: 0.95; }
+    70% { stroke-width: 9px; stroke-opacity: 0; }
+    100% { stroke-width: 2px; stroke-opacity: 0; }
+  }
+  .svg-pt-active { fill: #c21d08 !important; stroke: #c21d08; animation: pulseTung 1.6s infinite; }
+
+  /* Pílulas de Acesso Direto aos Pontos da Prancha */
+  .plate-pts-quickbar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 2px 2px;
+  }
+  .plate-pts-quickbar::-webkit-scrollbar { display: none; }
+
+  /* ==================== CARTÕES CLÍNICOS ENXUTOS (PROGRESSIVE DISCLOSURE) ==================== */
+  .section-hdr-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 4px 2px 8px;
+  }
+  .section-hdr-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0;
+  }
+
+  .clean-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .pt-row-card {
+    background: var(--surface-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 13px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: border-color 0.14s, transform 0.12s;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .pt-row-card:hover {
+    border-color: var(--accent);
+  }
+  .pt-row-card:active {
+    transform: scale(0.992);
+    background: #fffaf7;
+  }
+  .pt-row-card.highlighted {
+    border: 1.5px solid var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .pt-row-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .pt-code-badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #eccbc4;
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 2px 8px;
+    border-radius: 7px;
+    margin-right: 6px;
+  }
+  .pt-title-txt {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+  .pt-sub-txt {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .pt-ind-clamp {
+    font-size: 0.83rem;
+    color: var(--text);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .pt-loc-clamp {
+    font-size: 0.77rem;
+    color: var(--muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .meta-tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+  .tag-pill {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.71rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .tag-pill.tap-tag { cursor: pointer; }
+  .tag-pill.tap-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .pt-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    min-height: 32px;
+    border-radius: 8px;
+    font-size: 0.79rem;
+    font-weight: 700;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .pt-chip:hover, .pt-chip:active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  /* ==================== ABA 2: PRONTUÁRIO DE PROTOCOLOS (2 NÍVEIS LIMPOS NO MOBILE) ==================== */
+  .proto-master-detail {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  .proto-dir-item {
+    background: var(--surface-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 13px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.13s;
+  }
+  .proto-dir-item:hover { border-color: var(--accent); }
+  .proto-dir-item.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .proto-dir-cat {
+    font-size: 0.69rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .proto-dir-name {
+    font-weight: 800;
+    font-size: 0.94rem;
+    color: var(--text);
+  }
+  .proto-dir-sum {
+    font-size: 0.77rem;
+    color: var(--muted);
+    margin-top: 3px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .back-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-elev);
+    color: var(--text);
+    font-weight: 800;
+    font-size: 0.82rem;
+    cursor: pointer;
+    margin-bottom: 10px;
+  }
+  .back-nav-btn:active { background: var(--card); }
+
+  .rx-card {
+    background: var(--surface-elev);
+    border: 1px solid var(--border);
+    border-left: 4.5px solid var(--accent);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .rx-card.bleed { border-left-color: #8f1d17; background: #fff9f8; }
+  .rx-card.alt { border-left-color: var(--water); }
+
+  .rx-tier-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .rx-card.alt .rx-tier-badge { background: #edf4fc; color: var(--water); }
+  .rx-card.bleed .rx-tier-badge { background: #fde8e8; color: #8f1d17; }
+
+  /* Galeria Multi-Prancha Horizontal Limpa nos Protocolos & Dào Mǎ */
+  .rx-maps-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 1px;
+  }
+  .rx-maps-strip::-webkit-scrollbar { display: none; }
+  .mini-map-card {
+    flex-shrink: 0;
+    width: 124px;
+    background: #fffdf9;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: border-color 0.14s;
+  }
+  .mini-map-card:hover { border-color: var(--accent); }
+  .mini-map-card svg { width: 100%; height: 96px; display: block; }
+  .mini-map-hdr {
+    font-size: 0.64rem;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 5px;
+    padding: 2px 6px;
+    width: 100%;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mini-map-ftr {
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ==================== ABA 4: EQUILÍBRIO & 5 SISTEMAS ==================== */
+  .ch-grid-compact {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin: 10px 0;
+  }
+  .ch-btn {
+    padding: 9px 8px;
+    border-radius: 11px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-elev);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    text-align: left;
+    transition: all 0.12s;
+  }
+  .ch-btn.sel {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 0 0 2px rgba(184, 59, 40, 0.14);
+  }
+  .el-Madeira { color: var(--wood); }
+  .el-Fogo { color: var(--fire); }
+  .el-Terra { color: var(--earth); }
+  .el-Metal { color: var(--metal); }
+  .el-Agua { color: var(--water); }
+
+  .quad-select-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .quad-select {
+    width: 100%;
+    height: 40px;
+    padding: 0 9px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-elev);
+    color: var(--text);
+    font-weight: 600;
+  }
+  .matrix-box {
+    display: grid;
+    grid-template-columns: 1fr 94px 1fr;
+    align-items: center;
+    gap: 7px;
+    text-align: center;
+    background: var(--surface);
+    padding: 9px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .matrix-center-img { grid-row: span 2; display: flex; align-items: center; justify-content: center; }
+  .matrix-center-img img { width: 86px; height: auto; border-radius: 6px; }
+  .matrix-ch {
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 7px 4px;
+    border-radius: 8px;
+    background: var(--surface-elev);
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+
+  /* ==================== BOTTOM TAB BAR NATIVA (MOBILE & TABLET < 960px) ==================== */
+  .bottom-tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 850;
+    background: rgba(252, 250, 246, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border-strong);
+    padding: 4px 8px calc(5px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    box-shadow: 0 -4px 18px rgba(31, 26, 22, 0.07);
+  }
+
+  .tabbar-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    border-radius: 12px;
+    padding: 5px 2px;
+    min-height: 50px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    position: relative;
+    transition: background 0.14s, color 0.14s;
+  }
+  .tabbar-btn .t-ico { font-size: 1.2rem; line-height: 1; }
+  .tabbar-btn .t-lbl { font-size: 0.69rem; font-weight: 800; letter-spacing: 0.1px; }
+  .tabbar-btn.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .tabbar-cnt {
+    position: absolute;
+    top: 3px;
+    right: calc(50% - 26px);
+    font-size: 0.59rem;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .tabbar-btn.active .tabbar-cnt {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* ==================== BOTTOM SHEETS UNIFICADOS (FILTROS, FICHA DE PONTO, TEORIA ⓘ, INFO) ==================== */
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(24, 19, 15, 0.5);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .sheet-panel {
+    width: 100%;
+    max-width: 680px;
+    max-height: 88dvh;
+    background: var(--surface-elev);
+    border-radius: 22px 22px 0 0;
+    box-shadow: var(--shadow-sheet);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
+    animation: sheetUp 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes sheetUp {
+    from { transform: translateY(36px); opacity: 0.6; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .sheet-handle {
+    width: 38px;
+    height: 4px;
+    border-radius: 999px;
+    background: #d2c6b4;
+    margin: 9px auto 4px;
+    flex-shrink: 0;
+  }
+
+  .sheet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 16px 11px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .sheet-scroll-body {
+    padding: 14px 16px 18px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    flex: 1 1 auto;
+  }
+
+  .sheet-footer {
+    padding: 10px 16px 12px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    flex-shrink: 0;
+  }
+
+  .primary-btn {
+    width: 100%;
+    min-height: 46px;
+    border: none;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(184, 59, 40, 0.25);
+  }
+  .primary-btn:active { background: var(--accent-dark); transform: scale(0.99); }
+
+  /* Opções dentro do Bottom Sheet de Filtros */
+  .filter-concept-card {
+    background: var(--gold-soft);
+    border: 1px solid #e6cfa0;
+    border-radius: 11px;
+    padding: 9px 12px;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+  .filter-opt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .filter-opt-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+  }
+  .filter-opt-row:hover { border-color: var(--border-strong); }
+  .filter-opt-row.sel {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .filter-opt-row.zero { opacity: 0.42; }
+  .filter-opt-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .info-dot-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: 1px solid #dfb5ac;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.73rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .filter-opt-row.sel .info-dot-btn {
+    background: rgba(255,255,255,0.24);
+    border-color: rgba(255,255,255,0.55);
+    color: #fff;
+  }
+
+  /* ==================== ADAPTAÇÃO PROGRESSIVA PARA DESKTOP (>= 960px) ==================== */
+  @media (min-width: 960px) {
+    body {
+      padding-bottom: 0;
+    }
+    .bottom-tabbar {
+      display: none !important;
+    }
+    .brand-mini {
+      display: none !important;
+    }
+
+    .desk-rail {
+      display: flex;
+      flex-direction: column;
+      width: 256px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px;
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      justify-content: space-between;
+    }
+
+    .brand-logo-svg {
+      width: 100%;
+      max-width: 215px;
+      height: auto;
+      display: block;
+      color: var(--text);
+      margin: 0 auto 6px;
+    }
+
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 18px;
+    }
+
+    .rail-btn {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      transition: all 0.14s;
+    }
+    .rail-btn:hover {
+      background: var(--card);
+    }
+    .rail-btn.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(184, 59, 40, 0.22);
+    }
+    .rail-cnt {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.07);
+    }
+    .rail-btn.active .rail-cnt {
+      background: rgba(255,255,255,0.24);
+      color: #fff;
+    }
+
+    .rail-footer {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.48;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .rail-footer a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .view-container {
+      padding: 18px 24px 40px;
+    }
+
+    /* No Desktop, o Atlas mostra o Mapa à esquerda (sticky) e as Fichas à direita */
+    .atlas-grid {
+      grid-template-columns: 430px 1fr;
+      align-items: start;
+      gap: 20px;
+    }
+    .atlas-stage-card {
+      position: sticky;
+      top: 90px;
+    }
+
+    /* No Desktop, listas de pontos usam grade de 2 colunas */
+    .clean-list.grid-2col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    /* No Desktop, Protocolos mostram Diretório à esquerda e Prescrição à direita simultaneamente! */
+    .proto-master-detail {
+      grid-template-columns: 340px 1fr;
+      align-items: start;
+      gap: 20px;
+    }
+    .proto-dir-col {
+      display: flex !important;
+      flex-direction: column;
+      gap: 8px;
+      max-height: calc(100dvh - 165px);
+      overflow-y: auto;
+      padding-right: 4px;
+      position: sticky;
+      top: 140px;
+    }
+    .proto-detail-col {
+      display: block !important;
+    }
+    .back-nav-btn {
+      display: none !important;
+    }
+
+    .ch-grid-compact {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .quad-select-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* Sheets viram Modais Centralizados elegantes no Desktop */
+    .sheet-backdrop {
+      align-items: center;
+      padding: 20px;
+    }
+    .sheet-panel {
+      border-radius: 18px;
+      border: 1.5px solid var(--border-strong);
+      max-height: 85vh;
+    }
+    .sheet-handle { display: none; }
+  }
+
+  @media print {
+    .desk-rail, .app-header, .bottom-tabbar { display: none !important; }
+    body { background: #fff; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-layout">
+
+  <!-- ==================== SIDEBAR DESKTOP (>= 960px) ==================== -->
+  <aside class="desk-rail">
+    <div>
+      <div style="cursor:pointer;" onclick="switchTab('boards')">
+        <svg class="brand-logo-svg" viewBox="0 0 1080 384" role="img" aria-label="Instituto Huashan de Artes Taoístas">
+      <rect x="42" y="8" width="242" height="368" rx="56" fill="none" stroke="#c21d08" stroke-width="10.5"/>
+      <g fill="none" stroke="#c21d08" stroke-width="13.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 88 39 L 88 42 C 88 50 94 53 103 53 L 127 53 C 136 53 142 50 142 42 L 142 39"/>
+        <line x1="115" y1="36" x2="115" y2="62"/>
+        <path d="M 184 39 L 184 42 C 184 50 190 53 199 53 L 223 53 C 232 53 238 50 238 42 L 238 39"/>
+        <line x1="211" y1="36" x2="211" y2="62"/>
+        <path d="M 163 126 L 163 85 C 163 74 170 71 181 71"/>
+        <path d="M 88 90 Q 114 83 140 84"/><path d="M 88 108 Q 114 103 140 107"/>
+        <path d="M 184 88 Q 211 85 238 91"/><path d="M 185 107 Q 211 103 238 109"/>
+        <line x1="88" y1="126" x2="238" y2="126"/><line x1="88" y1="144" x2="238" y2="144"/>
+        <path d="M 140 163 L 104.5 163 A 16.5 16.5 0 0 0 104.5 196 L 221.5 196 A 16.5 16.5 0 0 0 221.5 163 L 185 163 C 171 163 164 156 163 144"/>
+        <path d="M 87 273 C 94 258 94 250 88 237 C 84 225 94 221 109 221 C 124 221 131 227 131 239 L 131 279 Q 131 291 119 291 L 100 291 Q 88 291 88 303 L 88 332 Q 88 345 101 345 L 225 345 Q 238 345 238 332 L 238 303 Q 238 291 226 291 L 207 291 Q 195 291 195 279 L 195 239 C 195 227 202 221 217 221 C 232 221 242 225 238 237 C 232 250 232 258 239 273"/>
+        <line x1="163" y1="223" x2="163" y2="297"/><line x1="163" y1="297" x2="114" y2="345"/><line x1="163" y1="297" x2="212" y2="345"/>
+      </g>
+      <text x="310" y="96" font-family="'Palatino Linotype', 'Lora', Georgia, serif" font-size="103" fill="currentColor">Instituto</text>
+      <text x="306" y="252" font-family="'Palatino Linotype', 'Lora', Georgia, serif" font-size="184" font-weight="700" fill="currentColor">Huashan</text>
+      <text x="310" y="352" font-family="'Palatino Linotype', 'Lora', Georgia, serif" font-size="94" fill="currentColor">de Artes Taoístas</text>
+    </svg>
+        <div style="text-align:center;margin-top:4px;">
+          <span style="display:inline-block;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:0.72rem;font-weight:800;">
+            Tung &amp; Equilíbrio Studio
+          </span>
+        </div>
+      </div>
+
+      <nav class="rail-nav" aria-label="Menu Principal Desktop">
+        <button type="button" class="rail-btn active" id="dtab-boards" onclick="switchTab('boards')">
+          <span>🗺️ Atlas Anatômico</span>
+          <span class="rail-cnt" id="dcnt-boards">21</span>
+        </button>
+        <button type="button" class="rail-btn" id="dtab-protocols" onclick="switchTab('protocols')">
+          <span>🩺 Protocolos Clínicos</span>
+          <span class="rail-cnt" id="dcnt-protocols">54</span>
+        </button>
+        <button type="button" class="rail-btn" id="dtab-catalog" onclick="switchTab('catalog')">
+          <span>📍 Pontos &amp; Dào Mǎ</span>
+          <span class="rail-cnt" id="dcnt-points">214</span>
+        </button>
+        <button type="button" class="rail-btn" id="dtab-balance" onclick="switchTab('balance')">
+          <span>☯️ 5 Sistemas &amp; Equil.</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="rail-footer">
+      <div style="font-weight:800;color:var(--text);margin-bottom:4px;">Instituto Huashan</div>
+      <div>📩 <a href="https://wa.me/5511989442077" target="_blank">+55 11 98944-2077</a></div>
+      <div>✉️ <a href="mailto:institutohuashan@gmail.com">institutohuashan@gmail.com</a></div>
+      <div style="margin-top:6px;">🎓 <a href="https://www.institutohuashan.com/" target="_blank">Curso de Acupuntura Tung →</a></div>
+    </div>
+  </aside>
+
+  <!-- ==================== COLUNA PRINCIPAL DO APLICATIVO ==================== -->
+  <div class="app-main-col">
+
+    <!-- TOPBAR COMPACTA + BUSCA OMNIBOX STICKY -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="topbar-row">
+          <div class="brand-mini" onclick="switchTab('boards')">
+            <svg class="brand-seal-icon" viewBox="36 2 254 380" role="img" aria-label="Instituto Huashan">
+              <rect x="42" y="8" width="242" height="368" rx="56" fill="#fffdf9" stroke="#c21d08" stroke-width="14"/>
+              <g fill="none" stroke="#c21d08" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 88 39 L 88 42 C 88 50 94 53 103 53 L 127 53 C 136 53 142 50 142 42 L 142 39"/>
+                <line x1="115" y1="36" x2="115" y2="62"/>
+                <path d="M 184 39 L 184 42 C 184 50 190 53 199 53 L 223 53 C 232 53 238 50 238 42 L 238 39"/>
+                <line x1="211" y1="36" x2="211" y2="62"/>
+                <path d="M 163 126 L 163 85 C 163 74 170 71 181 71"/>
+                <path d="M 88 90 Q 114 83 140 84"/><path d="M 88 108 Q 114 103 140 107"/>
+                <path d="M 184 88 Q 211 85 238 91"/><path d="M 185 107 Q 211 103 238 109"/>
+                <line x1="88" y1="126" x2="238" y2="126"/><line x1="88" y1="144" x2="238" y2="144"/>
+                <path d="M 140 163 L 104.5 163 A 16.5 16.5 0 0 0 104.5 196 L 221.5 196 A 16.5 16.5 0 0 0 221.5 163 L 185 163 C 171 163 164 156 163 144"/>
+                <path d="M 87 273 C 94 258 94 250 88 237 C 84 225 94 221 109 221 C 124 221 131 227 131 239 L 131 279 Q 131 291 119 291 L 100 291 Q 88 291 88 303 L 88 332 Q 88 345 101 345 L 225 345 Q 238 345 238 332 L 238 303 Q 238 291 226 291 L 207 291 Q 195 291 195 279 L 195 239 C 195 227 202 221 217 221 C 232 221 242 225 238 237 C 232 250 232 258 239 273"/>
+                <line x1="163" y1="223" x2="163" y2="297"/><line x1="163" y1="297" x2="114" y2="345"/><line x1="163" y1="297" x2="212" y2="345"/>
+              </g>
+            </svg>
+            <div class="brand-titles">
+              <span class="brand-title-main">Tung &amp; Equilíbrio</span>
+              <span class="brand-title-sub">Instituto Huashan • 董氏奇穴</span>
+            </div>
+          </div>
+
+          <div style="font-size:0.85rem;font-weight:700;color:var(--muted);" class="desk-section-indicator" id="desk-view-title">
+            🗺️ Atlas Anatômico &amp; Descritivo
+          </div>
+
+          <div class="topbar-actions">
+            <button type="button" class="icon-pill-btn" title="Tamanho da letra" onclick="cycleFontScale()">
+              Aa <span id="font-scale-lbl" style="color:var(--accent);font-size:0.7rem;">100%</span>
+            </button>
+            <button type="button" class="icon-pill-btn" title="Sobre o Instituto Huashan &amp; Como Usar" onclick="openAboutSheet()">
+              ⓘ <span class="hide-xs">Ajuda</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Busca Global + Gatilho da Gaveta de Filtros -->
+        <div class="search-bar-row" id="omni-wrap">
+          <div class="search-input-wrap">
+            <span class="search-ico">🔎</span>
+            <input type="search" id="global-search-input" class="search-input"
+              placeholder="Sintoma, patologia ou ponto (ex: ciática, mioma, 22.05)..."
+              autocomplete="off"
+              oninput="onSearchInput(this.value)"
+              onfocus="onSearchFocus(this.value)"
+              onkeydown="onSearchKeydown(event)">
+            <button type="button" id="search-clear-btn" class="search-clear-btn hidden" title="Limpar texto" onclick="clearSearchText()">✕</button>
+          </div>
+
+          <button type="button" id="filter-open-btn" class="filter-trigger-btn" onclick="openFilterSheet()">
+            <span>🎛️ Filtros</span>
+            <span id="filter-count-badge" class="filter-count-dot hidden">0</span>
+          </button>
+
+          <div id="omni-dropdown" class="omni-dropdown hidden"></div>
+        </div>
+
+        <!-- Pílulas de Filtros Ativos (Oculta quando sem filtros -> Zero poluição visual!) -->
+        <div id="active-filters-bar" class="active-filters-strip hidden"></div>
+      </div>
+    </header>
+
+    <!-- ==================== MÓDULOS DE CONTEÚDO ==================== -->
+    <main class="view-container">
+
+      <!-- VIEW 1 (INICIAL): ATLAS ANATÔMICO & DESCRITIVO -->
+      <section id="view-boards">
+        <div class="h-scroll-strip" id="atlas-zone-strip" aria-label="Zonas Anatômicas"></div>
+
+        <div class="atlas-grid">
+          <!-- Cartão do Mapa Vetorial Interativo -->
+          <div class="atlas-stage-card">
+            <div class="plate-subbar">
+              <button type="button" class="plate-step-btn" title="Prancha anterior" onclick="stepPlate(-1)">‹</button>
+              <button type="button" class="plate-title-btn" onclick="openPlateListSheet()">
+                <span class="t-txt" id="cur-plate-title">22.00 — Dorso da Mão</span>
+                <span style="color:var(--accent);font-size:0.75rem;flex-shrink:0;">Todas ▾</span>
+              </button>
+              <button type="button" class="plate-step-btn" title="Próxima prancha" onclick="stepPlate(1)">›</button>
+            </div>
+
+            <div id="subplate-variants-bar" class="subplate-variants hidden"></div>
+
+            <div class="svg-viewport-wrap" id="atlas-pz-viewport">
+              <div class="svg-panzoom-inner" id="atlas-pz-inner"></div>
+              <div class="floating-zoom-dock">
+                <button type="button" class="fz-btn" title="Diminuir zoom" onclick="stepAtlasZoom(-0.35)">−</button>
+                <span class="fz-pct" id="atlas-zoom-pct" title="Resetar 100%" onclick="resetAtlasZoom()">100%</span>
+                <button type="button" class="fz-btn" title="Aumentar zoom" onclick="stepAtlasZoom(0.45)">+</button>
+                <button type="button" class="fz-btn" title="Centralizar" onclick="resetAtlasZoom()">⟲</button>
+              </div>
+            </div>
+
+            <div id="atlas-status-hint" style="font-size:0.73rem;color:var(--muted);text-align:center;"></div>
+            <div id="plate-quick-chips" class="plate-pts-quickbar"></div>
+          </div>
+
+          <!-- Lista Descritiva Enxuta dos Pontos da Prancha -->
+          <div>
+            <div class="section-hdr-bar">
+              <h2 class="section-hdr-title" id="plate-list-heading">📍 Pontos nesta prancha</h2>
+              <button type="button" class="icon-pill-btn" style="height:30px;font-size:0.73rem;" onclick="switchTab('catalog')">
+                Ver todos os 214 →
+              </button>
+            </div>
+            <div id="plate-points-list" class="clean-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: PRONTUÁRIO DE PROTOCOLOS POR PATOLOGIA (DIRETÓRIO -> PRESCRIÇÃO) -->
+      <section id="view-protocols" class="hidden">
+        <div class="h-scroll-strip" id="proto-cat-strip"></div>
+
+        <div class="proto-master-detail">
+          <!-- Nível 1 no Mobile / Coluna Esquerda no Desktop: Diretório de Patologias -->
+          <div id="proto-dir-col" class="proto-dir-col clean-list"></div>
+
+          <!-- Nível 2 no Mobile / Coluna Direita no Desktop: Prescrição Completa da Patologia -->
+          <div id="proto-detail-col" class="proto-detail-col hidden"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: CATÁLOGO DE PONTOS, ESQUADRÕES DÀO MǍ, ÓRGÃOS & SÍNDROMES -->
+      <section id="view-catalog" class="hidden">
+        <div class="seg-control" style="margin-bottom:12px;">
+          <button type="button" class="seg-btn active" id="cseg-points" onclick="setCatalogMode('points')">
+            📍 Pontos <span id="ccnt-points" style="opacity:0.75;">(214)</span>
+          </button>
+          <button type="button" class="seg-btn" id="cseg-daoma" onclick="setCatalogMode('daoma')">
+            🐎 Dào Mǎ <span id="ccnt-daoma" style="opacity:0.75;">(44)</span>
+          </button>
+          <button type="button" class="seg-btn" id="cseg-organs" onclick="setCatalogMode('organs')">
+            🫁 Órgãos
+          </button>
+          <button type="button" class="seg-btn" id="cseg-syndromes" onclick="setCatalogMode('syndromes')">
+            ☯️ Síndromes <span id="ccnt-syn" style="opacity:0.75;">(9)</span>
+          </button>
+        </div>
+
+        <div id="catalog-results-box"></div>
+      </section>
+
+      <!-- VIEW 4: CALCULADORA DOS 5 SISTEMAS & EQUILÍBRIO GLOBAL -->
+      <section id="view-balance" class="hidden">
+        <div class="seg-control" style="margin-bottom:12px;">
+          <button type="button" class="seg-btn active" id="bseg-5sis" onclick="setBalanceMode('5sis')">
+            🧭 5 Sistemas &amp; Bié Tōng (1–6 Canais)
+          </button>
+          <button type="button" class="seg-btn" id="bseg-global" onclick="setBalanceMode('global')">
+            ⚖️ Equilíbrio Global (4 Membros)
+          </button>
+        </div>
+
+        <div id="balance-5sis-pane">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:0.81rem;color:var(--muted);font-weight:600;">Toque em 1 a 6 canais afetados para cruzar o equilíbrio:</span>
+            <button type="button" class="icon-pill-btn" style="height:30px;font-size:0.73rem;" onclick="clear5Sis()">Limpar</button>
+          </div>
+          <div id="ch-selector-grid" class="ch-grid-compact"></div>
+          <div id="res-5sis-list" class="clean-list grid-2col" style="margin-top:10px;"></div>
+        </div>
+
+        <div id="balance-global-pane" class="hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <div class="seg-control" style="flex:0 1 auto;">
+              <button type="button" class="seg-btn active" id="gvis-apk" onclick="setGlobalVisual('apk')">🖼️ Corpo</button>
+              <button type="button" class="seg-btn" id="gvis-svg" onclick="setGlobalVisual('svg')">📐 Vetor</button>
+            </div>
+            <button type="button" class="icon-pill-btn" style="height:32px;font-size:0.74rem;" onclick="clearGlobal()">Limpar 4 membros</button>
+          </div>
+
+          <div class="quad-select-grid">
+            <div><label style="font-size:0.68rem;font-weight:800;color:var(--muted);">MÃO ESQ.</label><select id="g-p1" class="quad-select" onchange="renderGlobalMatrices()"></select></div>
+            <div><label style="font-size:0.68rem;font-weight:800;color:var(--muted);">MÃO DIR.</label><select id="g-p2" class="quad-select" onchange="renderGlobalMatrices()"></select></div>
+            <div><label style="font-size:0.68rem;font-weight:800;color:var(--muted);">PÉ ESQ.</label><select id="g-p3" class="quad-select" onchange="renderGlobalMatrices()"></select></div>
+            <div><label style="font-size:0.68rem;font-weight:800;color:var(--muted);">PÉ DIR.</label><select id="g-p4" class="quad-select" onchange="renderGlobalMatrices()"></select></div>
+          </div>
+
+          <div id="res-global-list" class="clean-list grid-2col" style="margin-top:10px;"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ==================== BARRA DE NAVEGAÇÃO INFERIOR NATIVA (MOBILE/TABLET) ==================== -->
+<nav class="bottom-tabbar" aria-label="Navegação Principal">
+  <button type="button" class="tabbar-btn active" id="mtab-boards" onclick="switchTab('boards')">
+    <span class="t-ico">🗺️</span>
+    <span class="t-lbl">Atlas</span>
+    <span class="tabbar-cnt" id="mcnt-boards">21</span>
+  </button>
+  <button type="button" class="tabbar-btn" id="mtab-protocols" onclick="switchTab('protocols')">
+    <span class="t-ico">🩺</span>
+    <span class="t-lbl">Protocolos</span>
+    <span class="tabbar-cnt" id="mcnt-protocols">54</span>
+  </button>
+  <button type="button" class="tabbar-btn" id="mtab-catalog" onclick="switchTab('catalog')">
+    <span class="t-ico">📍</span>
+    <span class="t-lbl">Pontos</span>
+    <span class="tabbar-cnt" id="mcnt-points">214</span>
+  </button>
+  <button type="button" class="tabbar-btn" id="mtab-balance" onclick="switchTab('balance')">
+    <span class="t-ico">☯️</span>
+    <span class="t-lbl">Equilíbrio</span>
+  </button>
+</nav>
+
+<!-- ==================== GAVETA 1: FILTROS CLÍNICOS CRUZADOS (BOTTOM SHEET / MODAL) ==================== -->
+<div id="filter-sheet" class="sheet-backdrop hidden" onclick="if(event.target===this)closeFilterSheet()">
+  <div class="sheet-panel">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div style="font-weight:800;font-size:1rem;color:var(--accent);">🎛️ Filtros Clínicos Cruzados</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="icon-pill-btn" style="height:30px;font-size:0.74rem;" onclick="clearAllBiFilters()">Limpar tudo</button>
+        <button type="button" class="icon-pill-btn" style="height:30px;padding:0 10px;" onclick="closeFilterSheet()">✕</button>
+      </div>
+    </div>
+
+    <div class="h-scroll-strip" style="padding:10px 14px;border-bottom:1px solid var(--border);background:var(--card);flex-shrink:0;" id="filter-facet-tabs">
+      <button type="button" class="pill-tab active" data-ftab="pathology" onclick="setFilterTab('pathology')">🩺 Patologia <span class="pill-badge hidden" id="fdot-pathology">0</span></button>
+      <button type="button" class="pill-tab" data-ftab="organ" onclick="setFilterTab('organ')">🫁 Órgão / Reação <span class="pill-badge hidden" id="fdot-organ">0</span></button>
+      <button type="button" class="pill-tab" data-ftab="syndrome" onclick="setFilterTab('syndrome')">☯️ Síndrome <span class="pill-badge hidden" id="fdot-syndrome">0</span></button>
+      <button type="button" class="pill-tab" data-ftab="channel" onclick="setFilterTab('channel')">🧭 Canal / Bié Tōng <span class="pill-badge hidden" id="fdot-channel">0</span></button>
+      <button type="button" class="pill-tab" data-ftab="zonetech" onclick="setFilterTab('zonetech')">📍 Zona &amp; Técnica <span class="pill-badge hidden" id="fdot-zonetech">0</span></button>
+    </div>
+
+    <div class="sheet-scroll-body" id="filter-sheet-body"></div>
+
+    <div class="sheet-footer">
+      <button type="button" class="primary-btn" id="filter-apply-cta" onclick="closeFilterSheet()">
+        Ver resultados
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== GAVETA 2: FICHA COMPLETA DO PONTO ==================== -->
+<div id="point-sheet" class="sheet-backdrop hidden" onclick="if(event.target===this)closePointModal()">
+  <div class="sheet-panel" style="max-width:720px;">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header" id="point-sheet-hdr"></div>
+    <div class="sheet-scroll-body" id="point-sheet-body"></div>
+  </div>
+</div>
+
+<!-- ==================== GAVETA 3: SELETOR DE PRANCHAS / CONCEITOS ⓘ / SOBRE ==================== -->
+<div id="aux-sheet" class="sheet-backdrop hidden" onclick="if(event.target===this)closeAuxSheet()">
+  <div class="sheet-panel" style="max-width:600px;">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div style="font-weight:800;font-size:0.98rem;color:var(--accent);" id="aux-sheet-title">Detalhes</div>
+      <button type="button" class="icon-pill-btn" style="height:30px;padding:0 10px;" onclick="closeAuxSheet()">✕</button>
+    </div>
+    <div class="sheet-scroll-body" id="aux-sheet-body"></div>
+  </div>
+</div>
+
+<!-- Bancos de Dados Clínicos Externos -->
+<script src="tung_svg_maps.js"></script>
+<script src="tung_db.js"></script>
+
+<script>
+// ==================== 1. CONECTORES DOS BANCOS EXTERNOS & MOTOR SVG ====================
+function getPlates()      { return window.TUNG_SVG_PLATES || {}; }
+function getCoordsMap()   { return window.TUNG_PT_COORDS || {}; }
+function getPoints()      { return Array.isArray(window.TUNG_DB_POINTS) ? window.TUNG_DB_POINTS : []; }
+function getPathologies() { return Array.isArray(window.TUNG_DB_PATHOLOGIES) ? window.TUNG_DB_PATHOLOGIES : []; }
+function getDaoma()       { return Array.isArray(window.TUNG_DB_DAOMA) ? window.TUNG_DB_DAOMA : []; }
+function getSyndromes()   { return Array.isArray(window.TUNG_DB_SYNDROMES) ? window.TUNG_DB_SYNDROMES.filter(s => !/^correspond/i.test(s.sindrome || "")) : []; }
+
+function inferFallbackCoord(code) {
+  const z = String(code).split(".")[0];
+  const mapZ = {
+    "11":"11_palmar", "22":"22_dorsal", "33":"33_antebraco", "44":"44_braco",
+    "55":"55_planta", "66":"66_pe_dorso", "77":"77_perna_lat", "88":"88_coxa",
+    "99":"99_orelha", "1010":"99_1010_cabeca", "DT":"DT_VT_tronco", "VT":"VT_ventre", "A":"22_dorsal"
+  };
+  return { plate: mapZ[z] || "22_dorsal", pts: [[96, 96]] };
+}
+
+const PLATE_SHORT_LABELS = {
+  "11_palmar":      "Dedos Palmar",
+  "11_dorsal":      "Dedos Dorsal",
+  "22_palmar":      "Mão Palmar",
+  "22_dorsal":      "Mão Dorsal",
+  "33_antebraco":   "Antebraço",
+  "33_ventral":     "Antebraço Vent.",
+  "44_braco":       "Braço / Ombro",
+  "44_posterior":   "Braço Post.",
+  "55_planta":      "Planta do Pé",
+  "66_pe_dorso":    "Dorso do Pé",
+  "66_pe_medial":   "Pé Medial",
+  "77_perna_lat":   "Perna Lat.",
+  "77_perna_med":   "Perna Medial",
+  "77_aquiles":     "Perna Post.",
+  "88_coxa":        "Coxa Ant.",
+  "88_coxa_lat":    "Coxa Lat.",
+  "88_coxa_med":    "Coxa Medial",
+  "99_orelha":      "Orelha",
+  "99_1010_cabeca": "Cabeça / Face",
+  "DT_VT_tronco":   "Dorso (DT)",
+  "VT_ventre":      "Ventre (VT)"
+};
+
+function renderAnatomySvg(codes, interactivePlateId, forcedThumbPlateId) {
+  const plates = getPlates();
+  const cmap = getCoordsMap();
+  const arr = (Array.isArray(codes) ? codes : [codes]).filter(Boolean);
+  const firstInfo = cmap[arr[0]] || inferFallbackCoord(arr[0] || "22.05");
+  const plateId = interactivePlateId || forcedThumbPlateId || firstInfo.plate;
+  const plate = plates[plateId] || { title: plateId, bg: "" };
+
+  let dotsHtml = "";
+  if (interactivePlateId) {
+    getPoints().forEach(pt => {
+      const ci = cmap[pt.code];
+      if (!ci || ci.plate !== plateId) return;
+      const isHi = arr.includes(pt.code);
+      ci.pts.forEach((xy, idx) => {
+        dotsHtml += `<circle class="svg-pt-hit" cx="${xy[0]}" cy="${xy[1]}" r="11" data-pt-code="${pt.code}" onclick="event.stopPropagation(); openPointModal('${pt.code}')"/>`;
+        dotsHtml += `<circle class="svg-pt-dot ${isHi ? 'svg-pt-active' : ''}" cx="${xy[0]}" cy="${xy[1]}" r="${isHi ? 5.5 : 4.2}"
+          fill="${isHi ? '#c21d08' : '#b64937'}" stroke="#fff" stroke-width="1.3"
+          data-pt-code="${pt.code}" onclick="event.stopPropagation(); openPointModal('${pt.code}')"/>`;
+        if (idx === 0) {
+          dotsHtml += `<text x="${xy[0]+6}" y="${xy[1]+3}" font-size="7.5" font-weight="700" fill="#221d18" pointer-events="none">${pt.code}</text>`;
+        }
+      });
+    });
+  } else {
+    arr.forEach(code => {
+      const ci = cmap[code] || inferFallbackCoord(code);
+      if (ci.plate !== plateId) return;
+      ci.pts.forEach((xy, idx) => {
+        dotsHtml += `<circle class="svg-pt-active" cx="${xy[0]}" cy="${xy[1]}" r="5.5" fill="#c21d08" stroke="#fff" stroke-width="1.4"/>`;
+        if (idx === 0) {
+          dotsHtml += `<text x="${Math.min(148, xy[0]+7)}" y="${xy[1]+3}" font-size="9" font-weight="800" fill="#933627">${code}</text>`;
+        }
+      });
+    });
+  }
+
+  return `<svg viewBox="0 0 192 196" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${plate.title}">
+    ${plate.bg}
+    ${dotsHtml}
+  </svg>`;
+}
+
+// Agrupa códigos de pontos por prancha anatômica distinta mantendo a ordem clínica
+function groupCodesByPlate(codes) {
+  const cmap = getCoordsMap();
+  const map = new Map();
+  (codes || []).forEach(code => {
+    if (!code) return;
+    const ci = cmap[code] || inferFallbackCoord(code);
+    const pl = ci.plate;
+    if (!map.has(pl)) map.set(pl, []);
+    const list = map.get(pl);
+    if (!list.includes(code)) list.push(code);
+  });
+  return Array.from(map.entries()).map(([plateId, ptCodes]) => ({
+    plateId,
+    shortLabel: PLATE_SHORT_LABELS[plateId] || plateId,
+    codes: ptCodes
+  }));
+}
+
+
+
+// ==================== 2. ESTRUTURA DOS 12 CANAIS & 5 SISTEMAS ====================
+const CHANNELS = {
+  P:  { id:"P",  nome:"Pulmão",            py:"Shǒu Tài Yīn Fèi",         el:"Metal",   limb:"hand" },
+  IG: { id:"IG", nome:"Intestino Grosso",  py:"Shǒu Yáng Míng Dà Cháng",  el:"Metal",   limb:"hand" },
+  E:  { id:"E",  nome:"Estômago",          py:"Zú Yáng Míng Wèi",         el:"Terra",   limb:"foot" },
+  Bp: { id:"Bp", nome:"Baço-Pâncreas",     py:"Zú Tài Yīn Pí",            el:"Terra",   limb:"foot" },
+  C:  { id:"C",  nome:"Coração",           py:"Shǒu Shào Yīn Xīn",        el:"Fogo",    limb:"hand" },
+  ID: { id:"ID", nome:"Intestino Delgado", py:"Shǒu Tài Yáng Xiǎo Cháng", el:"Fogo",    limb:"hand" },
+  B:  { id:"B",  nome:"Bexiga",            py:"Zú Tài Yáng Páng Guāng",   el:"Agua",    limb:"foot" },
+  R:  { id:"R",  nome:"Rim",               py:"Zú Shào Yīn Shèn",         el:"Agua",    limb:"foot" },
+  Pc: { id:"Pc", nome:"Pericárdio",        py:"Shǒu Jué Yīn Xīn Bāo",     el:"Fogo",    limb:"hand" },
+  TA: { id:"TA", nome:"Triplo Aquecedor",  py:"Shǒu Shào Yáng Sān Jiāo",  el:"Fogo",    limb:"hand" },
+  VB: { id:"VB", nome:"Vesícula Biliar",   py:"Zú Shào Yáng Dǎn",         el:"Madeira", limb:"foot" },
+  F:  { id:"F",  nome:"Fígado",            py:"Zú Jué Yīn Gān",           el:"Madeira", limb:"foot" }
+};
+
+const FIVE_SYSTEMS_MAP = {
+  P:  ["Bp","B","IG","B","F"],   IG: ["E","F","P","R","E"],
+  E:  ["IG","Pc","Bp","Pc","IG"],Bp: ["P","ID","E","TA","C"],
+  C:  ["R","VB","ID","VB","Bp"], ID: ["B","Bp","C","F","B"],
+  B:  ["ID","P","R","P","ID"],   R:  ["C","TA","B","IG","Pc"],
+  Pc: ["F","E","TA","E","R"],    TA: ["VB","R","Pc","Bp","VB"],
+  VB: ["TA","C","F","C","TA"],   F:  ["Pc","IG","VB","ID","P"]
+};
+
+const GLOBAL_MATRICES = [
+  ["IG","P","Bp","E","empe"],  ["IG","P","R","B","square"], ["IG","Pc","F","E","deitado"], ["IG","Pc","R","E","deitado"],
+  ["TA","Pc","Bp","E","square"],["TA","Pc","F","VB","empe"], ["TA","C","Bp","VB","deitado"],["TA","C","R","VB","deitado"],
+  ["ID","P","Bp","B","deitado"],["ID","P","F","B","deitado"],["ID","C","F","VB","square"],  ["ID","C","R","B","empe"],
+  ["P","IG","B","R","square"],  ["P","IG","E","Bp","empe"],  ["P","ID","B","Bp","deitado"], ["P","ID","B","F","deitado"],
+  ["Pc","IG","E","F","deitado"],["Pc","IG","E","R","deitado"],["Pc","TA","E","Bp","square"],["Pc","TA","VB","F","empe"],
+  ["C","TA","VB","Bp","deitado"],["C","TA","VB","R","deitado"],["C","ID","B","R","empe"],   ["C","ID","VB","F","square"]
+];
+
+const TUNG_ZONES = [
+  { id:"ALL", label:"Todas" },
+  { id:"11", label:"11 Dedos" }, { id:"22", label:"22 Mão" }, { id:"33", label:"33 Antebraço" },
+  { id:"44", label:"44 Braço" }, { id:"55", label:"55 Planta Pé" }, { id:"66", label:"66 Dorso Pé" },
+  { id:"77", label:"77 Perna" }, { id:"88", label:"88 Coxa" }, { id:"99", label:"99 Orelha" },
+  { id:"1010", label:"1010 Cabeça" }, { id:"DT", label:"DT Dorso" }, { id:"VT", label:"VT Ventre" },
+  { id:"A", label:"A.01–07 Extras" }
+];
+
+// ==================== 4. ENGINE DE FILTROS CRUZADOS ESTILO Filtros Clínicos (CROSS-FILTERING) ====================
+const CLINICAL_SYNONYMS = {
+  "colica": "dismenorreia menstrual abdomen",
+  "menstruacao": "dismenorreia irregular amenorreia metrorragia ciclo",
+  "engravidar": "infertilidade tubaria",
+  "corrimento": "leucorreia vaginite",
+  "cabeca": "cefaleia enxaqueca occipital frontal",
+  "tontura": "vertigem meniere",
+  "coluna": "lombalgia cervicalgia vertebral ciatica",
+  "costas": "dorsalgia lombalgia escapular",
+  "peito": "toracica angina mama mastalgia",
+  "estomago": "gastrite refluxo epigastrica ulcera",
+  "pele": "psoriase acne eczema urticaria dermatose",
+  "derrame": "avc hemiplegia apoplexia"
+};
+
+function norm(s) {
+  return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+function expandQueryTokens(raw) {
+  const base = norm(raw).trim().split(/\s+/).filter(Boolean);
+  return base.map(tok => {
+    const extra = CLINICAL_SYNONYMS[tok] ? CLINICAL_SYNONYMS[tok].split(" ") : [];
+    return [tok, ...extra];
+  });
+}
+
+function matchAndScore(textFields, tokenGroups) {
+  if (!tokenGroups.length) return 1;
+  const hay = norm(textFields.join(" | "));
+  let score = 0;
+  for (const grp of tokenGroups) {
+    let hit = false;
+    for (let i = 0; i < grp.length; i++) {
+      const term = grp[i];
+      if (hay.includes(term)) {
+        hit = true;
+        score += (i === 0 ? 12 : 6);
+        if (norm(textFields[0] || "").startsWith(term)) score += 25;
+        else if (norm(textFields[0] || "").includes(term)) score += 14;
+        break;
+      }
+    }
+    if (!hit) return 0;
+  }
+  return score;
+}
+
+function highlightText(text, rawQuery) {
+  const q = String(rawQuery || "").trim();
+  if (!q || q.length < 2) return text;
+  const tok = norm(q).split(/\s+/)[0];
+  if (!tok || tok.length < 2) return text;
+  const nText = norm(text);
+  const idx = nText.indexOf(tok);
+  if (idx < 0) return text;
+  return text.slice(0, idx) + `<mark class="hl">` + text.slice(idx, idx + tok.length) + `</mark>` + text.slice(idx + tok.length);
+}
+
+// Estado Global Unificado de Filtros (Filtros Clínicos State)
+const BI_STATE = {
+  q: "",
+  pathologies: new Set(), // tags clínicas extraídas de indicações + protocolos (ex: "ciatica", "joelho", "mioma")
+  organs: new Set(),      // Áreas de reação / Zàng-Fǔ (ex: "Rim", "Fígado", "Útero")
+  syndromes: new Set(),   // IDs/nomes de Síndromes Clássicas
+  channels: new Set(),    // Canais (ex: "IG", "P", "Bp")
+  zones: new Set(),       // Zonas ("11".."A")
+  techs: new Set()        // Técnicas ("osso", "sangria", "gestante", "daoma")
+};
+
+// Extrator inteligente de tags de patologias/sintomas presentes nos pontos e protocolos
+const CANONICAL_PATHOLOGY_TAGS = [
+  { id:"ciatica", label:"Ciática / Lombociatalgia", terms:["ciatica","lombociatalgia"] },
+  { id:"lombalgia", label:"Lombalgia & Entorse Lombar", terms:["lombalgia","lombar"] },
+  { id:"cervical", label:"Cervicalgia, Torcicolo & Nuca", terms:["cervical","torcicolo","nucal","pescoco"] },
+  { id:"ombro", label:"Ombro & Escápula (Capsulite)", terms:["ombro","escapul","periartrite","acromio"] },
+  { id:"joelho", label:"Joelho & Gonartrose", terms:["joelho","gonartrose"] },
+  { id:"tornozelo_pe", label:"Tornozelo, Calcanhar & Pé", terms:["tornozelo","calcanhar","artelho","planta"] },
+  { id:"punho_mao_cotovelo", label:"Cotovelo, Punho & Dedos", terms:["cotovelo","punho","tenossinovite","dedos"] },
+  { id:"cefaleia", label:"Cefaleia & Enxaqueca", terms:["cefaleia","enxaqueca","supraorbital"] },
+  { id:"tontura_zumbido", label:"Tontura, Vertigem & Zumbido", terms:["tontura","vertigem","meniere","zumbido","surdez"] },
+  { id:"avc_facial", label:"AVC / Hemiplegia & Paralisia Facial", terms:["hemiplegia","avc","paralisia facial","trigemeo"] },
+  { id:"olhos", label:"Olhos & Visão (Glaucoma/Catarata)", terms:["olho","ocular","visao","glaucoma","catarata","conjuntivite"] },
+  { id:"rinite_garganta", label:"Rinite, Nariz & Garganta", terms:["rinite","nasal","coriza","garganta","amigdalite","epistaxe"] },
+  { id:"asma_pulmao", label:"Asma, Tosse & Pneumonia", terms:["asma","tosse","pneumonia","bronquite","dispneia"] },
+  { id:"pele", label:"Dermatologia (Psoríase/Acne/Eczema)", terms:["psoriase","acne","eczema","urticaria","dermat","prurido"] },
+  { id:"gineco_ciclo", label:"Dismenorreia & Ciclo Menstrual", terms:["dismenorreia","menstrual","amenorreia","metrorragia","menorragia"] },
+  { id:"gineco_mioma_fert", label:"Infertilidade, Mioma & Útero", terms:["infertilidade","mioma","uterin","tubaria","leucorreia","vaginite"] },
+  { id:"digestivo", label:"Gastrite, Refluxo, Intestino & Hérnia", terms:["gastrite","gastralgia","ulcera","refluxo","enterite","diarreia","hernia"] },
+  { id:"figado", label:"Hepatite, Cirrose & Vesícula", terms:["hepatite","cirrose","ictericia","biliar","esplenomegalia"] },
+  { id:"urologia_rim", label:"Rim, Nefrite, Edema & Andrologia", terms:["nefrite","edema","miccao","impotencia","ejaculacao","testicular","diabetes"] },
+  { id:"coracao_has", label:"Coração, Hipertensão & Insônia", terms:["cardiopatia","palpitacao","angina","hipertensao","insonia","ansiedade"] }
+];
+
+const ORGAN_OPTIONS = [
+  "Pulmão", "Coração", "Fígado", "Baço", "Rim", "Útero", "Coluna Vertebral", "Cérebro", "Seis Vísceras"
+];
+
+const TECH_OPTIONS = [
+  { id:"osso",     group:"tecido", label:"🦴 Osso Trata Osso & Rim (以骨治骨)", tip:"<b>Correspondência Tecidual 1 — Yǐ Gǔ Zhì Gǔ (以骨治骨):</b> Puncionar tocando ou raspando o periósteo trata osteófitos (esporão ósseo), coluna vertebral, artrose deformante e tonifica profundamente a Essência do Rim." },
+  { id:"tendao",   group:"tecido", label:"🪢 Tendão Trata Tendão & Fígado (以筋治筋)", tip:"<b>Correspondência Tecidual 2 — Yǐ Jīn Zhì Jīn (以筋治筋):</b> Puncionar transfixando ou tangenciando grandes tendões (como o calcâneo ou o tendão do bíceps) libera torcicolo, câimbras, espasticidade pós-AVC e contraturas miofasciais à distância." },
+  { id:"musculo",  group:"tecido", label:"💪 Músculo Trata Músculo, Pele & Baço (以肉治肉)", tip:"<b>Correspondência Tecidual 3 — Yǐ Ròu Zhì Ròu (以肉治肉):</b> Agulhar ventres musculares espessos (como o deltoide em Jiān Zhōng ou o vasto lateral em Sì Mǎ) fortalece Baço e Pulmão, tratando atrofias, fraqueza motora e doenças dermatológicas extensas." },
+  { id:"vaso",     group:"tecido", label:"🫀 Vaso Trata Vaso & Coração (以脈治脈)", tip:"<b>Correspondência Tecidual 4 — Yǐ Mài Zhì Mài (以脈治脈):</b> Puncionar junto a grandes troncos vasculares ou descongestionar vênulas estagnadas regula a circulação sanguínea, coronariopatias, arteriosclerose, hipertensão e extremidades frias." },
+  { id:"sangria",  group:"tecnica", label:"🩸 Técnica de Sangria (Cì Luò — 刺絡)", tip:"<b>Micro-Sangria Cì Luò (刺絡):</b> Em quadros crônicos, refratários ou agudos severos com 'sombras venosas' escuras, a sangria superficial com agulha triangular/lanceta evacua Estase de Sangue e Calor Tóxico imediatamente." },
+  { id:"daoma",    group:"tecnica", label:"🐎 Acoplamento em Esquadrão Dào Mǎ (倒馬)", tip:"<b>Técnica Dào Mǎ Zhēn ('Cavalos Invertidos' — 倒馬針):</b> Uso acoplado de 2 ou 3 agulhas alinhadas em paralelo ou sequência longitudinal na mesma zona para multiplicar o DeQi e abranger simultaneamente os três Aquecedores (Sān Jiāo)." },
+  { id:"gestante", group:"tecnica", label:"🚫 Contraindicado na Gestação", tip:"<b>Segurança Obstétrica:</b> Pontos com forte estímulo descendente de Qì ou ação oxitócica/uterina (como Líng Gǔ 22.05, Huǒ Bāo 55.01, Huǒ Yìng/Zhǔ 66.03/04 e Xià Sān Huáng 77.17–21) que não devem ser agulhados durante a gravidez." }
+];
+
+// Dicionário Conceitual dos Filtros Clínicos (Exibido em Rollover)
+const FILTER_CONCEPT_TIPS = {
+  geral_filtros: {
+    titulo: "🎛️ Conceito dos Filtros Clínicos Cruzados",
+    corpo: "Permite cruzar livremente os pilares diagnósticos da Acupuntura de Mestre Tung: <b>Sintoma/Patologia</b>, <b>Área de Reação (Wǔ Zàng / Liù Fǔ)</b>, <b>Síndrome Clássica</b>, <b>Canal &amp; Conexão Zàng-Fǔ Bié Tōng</b> e <b>Zona Somatotópica + Correspondência Tecidual (Tǐ Yīng)</b>. Ao marcar qualquer item, as pranchas anatômicas, o catálogo e os protocolos se atualizam juntos."
+  },
+  pathology: {
+    titulo: "🩺 1. Patologia / Sintoma (Indicação Clínica Direta)",
+    corpo: "Agrupa os pontos e protocolos pelas grandes famílias de queixas clínicas (ortopedia, neurologia, órgãos dos sentidos, ginecologia e clínica interna). Cruza tanto as <b>indicações diretas da ficha de cada ponto</b> quanto sua presença nas <b>linhas de prescrição clínica</b>."
+  },
+  organ: {
+    titulo: "🫁 2. Órgão &amp; Área de Reação (Shén Jīng / Fǎn Yìng Qū)",
+    corpo: "Conceito exclusivo da linhagem de Mestre Tung: diferente dos meridianos convencionais, cada ponto possui uma <b>Área de Reação Visceral ou Neural</b> (Cinco Zàng, Seis Vísceras, Útero, Cérebro ou Coluna Vertebral), indicando sobre qual sistema interno o ponto exerce ação fisiológica direta."
+  },
+  syndrome: {
+    titulo: "☯️ 3. Síndrome Clássica (Biàn Zhèng — 辨證)",
+    corpo: "Filtra os pontos pelo <b>padrão energético de desarmonia</b> da Medicina Chinesa Clássica (Deficiência de Qì/Yáng, Vazio Renal/Jīng, Deficiência do Pulmão, Desarmonia Fígado-Baço, Vento-Fogo Hepático, Vento-Fleuma/Massas, Desarmonia Coração-Rim, Umidade-Calor e Estase Sanguínea)."
+  },
+  channel: {
+    titulo: "🧭 4. Canal &amp; Conexão Extraordinária (Zàng-Fǔ Bié Tōng — 臟腑別通)",
+    corpo: "Associa a topografia dos 12 Meridianos + Dū/Rèn Mài à teoria <b>Zàng-Fǔ Bié Tōng</b> ('Comunicação Especial Órgão-Víscera' derivada da abertura/fechamento dos 6 Níveis): <b>P↔B</b>, <b>IG↔F</b>, <b>E↔Pc</b>, <b>Bp↔ID</b>, <b>C↔VB</b> e <b>R↔TA</b> — explicando por que pontos no Estômago tratam o Coração e pontos no IG tratam o Fígado e hérnias."
+  },
+  zonetech: {
+    titulo: "📍 5. Zona Somatotópica, Técnica &amp; Correspondência Tecidual (Tǐ Yīng — 體應)",
+    corpo: "Reúne dois fundamentos técnicos de Mestre Tung:<br>• <b>Correspondência Tecidual (Yǐ Tǐ Yīng Tǐ):</b> agulhar rente ao <i>osso</i> trata osso e Rim; no <i>tendão</i> trata tendão e Fígado; no <i>músculo espesso</i> trata músculo, pele e Baço; junto ao <i>vaso</i> trata vaso e Coração.<br>• <b>12 Zonas Holográficas (11 a 1010, DT/VT):</b> cada segmento corporal funciona como um microssistema completo do corpo inteiro."
+  },
+  sub_tecido: {
+    titulo: "🧬 Correspondência Tecidual (Tǐ Yīng — 體應 / Cinco Tecidos)",
+    corpo: "Princípio operatório clássico: a profundidade e o tecido tocado pela agulha determinam o alvo terapêutico — <b>Osso → Osso/Rim</b>, <b>Tendão → Tendão/Fígado</b>, <b>Músculo → Músculo/Pele/Baço</b> e <b>Vaso → Vaso/Coração</b>."
+  },
+  sub_tecnica: {
+    titulo: "🪡 Modalidade Técnica &amp; Segurança",
+    corpo: "Filtra pontos de <b>Micro-Sangria (Cì Luò)</b> para evacuar estase antiga, pontos que formam <b>Esquadrões Dào Mǎ</b> (2–3 agulhas acopladas) e pontos <b>proibidos na gestação</b>."
+  },
+  sub_zona: {
+    titulo: "🗺️ Divisão Topográfica de Mestre Tung (Zonas 11–1010, DT &amp; VT)",
+    corpo: "Mestre Tung organizou os pontos fora da nomenclatura tradicional em <b>zonas anatômicas somatotópicas</b>: Dedos (11), Mão (22), Antebraço (33), Braço (44), Planta (55), Dorso do Pé (66), Perna (77), Coxa (88), Orelha (99), Cabeça/Face (1010), Dorso (DT) e Ventre (VT)."
+  }
+};
+
+// Verifica se um ponto pertence a uma tag de patologia (via indicações diretas OU presença em protocolo daquela patologia)
+function pointMatchesPathologyTag(pt, tagId) {
+  const tag = CANONICAL_PATHOLOGY_TAGS.find(t => t.id === tagId);
+  if (!tag) return false;
+  const indHay = norm(`${pt.ind} ${pt.mech}`);
+  if (tag.terms.some(term => indHay.includes(term))) return true;
+  // Verifica também se o ponto faz parte de algum protocolo dessa família
+  return getPathologies().some(pr => {
+    const prHay = norm(`${pr.patologia} ${pr.keywords || ""}`);
+    if (!tag.terms.some(term => prHay.includes(term))) return false;
+    return pr.opcoes.some(op => (op.codes || []).includes(pt.code));
+  });
+}
+
+function pointMatchesOrgan(pt, org) {
+  const oN = norm(org);
+  return pt.reaction.some(r => norm(r).includes(oN)) || norm(pt.bietong).includes(oN) || norm(pt.ind).includes(oN);
+}
+
+// Conexão Síndrome <-> Ponto: pontos citados na síndrome OU cujo mecanismo/indicação expressa os termos da síndrome
+function getSyndromeKeywords(synObj) {
+  const s = norm(synObj.sindrome);
+  const extra = [];
+  if (s.includes("yang") || s.includes("qi")) extra.push("tonico", "fadiga", "aquece", "deficiencia");
+  if (s.includes("vento") || s.includes("fleuma")) extra.push("vento", "fleuma", "nodulo", "paralisia", "mioma");
+  if (s.includes("fogo") || s.includes("figado")) extra.push("figado", "irritabilidade", "fogo", "madeira");
+  if (s.includes("estase") || s.includes("sangue") || s.includes("venosa")) extra.push("sangria", "estase", "triangular");
+  return extra;
+}
+
+function pointMatchesSyndrome(pt, synName) {
+  const syn = getSyndromes().find(s => s.sindrome === synName);
+  if (!syn) return false;
+  if ((syn.pontos || []).includes(pt.code)) return true;
+  const kws = getSyndromeKeywords(syn);
+  const ptHay = norm(`${pt.manip} ${pt.mech} ${pt.ind}`);
+  return kws.filter(k => ptHay.includes(k)).length >= 2;
+}
+
+const TISSUE_CANONICAL_CODES = {
+  osso: new Set(["22.05","22.04","22.08","22.09","77.11","77.12","11.22","11.27","33.12","44.02","44.03","66.04","66.09","88.12","88.25"]),
+  tendao: new Set(["77.01","77.02","77.03","77.04","33.16","33.05","33.06","33.08","33.09","66.14","66.15","88.24"]),
+  musculo: new Set(["44.06","44.10","44.11","44.12","44.15","44.16","88.17","88.18","88.19","33.07","22.01","22.02"]),
+  vaso: new Set(["44.09","66.03","66.04","33.16","77.09","77.10","88.01","88.02","88.03","55.01","DT.04","DT.05","DT.11"])
+};
+
+function pointMatchesTech(pt, techId) {
+  const mNorm = norm(`${pt.loc} ${pt.manip} ${pt.mech}`);
+  const indNorm = norm(pt.ind);
+  if (techId === "osso") {
+    return TISSUE_CANONICAL_CODES.osso.has(pt.code) || mNorm.includes("rente ao osso") || mNorm.includes("periosteo") || mNorm.includes("rente a falange") || mNorm.includes("rente a borda ossea") || mNorm.includes("rente a ulna") || mNorm.includes("rente a tibia") || mNorm.includes("rente ao umero") || indNorm.includes("osteofito");
+  }
+  if (techId === "tendao") {
+    return TISSUE_CANONICAL_CODES.tendao.has(pt.code) || mNorm.includes("tendao") || indNorm.includes("torcicolo") || indNorm.includes("caimbra");
+  }
+  if (techId === "musculo") {
+    return TISSUE_CANONICAL_CODES.musculo.has(pt.code) || mNorm.includes("deltoide") || mNorm.includes("ventre muscular") || indNorm.includes("atrofia muscular") || indNorm.includes("psoriase");
+  }
+  if (techId === "vaso") {
+    return TISSUE_CANONICAL_CODES.vaso.has(pt.code) || indNorm.includes("arteriosclerose") || indNorm.includes("coronari") || indNorm.includes("angina") || mNorm.includes("ma circulacao");
+  }
+  if (techId === "sangria") return norm(pt.manip).includes("sangr") || pt.zone === "DT" || pt.zone === "VT";
+  if (techId === "gestante") return norm(pt.manip).includes("gestant") || norm(pt.manip).includes("gravidez");
+  if (techId === "daoma") return getDaoma().some(d => d.codes.includes(pt.code));
+  return false;
+}
+
+// Avalia um ponto contra TODOS os filtros ativos (exceto opcionalmente uma dimensão `ignoreFacet` para calcular contagens cruzadas estilo Filtros Clínicos!)
+// Sanitiza qualquer referência residual a páginas, capítulos, apêndices ou autores
+function cleanClinicalText(str) {
+  if (!str) return "";
+  let t = String(str)
+    .replace(/^\s*P[áa]gs?\.?\s*[\d–\-,\se]+:\s*/i, "")
+    .replace(/\s*\((?:P[áa]gs?\.?\s*[\d–\-,\se]+|Ap[êe]ndice\s*\d+)\)/gi, "")
+    .replace(/Ap[êe]ndice\s*\d+:\s*/gi, "")
+    .replace(/mais de \d+ casos[^.]*?(?:Dr\.\s*Young|Dr\.\s*Y[áa]ng)[^.]*\./gi, "")
+    .replace(/\s*(?:documentados\s+)?(?:pelo|do|de)\s+Dr\.\s*(?:Wei-Chieh\s*)?(?:Young|Y[áa]ng(?:\s*W[ée]i\s*Ji[ée])?)/gi, "")
+    .replace(/Dr\.\s*(?:Wei-Chieh\s*)?(?:Young|Y[áa]ng(?:\s*W[ée]i\s*Ji[ée])?)/gi, "")
+    .trim();
+  return t ? t.charAt(0).toUpperCase() + t.slice(1) : "";
+}
+
+// Extrai automaticamente códigos de pontos Tung citados em qualquer texto
+function extractTungCodesFromText(text, excludeSet) {
+  const found = [];
+  const validCodes = new Set(getPoints().map(pt => pt.code));
+  const re = /\b((?:1010|11|22|33|44|55|66|77|88|99|DT|VT|A)\.\d{2})\b/g;
+  let m;
+  while ((m = re.exec(String(text || ""))) !== null) {
+    const c = m[1];
+    if (validCodes.has(c) && !(excludeSet && excludeSet.has(c)) && !found.includes(c)) {
+      found.push(c);
+    }
+  }
+  return found;
+}
+
+function pointPassesBiFilter(pt, ignoreFacet) {
+  if (ignoreFacet !== "q" && BI_STATE.q.trim()) {
+    const tGroups = expandQueryTokens(BI_STATE.q);
+    // Busca também nas linhas específicas de protocolos onde o ponto entra (principal ou complementar)!
+    const protoSnippets = [];
+    getPathologies().forEach(pr => {
+      pr.opcoes.forEach(o => {
+        const inMain = (o.codes || []).includes(pt.code);
+        const inAux = (o.aux_codes || []).includes(pt.code);
+        if (inMain || inAux) {
+          protoSnippets.push(`${pr.patologia} ${pr.keywords || ""} ${o.tier || ""} ${o.titulo || ""}`);
+        }
+      });
+    });
+    const sc = matchAndScore([`${pt.code} ${pt.py}`, pt.pt, pt.ideo, pt.ind, pt.loc, cleanClinicalText(pt.mech), pt.reaction.join(" "), pt.bietong, protoSnippets.join(" ")], tGroups);
+    if (sc <= 0) return false;
+  }
+  if (ignoreFacet !== "pathology" && BI_STATE.pathologies.size > 0) {
+    let ok = false;
+    BI_STATE.pathologies.forEach(tagId => { if (pointMatchesPathologyTag(pt, tagId)) ok = true; });
+    if (!ok) return false;
+  }
+  if (ignoreFacet !== "organ" && BI_STATE.organs.size > 0) {
+    let ok = false;
+    BI_STATE.organs.forEach(org => { if (pointMatchesOrgan(pt, org)) ok = true; });
+    if (!ok) return false;
+  }
+  if (ignoreFacet !== "syndrome" && BI_STATE.syndromes.size > 0) {
+    let ok = false;
+    BI_STATE.syndromes.forEach(syn => { if (pointMatchesSyndrome(pt, syn)) ok = true; });
+    if (!ok) return false;
+  }
+  if (ignoreFacet !== "channel" && BI_STATE.channels.size > 0) {
+    if (!BI_STATE.channels.has(pt.channel)) return false;
+  }
+  if (ignoreFacet !== "zone" && BI_STATE.zones.size > 0) {
+    if (!BI_STATE.zones.has(pt.zone)) return false;
+  }
+  if (ignoreFacet !== "tech" && BI_STATE.techs.size > 0) {
+    let ok = true;
+    BI_STATE.techs.forEach(t => { if (!pointMatchesTech(pt, t)) ok = false; });
+    if (!ok) return false;
+  }
+  return true;
+}
+
+function getBiFilteredPoints() {
+  const all = getPoints().filter(pt => pointPassesBiFilter(pt, null));
+  if (!BI_STATE.q.trim()) return all;
+  const tGroups = expandQueryTokens(BI_STATE.q);
+  return all.sort((a, b) =>
+    matchAndScore([`${b.code} ${b.py}`, b.pt, b.ind], tGroups) -
+    matchAndScore([`${a.code} ${a.py}`, a.pt, a.ind], tGroups)
+  );
+}
+
+function getBiFilteredPathologies() {
+  const filteredPts = getBiFilteredPoints();
+  const filteredPtCodes = new Set(filteredPts.map(p => p.code));
+  const hasAnyFacet = hasActiveBiFilters();
+  const qTrim = BI_STATE.q.trim();
+  const tGroups = qTrim ? expandQueryTokens(qTrim) : [];
+  const allProtos = getPathologies();
+
+  if (!hasAnyFacet) return allProtos;
+
+  const directTextMatches = tGroups.length
+    ? allProtos.filter(pr => matchAndScore([
+        pr.patologia,
+        pr.keywords || "",
+        pr.cat,
+        cleanClinicalText(pr.resumo),
+        pr.opcoes.map(o => `${o.titulo} ${o.tier}`).join(" ")
+      ], tGroups) > 0)
+    : allProtos;
+
+  const onlyTextQuery = qTrim && !BI_STATE.pathologies.size && !BI_STATE.organs.size &&
+    !BI_STATE.syndromes.size && !BI_STATE.channels.size && !BI_STATE.zones.size && !BI_STATE.techs.size;
+
+  // Se o usuário digitou o nome de uma patologia (ex.: "diabetes"), mostra apenas os protocolos daquela patologia;
+  // se digitou o código/nome de um ponto (ex.: "22.05" ou "ling gu"), mostra todos os protocolos que usam o ponto.
+  if (onlyTextQuery) {
+    if (directTextMatches.length > 0) return directTextMatches;
+    return allProtos.filter(pr => pr.opcoes.some(op => (op.codes || []).concat(op.aux_codes || []).some(c => filteredPtCodes.has(c))));
+  }
+
+  return allProtos.filter(pr => {
+    const codeHit = pr.opcoes.some(op => (op.codes || []).concat(op.aux_codes || []).some(c => filteredPtCodes.has(c)));
+    const textHit = !tGroups.length || directTextMatches.includes(pr);
+    return codeHit && textHit;
+  });
+}
+
+function hasActiveBiFilters() {
+  return Boolean(
+    BI_STATE.q.trim() ||
+    BI_STATE.pathologies.size ||
+    BI_STATE.organs.size ||
+    BI_STATE.syndromes.size ||
+    BI_STATE.channels.size ||
+    BI_STATE.zones.size ||
+    BI_STATE.techs.size
+  );
+}
+
+
+
+const ZONE_CONCEPT_TIPS = {
+  "11": "<b>Zona 11.00 — Dedos da Mão (一一部):</b> Microssistema digital de altíssima precisão nos Cinco Elementos; atua rapidamente em quadros agudos, ginecologia, hérnias, olhos e coluna.",
+  "22": "<b>Zona 22.00 — Palma e Dorso da Mão (二二部):</b> Holograma metacarpal do tronco (cabeça ao sacro). Sede de grandes pontos motores de Qì e Yáng como Líng Gǔ, Dà Bái, Zhōng Bái e Chóng Zǐ.",
+  "33": "<b>Zona 33.00 — Antebraço (三三部):</b> Espelha diretamente a perna/pé contralaterais e os Três Aquecedores (cardiopulmonar, hepatobiliar/entérico e plexo anorretal).",
+  "44": "<b>Zona 44.00 — Braço e Ombro (四四部):</b> Ventre do deltoide e eixo umeral posterior: trata joelho contralateral, atrofias musculares, coluna vertebral, hipertensão e resgate do Yáng cardíaco.",
+  "55": "<b>Zona 55.00 — Planta do Pé (五五部):</b> Correspondência 'Portão da Terra ↔ Topo do Céu': ação direta sobre encéfalo (tumores/concussão), útero e emergências cardíacas.",
+  "66": "<b>Zona 66.00 — Dorso e Borda Medial do Pé (六六部):</b> Espaços intermetatarsais e retropé que drenam Fogo do Fígado/Estômago, reconectam Coração-Rim e tonificam a Água renal.",
+  "77": "<b>Zona 77.00 — Perna (七七部):</b> Grande eixo clínico: tendão calcâneo (coluna/nuca), crista tibial (Coração/Estômago e osteófitos), fíbula (Vento-Fleuma/face) e borda medial (Xià Sān Huáng — Rim/Baço).",
+  "88": "<b>Zona 88.00 — Coxa (八八部):</b> Centro dos maiores esquadrões de regulação interna crônica dos Cinco Zàng: Coração (Tōng Guān), Fígado (Shàng Sān Huáng), Pulmão/Pele (Sì Mǎ), Rim e Útero (Jiě Mèi).",
+  "99": "<b>Zona 99.00 — Pavilhão Auricular (九九部):</b> Microssistema somatotópico completo para regulação visceral e drenagem de Calor/Estase por punção superficial ou micro-sangria.",
+  "1010": "<b>Zona 1010.00 — Cabeça e Face (十十部):</b> Convergência do Dū Mài no crânio (córtex motor e Shén) e microssistemas faciais urológico (Cavalos da Água) e cardiopulmonar-renal (Shuǐ Jīn/Tōng).",
+  "DT": "<b>Zona DT — Dorso e Coluna (後背部位):</b> Grades torácicas e lombossacrais sobre Dū Mài e Bexiga operadas sobretudo por micro-sangria (Cì Luò) para hipertensão, AVC, artrose e estase antiga.",
+  "VT": "<b>Zona VT — Tórax e Ventre (前胸腹部位):</b> Grades cervicais, esternais, epigástricas e umbilicais sobre o Rèn Mài para desobstruir estase visceral aguda na garganta, tórax, estômago e pelve.",
+  "A": "<b>Pontos Especiais (A.01–A.07):</b> Pontos extras consagrados na linhagem Tung — incluindo as Três Interseções (Sān Chā 1–3), Qī Lǐ, Xiǎo Jié (tornozelo) e Yè Máng."
+};
+
+const CHANNEL_BIETONG_TIPS = {
+  "P":  "<b>Pulmão ↔ Bexiga (Zàng-Fǔ Bié Tōng — Tài Yīn / Tài Yáng):</b> Explica por que pontos do Pulmão (Chóng Zǐ/Xiān, Sān Shì) liberam imediatamente cervicalgia, dorsalgia, ciática Tài Yáng e regulam a via das águas.",
+  "IG": "<b>Intestino Grosso ↔ Fígado (Zàng-Fǔ Bié Tōng — Yáng Míng / Jué Yīn):</b> Rico em Qì e Sangue; explica a ação direta sobre hérnias inguinais (Cinco Jiān), olhos/coriza (Mù Xué), tendões e plexo hemorroidário.",
+  "E":  "<b>Estômago ↔ Pericárdio (Zàng-Fǔ Bié Tōng — Yáng Míng / Jué Yīn):</b> A mais potente conexão cardíaca de Mestre Tung (Tōng Guān e Sì Huā tratam angina, arritmias e perfusão cerebral).",
+  "Bp": "<b>Baço-Pâncreas ↔ Intestino Delgado (Zàng-Fǔ Bié Tōng — Tài Yīn / Tài Yáng):</b> Une transformação da Umidade e nutrição muscular à liberação de ombro, escápula e coluna (Xià Sān Huáng).",
+  "C":  "<b>Coração ↔ Vesícula Biliar (Zàng-Fǔ Bié Tōng — Shào Yīn / Shào Yáng):</b> Ancora o Shén, trata neuralgias Shào Yáng e governa diretamente a articulação do joelho ('pontos cardíacos tratam o joelho').",
+  "ID": "<b>Intestino Delgado ↔ Baço-Pâncreas (Zàng-Fǔ Bié Tōng — Tài Yáng / Tài Yīn):</b> Drena Umidade-Calor hepatobiliar e entérica (Gān Mén / Cháng Mén) e conecta-se por mesmo nome (Tài Yáng) à Bexiga e coluna.",
+  "B":  "<b>Bexiga ↔ Pulmão (Zàng-Fǔ Bié Tōng — Tài Yáng / Tài Yīn):</b> Libera toda a cadeia miofascial posterior da nuca ao tendão calcâneo (Zhèng Jīn/Zōng) e ventila o exterior.",
+  "R":  "<b>Rim ↔ Triplo Aquecedor (Zàng-Fǔ Bié Tōng — Shào Yīn / Shào Yáng):</b> Nutre a Essência Jīng, ossos, medula, audição e regula o metabolismo hídrico nos Três Aquecedores.",
+  "Pc": "<b>Pericárdio ↔ Estômago (Zàng-Fǔ Bié Tōng — Jué Yīn / Yáng Míng):</b> Abre o tórax, acalma o Coração, harmoniza o epigástrio e projeta a coluna vertebral no dedo médio dorsal.",
+  "TA": "<b>Triplo Aquecedor ↔ Rim (Zàng-Fǔ Bié Tōng — Shào Yáng / Shào Yīn):</b> Aquece o Yáng renal e ovariano (Huán Cháo, Zhōng Bái, Sān Chā Sān) e trata lombalgia renal, zumbido e fadiga.",
+  "VB": "<b>Vesícula Biliar ↔ Coração (Zàng-Fǔ Bié Tōng — Shào Yáng / Shào Yīn):</b> Extingue Vento externo e interno (enxaqueca, paralisia facial, trigêmeo) e pacifica o Shén.",
+  "F":  "<b>Fígado ↔ Intestino Grosso (Zàng-Fǔ Bié Tōng — Jué Yīn / Yáng Míng):</b> Move Sangue estagnado, nutre tendões e visão, regula o Útero e alcança mandíbula/ATM (Huǒ Yìng/Zhǔ e Shàng Sān Huáng).",
+  "DU": "<b>Vaso Governador (Dū Mài — 督脈):</b> Mar de todos os Meridianos Yáng; comanda diretamente o córtex cerebral, o espírito Shén e todo o eixo espinhal.",
+  "RN": "<b>Vaso Concepção (Rèn Mài — 任脈):</b> Mar de todos os Meridianos Yīn; governa garganta, tórax, epigástrio, Útero e a recepção do Qì pulmonar pelo Rim."
+};
+
+
+
+// ==================== 5. NOVA ARQUITETURA DE ESTADO & NAVEGAÇÃO MOBILE-FIRST ====================
+let currentTab = "boards";      // "boards" | "protocols" | "catalog" | "balance"
+let catalogMode = "points";     // "points" | "daoma" | "organs" | "syndromes"
+let activeFilterTab = "pathology";
+let filterPatQuery = "";
+let activeProtoCat = "Todas";
+let selectedProtoId = "";
+let mobileProtoDetailOpen = false; // No celular: false = mostra Diretório limpo; true = mostra Prescrição focada!
+let activePlateId = "22_dorsal";
+let sel5Sis = [];
+let globalVisualMode = "apk";
+let omniKbdIndex = -1;
+
+const ZONE_GROUPS = [
+  { z:"11",   lbl:"11 Dedos",    pls:["11_palmar","11_dorsal"] },
+  { z:"22",   lbl:"22 Mão",      pls:["22_dorsal","22_palmar"] },
+  { z:"33",   lbl:"33 Antebr.",  pls:["33_antebraco","33_ventral"] },
+  { z:"44",   lbl:"44 Braço",    pls:["44_braco","44_posterior"] },
+  { z:"55",   lbl:"55 Planta",   pls:["55_planta"] },
+  { z:"66",   lbl:"66 Pé",       pls:["66_pe_dorso","66_pe_medial"] },
+  { z:"77",   lbl:"77 Perna",    pls:["77_perna_lat","77_perna_med","77_aquiles"] },
+  { z:"88",   lbl:"88 Coxa",     pls:["88_coxa","88_coxa_lat","88_coxa_med"] },
+  { z:"99",   lbl:"99 Orelha",   pls:["99_orelha"] },
+  { z:"1010", lbl:"1010 Cabeça", pls:["99_1010_cabeca"] },
+  { z:"DT",   lbl:"DT Dorso",    pls:["DT_VT_tronco"] },
+  { z:"VT",   lbl:"VT Ventre",   pls:["VT_ventre"] }
+];
+
+const VIEW_TITLES = {
+  boards: "🗺️ Atlas Anatômico & Descritivo",
+  protocols: "🩺 Prontuário de Protocolos por Patologia",
+  catalog: "📍 Catálogo de Pontos, Dào Mǎ & Síndromes",
+  balance: "☯️ Calculadora dos 5 Sistemas & Equilíbrio Global"
+};
+
+function isDesktopLayout() {
+  return window.innerWidth >= 960;
+}
+
+function chipPontoHtml(code) {
+  const pt = getPoints().find(p => p.code === code);
+  const label = pt ? `${pt.code} ${pt.py}` : code;
+  return `<button type="button" class="pt-chip" onclick="event.stopPropagation(); openPointModal('${code}')">📍 ${label}</button>`;
+}
+
+// Renderiza faixa horizontal limpa de mini-mapas (1 cartão por região anatômica do protocolo/Dào Mǎ)
+function renderProtocolMapsStripHtml(codes) {
+  const groups = groupCodesByPlate(codes);
+  if (!groups.length) return "";
+  return `<div class="rx-maps-strip">` + groups.map(g => `
+    <div class="mini-map-card" title="Abrir ${g.shortLabel} no Atlas" onclick="event.stopPropagation(); openPlateForCode('${g.codes[0]}')">
+      <div class="mini-map-hdr">${g.shortLabel} (${g.codes.length})</div>
+      ${renderAnatomySvg(g.codes, null, g.plateId)}
+      <div class="mini-map-ftr">${g.codes.slice(0, 2).join(", ")}${g.codes.length > 2 ? "…" : ""} →</div>
+    </div>
+  `).join("") + `</div>`;
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  ["boards","protocols","catalog","balance"].forEach(t => {
+    document.getElementById("view-" + t).classList.toggle("hidden", t !== tab);
+    const mBtn = document.getElementById("mtab-" + t);
+    const dBtn = document.getElementById("dtab-" + t);
+    if (mBtn) mBtn.classList.toggle("active", t === tab);
+    if (dBtn) dBtn.classList.toggle("active", t === tab);
+  });
+  const deskTitle = document.getElementById("desk-view-title");
+  if (deskTitle) deskTitle.textContent = VIEW_TITLES[tab] || "";
+
+  if (tab === "boards") renderBoardsView();
+  if (tab === "protocols") renderProtocolsView();
+  if (tab === "catalog") renderCatalogView();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ==================== 6. AÇÕES DE FILTROS & BARRA DE PÍLULAS ATIVAS ====================
+function toggleFacetItem(setObj, val) {
+  if (setObj.has(val)) setObj.delete(val);
+  else setObj.add(val);
+  refreshAllViews();
+}
+
+function toggleBiPathology(id) { toggleFacetItem(BI_STATE.pathologies, id); }
+function toggleBiOrgan(org)    { toggleFacetItem(BI_STATE.organs, org); }
+function toggleBiSyndrome(syn) { toggleFacetItem(BI_STATE.syndromes, syn); }
+function toggleBiChannel(ch)   { toggleFacetItem(BI_STATE.channels, ch); }
+function toggleBiZone(z)       { toggleFacetItem(BI_STATE.zones, z); }
+function toggleBiTech(t)       { toggleFacetItem(BI_STATE.techs, t); }
+
+function clearAllBiFilters() {
+  BI_STATE.q = "";
+  const inp = document.getElementById("global-search-input");
+  if (inp) inp.value = "";
+  BI_STATE.pathologies.clear();
+  BI_STATE.organs.clear();
+  BI_STATE.syndromes.clear();
+  BI_STATE.channels.clear();
+  BI_STATE.zones.clear();
+  BI_STATE.techs.clear();
+  document.getElementById("omni-dropdown").classList.add("hidden");
+  refreshAllViews();
+}
+
+function clearSearchText() {
+  BI_STATE.q = "";
+  const inp = document.getElementById("global-search-input");
+  if (inp) inp.value = "";
+  document.getElementById("omni-dropdown").classList.add("hidden");
+  refreshAllViews();
+}
+
+function renderHeaderFilterState() {
+  const pts = getBiFilteredPoints();
+  const protos = getBiFilteredPathologies();
+  const nPlates = Object.keys(getPlates()).length;
+  const active = hasActiveBiFilters();
+
+  // Contadores na Bottom Bar e Sidebar Desktop
+  ["mcnt-points","dcnt-points"].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = pts.length; });
+  ["mcnt-protocols","dcnt-protocols"].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = protos.length; });
+  ["mcnt-boards","dcnt-boards"].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = nPlates; });
+
+  document.getElementById("search-clear-btn").classList.toggle("hidden", !BI_STATE.q.trim());
+
+  const facetCount = BI_STATE.pathologies.size + BI_STATE.organs.size + BI_STATE.syndromes.size +
+    BI_STATE.channels.size + BI_STATE.zones.size + BI_STATE.techs.size;
+  const fBtn = document.getElementById("filter-open-btn");
+  const fDot = document.getElementById("filter-count-badge");
+  fBtn.classList.toggle("has-active", facetCount > 0);
+  fDot.textContent = facetCount;
+  fDot.classList.toggle("hidden", facetCount === 0);
+
+  // Bolinhas de contagem por aba dentro da gaveta de filtros
+  const tabMap = {
+    pathology: BI_STATE.pathologies.size,
+    organ: BI_STATE.organs.size,
+    syndrome: BI_STATE.syndromes.size,
+    channel: BI_STATE.channels.size,
+    zonetech: BI_STATE.zones.size + BI_STATE.techs.size
+  };
+  Object.keys(tabMap).forEach(k => {
+    const el = document.getElementById("fdot-" + k);
+    if (el) {
+      el.textContent = tabMap[k];
+      el.classList.toggle("hidden", tabMap[k] === 0);
+    }
+  });
+
+  const cta = document.getElementById("filter-apply-cta");
+  if (cta) cta.textContent = `Ver ${pts.length} ponto(s) • ${protos.length} protocolo(s)`;
+
+  // Barra horizontal de pílulas ativas (totalmente oculta quando não há filtro!)
+  const strip = document.getElementById("active-filters-bar");
+  if (!active) {
+    strip.classList.add("hidden");
+    strip.innerHTML = "";
+    return;
+  }
+
+  const pills = [];
+  pills.push(`<button type="button" class="active-pill clear-all" onclick="clearAllBiFilters()">✕ Limpar</button>`);
+  pills.push(`<span class="active-kpi">${pts.length} pts • ${protos.length} prot.</span>`);
+
+  if (BI_STATE.q.trim()) {
+    pills.push(`<button type="button" class="active-pill" onclick="clearSearchText()">"${BI_STATE.q}" ✕</button>`);
+  }
+  BI_STATE.pathologies.forEach(id => {
+    const lbl = (CANONICAL_PATHOLOGY_TAGS.find(t => t.id === id) || {}).label || id;
+    pills.push(`<button type="button" class="active-pill" onclick="toggleBiPathology('${id}')">${lbl} ✕</button>`);
+  });
+  BI_STATE.organs.forEach(org => {
+    pills.push(`<button type="button" class="active-pill" onclick="toggleBiOrgan('${org}')">${org} ✕</button>`);
+  });
+  BI_STATE.syndromes.forEach(syn => {
+    const safeSyn = syn.replace(/'/g, "\\'");
+    pills.push(`<button type="button" class="active-pill" onclick="toggleBiSyndrome('${safeSyn}')">${syn.split(' (')[0]} ✕</button>`);
+  });
+  BI_STATE.channels.forEach(ch => {
+    pills.push(`<button type="button" class="active-pill" onclick="toggleBiChannel('${ch}')">Canal ${ch} ✕</button>`);
+  });
+  BI_STATE.techs.forEach(t => {
+    const lbl = (TECH_OPTIONS.find(x => x.id === t) || {}).label || t;
+    pills.push(`<button type="button" class="active-pill" onclick="toggleBiTech('${t}')">${lbl.split(' (')[0]} ✕</button>`);
+  });
+  BI_STATE.zones.forEach(z => {
+    pills.push(`<button type="button" class="active-pill" onclick="toggleBiZone('${z}')">Zona ${z} ✕</button>`);
+  });
+
+  strip.innerHTML = pills.join("");
+  strip.classList.remove("hidden");
+}
+
+function refreshAllViews() {
+  renderHeaderFilterState();
+  if (!document.getElementById("filter-sheet").classList.contains("hidden")) {
+    renderFilterSheetBody();
+  }
+  if (currentTab === "boards") renderBoardsView();
+  if (currentTab === "protocols") renderProtocolsView();
+  if (currentTab === "catalog") renderCatalogView();
+  if (currentTab === "balance") render5SisResults();
+}
+
+// ==================== 7. GAVETA DE FILTROS CRUZADOS + EXPLICAÇÕES CONCEITUAIS (ⓘ) ====================
+function openFilterSheet(tabKey) {
+  if (tabKey) activeFilterTab = tabKey;
+  document.getElementById("omni-dropdown").classList.add("hidden");
+  setFilterTab(activeFilterTab);
+  document.getElementById("filter-sheet").classList.remove("hidden");
+}
+
+function closeFilterSheet() {
+  document.getElementById("filter-sheet").classList.add("hidden");
+}
+
+function setFilterTab(tabKey) {
+  activeFilterTab = tabKey;
+  document.querySelectorAll("#filter-facet-tabs .pill-tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.ftab === tabKey);
+  });
+  renderFilterSheetBody();
+}
+
+function renderFilterSheetBody() {
+  const allPts = getPoints();
+  const body = document.getElementById("filter-sheet-body");
+  const info = FILTER_CONCEPT_TIPS[activeFilterTab];
+  const conceptBanner = info
+    ? `<div class="filter-concept-card"><div style="font-weight:800;color:var(--accent);margin-bottom:3px;">${info.titulo}</div><div>${info.corpo}</div></div>`
+    : "";
+
+  if (activeFilterTab === "pathology") {
+    const base = allPts.filter(pt => pointPassesBiFilter(pt, "pathology"));
+    const qN = norm(filterPatQuery);
+    const rows = CANONICAL_PATHOLOGY_TAGS
+      .filter(t => !qN || norm(t.label).includes(qN))
+      .map(t => {
+        const cnt = base.filter(pt => pointMatchesPathologyTag(pt, t.id)).length;
+        const sel = BI_STATE.pathologies.has(t.id);
+        return `<button type="button" class="filter-opt-row ${sel ? 'sel' : ''} ${cnt === 0 && !sel ? 'zero' : ''}" onclick="toggleBiPathology('${t.id}')">
+          <span>${t.label}</span>
+          <span class="pill-badge">${cnt}</span>
+        </button>`;
+      }).join("");
+
+    body.innerHTML = conceptBanner + `
+      <input type="search" value="${filterPatQuery.replace(/"/g, '&quot;')}" placeholder="🔎 Filtrar família de patologias..."
+        style="width:100%;height:40px;padding:0 12px;margin-bottom:10px;border-radius:10px;border:1px solid var(--border-strong);background:#fffdf9;"
+        oninput="filterPatQuery = this.value; renderFilterSheetBody();">
+      <div class="filter-opt-list">${rows}</div>`;
+    return;
+  }
+
+  if (activeFilterTab === "organ") {
+    const base = allPts.filter(pt => pointPassesBiFilter(pt, "organ"));
+    body.innerHTML = conceptBanner + `<div class="filter-opt-list">` + ORGAN_OPTIONS.map(org => {
+      const cnt = base.filter(pt => pointMatchesOrgan(pt, org)).length;
+      const sel = BI_STATE.organs.has(org);
+      return `<button type="button" class="filter-opt-row ${sel ? 'sel' : ''} ${cnt === 0 && !sel ? 'zero' : ''}" onclick="toggleBiOrgan('${org}')">
+        <span>🫁 ${org}</span>
+        <span class="pill-badge">${cnt}</span>
+      </button>`;
+    }).join("") + `</div>`;
+    return;
+  }
+
+  if (activeFilterTab === "syndrome") {
+    const base = allPts.filter(pt => pointPassesBiFilter(pt, "syndrome"));
+    body.innerHTML = conceptBanner + `<div class="filter-opt-list">` + getSyndromes().map((s, idx) => {
+      const cnt = base.filter(pt => pointMatchesSyndrome(pt, s.sindrome)).length;
+      const sel = BI_STATE.syndromes.has(s.sindrome);
+      const safeSyn = s.sindrome.replace(/'/g, "\\'");
+      return `<button type="button" class="filter-opt-row ${sel ? 'sel' : ''} ${cnt === 0 && !sel ? 'zero' : ''}" onclick="toggleBiSyndrome('${safeSyn}')">
+        <span>${s.sindrome.split(" (")[0]}</span>
+        <span class="filter-opt-right">
+          <span class="info-dot-btn" title="Ver quadro clínico e conduta" onclick="event.stopPropagation(); openConceptDetailSheet('syn', '${idx}')">i</span>
+          <span class="pill-badge">${cnt}</span>
+        </span>
+      </button>`;
+    }).join("") + `</div>`;
+    return;
+  }
+
+  if (activeFilterTab === "channel") {
+    const base = allPts.filter(pt => pointPassesBiFilter(pt, "channel"));
+    const chKeys = ["P","IG","E","Bp","C","ID","B","R","Pc","TA","VB","F","DU","RN"];
+    const chNames = Object.assign({ DU:{nome:"Dū Mài (Vaso Governador)"}, RN:{nome:"Rèn Mài (Vaso Concepção)"} }, CHANNELS);
+    body.innerHTML = conceptBanner + `<div class="filter-opt-list">` + chKeys.map(ch => {
+      const cnt = base.filter(pt => pt.channel === ch).length;
+      const sel = BI_STATE.channels.has(ch);
+      return `<button type="button" class="filter-opt-row ${sel ? 'sel' : ''} ${cnt === 0 && !sel ? 'zero' : ''}" onclick="toggleBiChannel('${ch}')">
+        <span><b>${ch}</b> — ${(chNames[ch] || {}).nome || ch}</span>
+        <span class="filter-opt-right">
+          <span class="info-dot-btn" title="Ver conexão Zàng-Fǔ Bié Tōng" onclick="event.stopPropagation(); openConceptDetailSheet('ch', '${ch}')">i</span>
+          <span class="pill-badge">${cnt}</span>
+        </span>
+      </button>`;
+    }).join("") + `</div>`;
+    return;
+  }
+
+  if (activeFilterTab === "zonetech") {
+    const baseTech = allPts.filter(pt => pointPassesBiFilter(pt, "tech"));
+    const baseZone = allPts.filter(pt => pointPassesBiFilter(pt, "zone"));
+    const renderTech = (t) => {
+      const cnt = baseTech.filter(pt => pointMatchesTech(pt, t.id)).length;
+      const sel = BI_STATE.techs.has(t.id);
+      return `<button type="button" class="filter-opt-row ${sel ? 'sel' : ''} ${cnt === 0 && !sel ? 'zero' : ''}" onclick="toggleBiTech('${t.id}')">
+        <span>${t.label}</span>
+        <span class="filter-opt-right">
+          <span class="info-dot-btn" title="Ver fundamento técnico" onclick="event.stopPropagation(); openConceptDetailSheet('tech', '${t.id}')">i</span>
+          <span class="pill-badge">${cnt}</span>
+        </span>
+      </button>`;
+    };
+
+    const tissueHtml = TECH_OPTIONS.filter(t => t.group === "tecido").map(renderTech).join("");
+    const modHtml = TECH_OPTIONS.filter(t => t.group === "tecnica").map(renderTech).join("");
+    const zoneHtml = TUNG_ZONES.filter(z => z.id !== "ALL").map(z => {
+      const cnt = baseZone.filter(pt => pt.zone === z.id).length;
+      const sel = BI_STATE.zones.has(z.id);
+      return `<button type="button" class="filter-opt-row ${sel ? 'sel' : ''} ${cnt === 0 && !sel ? 'zero' : ''}" onclick="toggleBiZone('${z.id}')">
+        <span>Zona ${z.label}</span>
+        <span class="filter-opt-right">
+          <span class="info-dot-btn" title="Ver microssistema desta zona" onclick="event.stopPropagation(); openConceptDetailSheet('zone', '${z.id}')">i</span>
+          <span class="pill-badge">${cnt}</span>
+        </span>
+      </button>`;
+    }).join("");
+
+    body.innerHTML = conceptBanner + `
+      <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;color:var(--accent);margin:4px 0 6px;">🧬 Correspondência Tecidual (Tǐ Yīng)</div>
+      <div class="filter-opt-list">${tissueHtml}</div>
+      <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;color:var(--accent);margin:14px 0 6px;">🪡 Técnica &amp; Segurança</div>
+      <div class="filter-opt-list">${modHtml}</div>
+      <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;color:var(--accent);margin:14px 0 6px;">🗺️ Zonas Somatotópicas (11–1010, DT &amp; VT)</div>
+      <div class="filter-opt-list">${zoneHtml}</div>
+    `;
+  }
+}
+
+function openConceptDetailSheet(kind, key) {
+  let title = "Fundamento Clínico";
+  let html = "";
+  if (kind === "syn") {
+    const s = getSyndromes()[parseInt(key, 10)];
+    if (!s) return;
+    title = "☯️ Síndrome Clássica";
+    html = `<div style="font-weight:800;font-size:1rem;color:var(--accent);margin-bottom:8px;">${s.sindrome}</div>
+      <div style="margin-bottom:8px;"><b>Quadro Clínico:</b> ${s.mecanismo}</div>
+      <div style="background:var(--card);padding:11px;border-radius:11px;"><b>Conduta Terapêutica:</b> ${s.conduta}</div>`;
+  } else if (kind === "ch") {
+    title = `🧭 Conexão Zàng-Fǔ Bié Tōng — Canal ${key}`;
+    html = `<div style="line-height:1.55;">${CHANNEL_BIETONG_TIPS[key] || ""}</div>`;
+  } else if (kind === "tech") {
+    const t = TECH_OPTIONS.find(x => x.id === key);
+    if (!t) return;
+    title = "🧬 Correspondência & Técnica";
+    html = `<div style="line-height:1.55;">${t.tip}</div>`;
+  } else if (kind === "zone") {
+    title = `🗺️ Microssistema — Zona ${key}`;
+    html = `<div style="line-height:1.55;">${ZONE_CONCEPT_TIPS[key] || ""}</div>`;
+  }
+  document.getElementById("aux-sheet-title").textContent = title;
+  document.getElementById("aux-sheet-body").innerHTML = html;
+  document.getElementById("aux-sheet").classList.remove("hidden");
+}
+
+// ==================== 8. BUSCA OMNIBOX & SALTO INSTANTÂNEO ====================
+function onSearchInput(val) {
+  BI_STATE.q = val;
+  refreshAllViews();
+  renderOmniDropdown(val);
+}
+
+function onSearchFocus(val) {
+  if (String(val || "").trim()) renderOmniDropdown(val);
+}
+
+function renderOmniDropdown(raw) {
+  const box = document.getElementById("omni-dropdown");
+  const q = String(raw || "").trim();
+  omniKbdIndex = -1;
+  if (!q) { box.classList.add("hidden"); return; }
+
+  const allPts = getBiFilteredPoints();
+  const pts = allPts.slice(0, 6);
+  const protos = getBiFilteredPathologies().slice(0, 6);
+  const ptSet = new Set(allPts.map(p => p.code));
+  const tGroups = expandQueryTokens(q);
+  const daomas = getDaoma().filter(d =>
+    matchAndScore([d.nome, d.alvo, d.uso || ""], tGroups) > 0 ||
+    d.codes.some(c => ptSet.has(c))
+  ).slice(0, 3);
+
+  let html = `
+    <div class="omni-row" style="background:var(--gold-soft);font-weight:700;"
+      onmousedown="event.preventDefault(); jumpToFilteredAtlas();"
+      onclick="jumpToFilteredAtlas();">
+      <span>🗺️ Destacar <b>${allPts.length} ponto(s)</b> para "${q}" no Atlas</span>
+      <span class="tag-pill">Mapa →</span>
+    </div>`;
+
+  if (protos.length) {
+    html += `<div class="omni-hdr">🩺 Protocolos Clínicos (${protos.length})</div>`;
+    html += protos.map(p => `
+      <div class="omni-row"
+        onmousedown="event.preventDefault(); jumpToProtocol('${p.id}');"
+        onclick="jumpToProtocol('${p.id}');">
+        <span><b>${highlightText(p.patologia, q)}</b> <small style="color:var(--muted);">• ${p.cat}</small></span>
+        <span class="tag-pill">${p.opcoes.length} linhas →</span>
+      </div>`).join("");
+  }
+
+  if (pts.length) {
+    html += `<div class="omni-hdr">📍 Fichas de Pontos</div>`;
+    html += pts.map(pt => `
+      <div class="omni-row"
+        onmousedown="event.preventDefault(); jumpToPoint('${pt.code}');"
+        onclick="jumpToPoint('${pt.code}');">
+        <span><b>${highlightText(pt.code + ' • ' + pt.py, q)}</b> (${pt.ideo}) — ${highlightText(pt.pt, q)}</span>
+        <span class="tag-pill">Zona ${pt.zone}</span>
+      </div>`).join("");
+  }
+
+  if (daomas.length) {
+    html += `<div class="omni-hdr">🐎 Esquadrões Dào Mǎ</div>`;
+    html += daomas.map(d => `
+      <div class="omni-row"
+        onmousedown="event.preventDefault(); jumpToDaoma();"
+        onclick="jumpToDaoma();">
+        <span><b>${highlightText(cleanClinicalText(d.nome), q)}</b> <small style="color:var(--muted);">(${d.codes.join(", ")})</small></span>
+        <span class="tag-pill">Dào Mǎ →</span>
+      </div>`).join("");
+  }
+
+  box.innerHTML = html;
+  box.classList.remove("hidden");
+}
+
+function onSearchKeydown(e) {
+  const box = document.getElementById("omni-dropdown");
+  if (e.key === "Escape") { box.classList.add("hidden"); return; }
+  if (box.classList.contains("hidden")) return;
+  const items = Array.from(box.querySelectorAll(".omni-row"));
+  if (!items.length) return;
+  if (e.key === "ArrowDown") {
+    e.preventDefault();
+    omniKbdIndex = (omniKbdIndex + 1) % items.length;
+    items.forEach((el, i) => el.classList.toggle("kbd-active", i === omniKbdIndex));
+  } else if (e.key === "ArrowUp") {
+    e.preventDefault();
+    omniKbdIndex = (omniKbdIndex - 1 + items.length) % items.length;
+    items.forEach((el, i) => el.classList.toggle("kbd-active", i === omniKbdIndex));
+  } else if (e.key === "Enter") {
+    e.preventDefault();
+    if (omniKbdIndex >= 0 && items[omniKbdIndex]) items[omniKbdIndex].click();
+    else { box.classList.add("hidden"); e.target.blur(); }
+  }
+}
+
+document.addEventListener("mousedown", (e) => {
+  if (!e.target.closest("#omni-wrap")) {
+    document.getElementById("omni-dropdown").classList.add("hidden");
+  }
+});
+
+function jumpToFilteredAtlas() {
+  document.getElementById("omni-dropdown").classList.add("hidden");
+  const pts = getBiFilteredPoints();
+  if (pts.length) {
+    const ci = getCoordsMap()[pts[0].code] || inferFallbackCoord(pts[0].code);
+    activePlateId = ci.plate;
+  }
+  switchTab("boards");
+  renderBoardsView(pts.length ? pts[0].code : undefined);
+}
+
+function jumpToPoint(code) {
+  document.getElementById("omni-dropdown").classList.add("hidden");
+  openPlateForCode(code);
+  openPointModal(code);
+}
+
+function jumpToDaoma() {
+  document.getElementById("omni-dropdown").classList.add("hidden");
+  catalogMode = "daoma";
+  switchTab("catalog");
+  setCatalogMode("daoma");
+}
+
+function jumpToProtocol(id) {
+  document.getElementById("omni-dropdown").classList.add("hidden");
+  activeProtoCat = "Todas";
+  if (!getBiFilteredPathologies().some(p => p.id === id)) {
+    BI_STATE.pathologies.clear();
+    BI_STATE.organs.clear();
+    BI_STATE.syndromes.clear();
+    BI_STATE.channels.clear();
+    BI_STATE.zones.clear();
+    BI_STATE.techs.clear();
+  }
+  selectedProtoId = id;
+  mobileProtoDetailOpen = true;
+  switchTab("protocols");
+}
+
+// ==================== 9. VIEW 1: ATLAS ANATÔMICO & DESCRITIVO ====================
+function selectAtlasPlate(plateKey) {
+  activePlateId = plateKey;
+  renderBoardsView(undefined, true);
+}
+
+function stepPlate(dir) {
+  const keys = Object.keys(getPlates());
+  if (!keys.length) return;
+  let idx = keys.indexOf(activePlateId);
+  if (idx < 0) idx = 0;
+  idx = (idx + dir + keys.length) % keys.length;
+  selectAtlasPlate(keys[idx]);
+}
+
+function openPlateForCode(code) {
+  const ci = getCoordsMap()[code] || inferFallbackCoord(code);
+  activePlateId = ci.plate;
+  switchTab("boards");
+  renderBoardsView(code, true);
+}
+
+function openPlateListSheet() {
+  const plates = getPlates();
+  const cmap = getCoordsMap();
+  const filteredSet = new Set(getBiFilteredPoints().map(p => p.code));
+  const hasF = hasActiveBiFilters();
+  const keys = Object.keys(plates);
+
+  document.getElementById("aux-sheet-title").textContent = "🗺️ Escolher Prancha Anatômica";
+  document.getElementById("aux-sheet-body").innerHTML = `<div class="filter-opt-list">` + keys.map(k => {
+    const ptsPlate = getPoints().filter(pt => (cmap[pt.code] || {}).plate === k);
+    const activeCnt = ptsPlate.filter(pt => filteredSet.has(pt.code)).length;
+    return `<button type="button" class="filter-opt-row ${k === activePlateId ? 'sel' : ''}"
+      style="${hasF && activeCnt === 0 ? 'opacity:0.45;' : ''}"
+      onclick="selectAtlasPlate('${k}'); closeAuxSheet();">
+      <span>${plates[k].title}</span>
+      <span class="pill-badge">${hasF ? activeCnt + '/' + ptsPlate.length : ptsPlate.length + ' pts'}</span>
+    </button>`;
+  }).join("") + `</div>`;
+  document.getElementById("aux-sheet").classList.remove("hidden");
+}
+
+function renderPointRowCardHtml(pt, rawQ, isHighlighted) {
+  return `
+    <article class="pt-row-card ${isHighlighted ? 'highlighted' : ''}" onclick="openPointModal('${pt.code}')">
+      <div class="pt-row-top">
+        <div>
+          <span class="pt-code-badge">${highlightText(pt.code, rawQ)}</span>
+          <span class="pt-title-txt">${highlightText(pt.py, rawQ)} <span style="font-family:serif;font-weight:600;">(${pt.ideo})</span></span>
+          <div class="pt-sub-txt" style="margin-top:2px;">${highlightText(pt.pt, rawQ)}</div>
+        </div>
+        <span class="tag-pill tap-tag" title="Filtrar Canal ${pt.channel}" onclick="event.stopPropagation(); toggleBiChannel('${pt.channel}')">
+          ${pt.channel} • ${pt.bietong}
+        </span>
+      </div>
+      <div class="pt-ind-clamp"><b>🩺</b> ${highlightText(pt.ind, rawQ)}</div>
+      <div class="pt-loc-clamp"><b>📍</b> ${highlightText(pt.loc, rawQ)}</div>
+      <div class="meta-tags-row">
+        ${pt.reaction.map(r => `<span class="tag-pill tap-tag" onclick="event.stopPropagation(); toggleBiOrgan('${r}')">🫁 ${r}</span>`).join("")}
+      </div>
+    </article>`;
+}
+
+function renderBoardsView(highlightCode, manualClick) {
+  const plates = getPlates();
+  const cmap = getCoordsMap();
+  const filteredPts = getBiFilteredPoints();
+  const filteredSet = new Set(filteredPts.map(p => p.code));
+  const hasF = hasActiveBiFilters();
+  const rawQ = BI_STATE.q;
+  const keys = Object.keys(plates);
+  if (!keys.length) return;
+  if (!plates[activePlateId]) activePlateId = keys[0];
+
+  // Auto-salto inteligente para a primeira prancha com pontos filtrados se a atual tiver 0
+  if (hasF && !manualClick && !highlightCode) {
+    const curHits = getPoints().filter(pt => (cmap[pt.code] || {}).plate === activePlateId && filteredSet.has(pt.code));
+    if (!curHits.length && filteredPts.length) {
+      const firstPl = (cmap[filteredPts[0].code] || {}).plate;
+      if (firstPl && plates[firstPl]) activePlateId = firstPl;
+    }
+  }
+
+  // 1. Faixa horizontal de Zonas (11 -> VT)
+  document.getElementById("atlas-zone-strip").innerHTML = ZONE_GROUPS.map(zg => {
+    const isCur = zg.pls.includes(activePlateId);
+    const hitCnt = hasF ? getPoints().filter(pt => zg.pls.includes((cmap[pt.code] || {}).plate) && filteredSet.has(pt.code)).length : 0;
+    const targetPl = (hasF && hitCnt > 0)
+      ? (zg.pls.find(pk => getPoints().some(pt => (cmap[pt.code] || {}).plate === pk && filteredSet.has(pt.code))) || zg.pls[0])
+      : zg.pls[0];
+    return `<button type="button" class="pill-tab ${isCur ? 'active' : ''} ${hasF && hitCnt > 0 ? 'has-hit' : ''}"
+      onclick="selectAtlasPlate('${targetPl}')">
+      <span>${zg.lbl}</span>
+      ${hasF && hitCnt > 0 ? `<span class="pill-badge">${hitCnt}</span>` : ""}
+    </button>`;
+  }).join("");
+
+  // 2. Sub-abas de Face da mesma Zona (ex.: Palmar | Dorsal ou Anterior | Lateral | Medial)
+  const curGroup = ZONE_GROUPS.find(zg => zg.pls.includes(activePlateId));
+  const subBar = document.getElementById("subplate-variants-bar");
+  if (curGroup && curGroup.pls.length > 1) {
+    subBar.innerHTML = curGroup.pls.map(pk => {
+      const cnt = getPoints().filter(pt => (cmap[pt.code] || {}).plate === pk && (!hasF || filteredSet.has(pt.code))).length;
+      return `<button type="button" class="subplate-chip ${pk === activePlateId ? 'active' : ''}" onclick="selectAtlasPlate('${pk}')">
+        ${PLATE_SHORT_LABELS[pk] || pk} (${cnt})
+      </button>`;
+    }).join("");
+    subBar.classList.remove("hidden");
+  } else {
+    subBar.classList.add("hidden");
+  }
+
+  const pl = plates[activePlateId] || { title: activePlateId, bg: "" };
+  const ptsInPlate = getPoints().filter(pt => (cmap[pt.code] || {}).plate === activePlateId);
+  const matchingInPlate = ptsInPlate.filter(pt => filteredSet.has(pt.code));
+  const listToShow = hasF ? matchingInPlate : ptsInPlate;
+
+  document.getElementById("cur-plate-title").textContent = pl.title;
+
+  // 3. Desenho Vetorial SVG com áreas de toque expandidas (r=11)
+  let dotsHtml = "";
+  ptsInPlate.forEach(pt => {
+    const ci = cmap[pt.code];
+    if (!ci) return;
+    const isMatch = filteredSet.has(pt.code);
+    const isHi = highlightCode ? (pt.code === highlightCode) : (hasF && isMatch);
+    ci.pts.forEach((xy, idx) => {
+      dotsHtml += `<circle class="svg-pt-hit" cx="${xy[0]}" cy="${xy[1]}" r="11" data-atlas-pt="${pt.code}"/>`;
+      dotsHtml += `<circle class="svg-pt-dot ${isHi ? 'svg-pt-active' : ''} ${hasF && !isMatch ? 'dimmed' : ''}"
+        cx="${xy[0]}" cy="${xy[1]}" r="${isHi ? 5.6 : 4.2}"
+        fill="${isHi ? '#c21d08' : '#b83b28'}" stroke="#fff" stroke-width="1.3"
+        data-atlas-pt="${pt.code}"/>`;
+      if (idx === 0 && (!hasF || isMatch)) {
+        dotsHtml += `<text x="${xy[0]+6}" y="${xy[1]+3}" font-size="7.5" font-weight="700" fill="#1f1a16" pointer-events="none">${pt.code}</text>`;
+      }
+    });
+  });
+
+  document.getElementById("atlas-pz-inner").innerHTML = `<svg viewBox="0 0 192 196" xmlns="http://www.w3.org/2000/svg">${pl.bg}${dotsHtml}</svg>`;
+
+  document.getElementById("atlas-status-hint").innerHTML = hasF
+    ? `<b style="color:var(--accent);">${matchingInPlate.length} ponto(s) filtrado(s)</b> nesta prancha • Use pinça para ampliar ou toque abaixo:`
+    : `Use pinça com 2 dedos para ampliar ou toque direto no ponto:`;
+
+  document.getElementById("plate-quick-chips").innerHTML = listToShow.map(pt => chipPontoHtml(pt.code)).join("");
+
+  document.getElementById("plate-list-heading").textContent = hasF
+    ? `📍 Pontos filtrados nesta prancha (${listToShow.length})`
+    : `📍 Pontos nesta prancha (${listToShow.length})`;
+
+  document.getElementById("plate-points-list").innerHTML = listToShow.length
+    ? listToShow.map(pt => renderPointRowCardHtml(pt, rawQ, highlightCode === pt.code)).join("")
+    : `<div style="background:var(--surface-elev);border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center;color:var(--muted);font-size:0.86rem;">
+        Nenhum ponto desta prancha corresponde ao filtro ativo. Selecione outra zona destacada acima ou limpe os filtros.
+      </div>`;
+
+  bindAtlasPanZoom(activePlateId !== lastZoomPlateId);
+  lastZoomPlateId = activePlateId;
+}
+
+// ==================== 10. VIEW 2: PRONTUÁRIO DE PROTOCOLOS (2 NÍVEIS NO CELULAR / SPLIT NO DESKTOP) ====================
+function setProtoCategory(cat) {
+  activeProtoCat = cat;
+  mobileProtoDetailOpen = false;
+  renderProtocolsView();
+}
+
+function openPathologyDetail(id) {
+  selectedProtoId = id;
+  mobileProtoDetailOpen = true;
+  renderProtocolsView();
+  if (!isDesktopLayout()) window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function closeMobilePathologyDetail() {
+  mobileProtoDetailOpen = false;
+  renderProtocolsView();
+}
+
+function findReversePointsForPathology(patObj) {
+  const used = new Set();
+  patObj.opcoes.forEach(o => {
+    (o.codes || []).forEach(c => used.add(c));
+    (o.aux_codes || []).forEach(c => used.add(c));
+  });
+  const kw = norm(`${patObj.patologia} ${patObj.keywords || ""}`)
+    .split(/[^a-z0-9]+/)
+    .filter(w => w.length >= 4 && !["para","como","pelo","pela","doenca","sindrome","cronica","aguda","geral"].includes(w));
+  if (!kw.length) return [];
+  return getPoints().filter(pt => !used.has(pt.code) && kw.some(w => norm(pt.ind).includes(w)));
+}
+
+function renderProtocolsView() {
+  const allFiltered = getBiFilteredPathologies();
+  const cats = ["Todas", ...Array.from(new Set(allFiltered.map(p => p.cat)))];
+  if (!cats.includes(activeProtoCat)) activeProtoCat = "Todas";
+
+  document.getElementById("proto-cat-strip").innerHTML = cats.map(c => {
+    const n = c === "Todas" ? allFiltered.length : allFiltered.filter(x => x.cat === c).length;
+    return `<button type="button" class="pill-tab ${c === activeProtoCat ? 'active' : ''}" onclick="setProtoCategory('${c}')">
+      <span>${c}</span><span class="pill-badge">${n}</span>
+    </button>`;
+  }).join("");
+
+  const list = allFiltered.filter(p => activeProtoCat === "Todas" || p.cat === activeProtoCat);
+  if (list.length && (!selectedProtoId || !list.some(p => p.id === selectedProtoId))) {
+    selectedProtoId = list[0].id;
+  }
+
+  const dirCol = document.getElementById("proto-dir-col");
+  const detCol = document.getElementById("proto-detail-col");
+  const rawQ = BI_STATE.q;
+
+  // Renderiza Diretório de Patologias
+  dirCol.innerHTML = list.length ? list.map(p => `
+    <div class="proto-dir-item ${p.id === selectedProtoId ? 'active' : ''}" onclick="openPathologyDetail('${p.id}')">
+      <div style="min-width:0;">
+        <div class="proto-dir-cat">${p.cat}</div>
+        <div class="proto-dir-name">${highlightText(p.patologia, rawQ)}</div>
+        <div class="proto-dir-sum">${cleanClinicalText(p.resumo)}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;">
+        <span class="tag-pill">${p.opcoes.length} linhas</span>
+        <span style="color:var(--accent);font-weight:800;font-size:0.9rem;">→</span>
+      </div>
+    </div>
+  `).join("") : `<div style="padding:22px;text-align:center;color:var(--muted);background:var(--surface-elev);border-radius:14px;border:1px solid var(--border);">Nenhuma patologia atende aos filtros atuais.</div>`;
+
+  // Controle de visibilidade Mobile (2 níveis limpos) vs Desktop (2 colunas lado a lado)
+  const p = list.find(x => x.id === selectedProtoId) || list[0];
+  if (!isDesktopLayout()) {
+    dirCol.classList.toggle("hidden", mobileProtoDetailOpen && Boolean(p));
+    detCol.classList.toggle("hidden", !mobileProtoDetailOpen || !p);
+  } else {
+    dirCol.classList.remove("hidden");
+    detCol.classList.remove("hidden");
+  }
+
+  if (!p) {
+    detCol.innerHTML = "";
+    return;
+  }
+
+  const headerCodes = [];
+  p.opcoes.forEach(op => (op.codes || []).forEach(c => { if (!headerCodes.includes(c)) headerCodes.push(c); }));
+  const revPts = findReversePointsForPathology(p);
+
+  detCol.innerHTML = `
+    <button type="button" class="back-nav-btn" onclick="closeMobilePathologyDetail()">
+      ← Voltar às Patologias (${list.length})
+    </button>
+
+    <div class="rx-card" style="border-left-color:var(--gold);margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+        <div>
+          <div class="proto-dir-cat">${p.cat}</div>
+          <h2 style="margin:2px 0 0;font-size:1.12rem;color:var(--text);">${p.patologia}</h2>
+        </div>
+        <span class="tag-pill">${p.opcoes.length} linhas de prescrição</span>
+      </div>
+      ${p.resumo ? `<div style="font-size:0.85rem;color:var(--text);background:var(--card);padding:9px 11px;border-radius:9px;"><b>🧭 Diretriz Clínica:</b> ${cleanClinicalText(p.resumo)}</div>` : ""}
+      ${headerCodes.length ? renderProtocolMapsStripHtml(headerCodes) : ""}
+    </div>
+
+    <div class="clean-list">
+      ${p.opcoes.map((op, i) => {
+        const mainCodes = op.codes || [];
+        const mainSet = new Set(mainCodes);
+        const auxCodes = (op.aux_codes && op.aux_codes.length)
+          ? op.aux_codes.filter(c => !mainSet.has(c))
+          : extractTungCodesFromText(`${op.titulo} ${op.guia} ${op.conduta}`, mainSet);
+        const allLineCodes = mainCodes.concat(auxCodes);
+
+        return `
+        <div class="rx-card ${op.tipo === 'bleed' ? 'bleed' : (op.tipo === 'alt' ? 'alt' : '')}">
+          <div><span class="rx-tier-badge">Linha ${i + 1} • ${cleanClinicalText(op.tier)}</span></div>
+          <div style="font-weight:800;font-size:0.98rem;">${cleanClinicalText(op.titulo)}</div>
+          ${mainCodes.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">${mainCodes.map(chipPontoHtml).join("")}</div>` : ""}
+          ${allLineCodes.length ? renderProtocolMapsStripHtml(allLineCodes) : ""}
+          <div style="font-size:0.83rem;">
+            <b>🧭 Guia / Sinergia:</b> ${cleanClinicalText(op.guia)}
+            ${auxCodes.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;">${auxCodes.map(chipPontoHtml).join("")}</div>` : ""}
+          </div>
+          <div style="font-size:0.8rem;color:var(--muted);border-top:1px dashed var(--border);padding-top:7px;">
+            <b>⚡ Conduta &amp; Técnica:</b> ${cleanClinicalText(op.conduta)}
+          </div>
+        </div>`;
+      }).join("")}
+    </div>
+
+    ${revPts.length ? `
+    <div style="margin-top:12px;background:var(--gold-soft);border:1px dashed #d8be84;border-radius:12px;padding:12px;">
+      <div style="font-weight:800;font-size:0.81rem;color:#7a540c;margin-bottom:6px;">
+        🔎 Outros pontos com indicação direta (${revPts.length}):
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;">${revPts.map(pt => chipPontoHtml(pt.code)).join("")}</div>
+    </div>` : ""}
+  `;
+}
+
+// ==================== 11. VIEW 3: CATÁLOGO DE PONTOS, DÀO MǍ, ÓRGÃOS & SÍNDROMES ====================
+function setCatalogMode(mode) {
+  catalogMode = mode;
+  ["points","daoma","organs","syndromes"].forEach(m => {
+    document.getElementById("cseg-" + m).classList.toggle("active", m === mode);
+  });
+  renderCatalogView();
+}
+
+function renderCatalogView() {
+  const pts = getBiFilteredPoints();
+  const ptSet = new Set(pts.map(p => p.code));
+  const hasF = hasActiveBiFilters();
+  const rawQ = BI_STATE.q;
+
+  const daomaList = getDaoma().filter(d => !hasF || d.codes.some(c => ptSet.has(c)));
+  const synList = getSyndromes().filter(s => !hasF || pts.some(pt => pointMatchesSyndrome(pt, s.sindrome)));
+
+  document.getElementById("ccnt-points").textContent = `(${pts.length})`;
+  document.getElementById("ccnt-daoma").textContent = `(${daomaList.length})`;
+  document.getElementById("ccnt-syn").textContent = `(${synList.length})`;
+
+  const box = document.getElementById("catalog-results-box");
+
+  if (catalogMode === "points") {
+    if (!pts.length) {
+      box.innerHTML = `<div style="text-align:center;padding:28px;background:var(--surface-elev);border-radius:14px;border:1px solid var(--border);color:var(--muted);">
+        Nenhum ponto encontrado para esta combinação.<br>
+        <button type="button" class="icon-pill-btn" style="margin-top:10px;" onclick="clearAllBiFilters()">✕ Limpar filtros</button>
+      </div>`;
+      return;
+    }
+    box.innerHTML = `<div class="clean-list grid-2col">` + pts.map(pt => renderPointRowCardHtml(pt, rawQ, false)).join("") + `</div>`;
+    return;
+  }
+
+  if (catalogMode === "daoma") {
+    box.innerHTML = `<div class="clean-list grid-2col">` + daomaList.map(d => {
+      const mainSet = new Set(d.codes || []);
+      const extraCodes = extractTungCodesFromText(`${d.sinergia || ""} ${d.uso || ""}`, mainSet);
+      return `
+      <div class="rx-card">
+        <div style="font-weight:800;font-size:0.97rem;color:var(--accent);">🐎 ${highlightText(cleanClinicalText(d.nome), rawQ)}</div>
+        <div style="font-size:0.81rem;font-weight:700;">${highlightText(cleanClinicalText(d.alvo), rawQ)} <span class="tag-pill">${d.zona}</span></div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;">${d.codes.map(chipPontoHtml).join("")}</div>
+        ${renderProtocolMapsStripHtml(d.codes)}
+        ${d.config ? `
+          <details style="font-size:0.81rem;background:var(--card);padding:9px 11px;border-radius:9px;">
+            <summary style="font-weight:800;cursor:pointer;color:var(--text);">📐 Técnica, Ordem, Profundidade &amp; Mecanismo</summary>
+            <div style="margin-top:8px;display:flex;flex-direction:column;gap:5px;">
+              <div><b>Geometria:</b> ${cleanClinicalText(d.config)}</div>
+              <div><b>Ordem:</b> ${cleanClinicalText(d.ordem)}</div>
+              <div><b>Profundidade:</b> ${cleanClinicalText(d.profundidade)}</div>
+              <div><b>Lateralidade:</b> ${cleanClinicalText(d.lateralidade)}</div>
+              <div><b>Mecanismo:</b> ${cleanClinicalText(d.mecanismo)}</div>
+              <div><b>Sinergia &amp; Dòng Qì:</b> ${cleanClinicalText(d.sinergia)}</div>
+              ${extraCodes.length ? `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;">${extraCodes.map(chipPontoHtml).join("")}</div>` : ""}
+            </div>
+          </details>
+        ` : `<div style="font-size:0.82rem;">${cleanClinicalText(d.uso)}</div>`}
+      </div>`;
+    }).join("") + `</div>`;
+    return;
+  }
+
+  if (catalogMode === "organs") {
+    box.innerHTML = `<div class="clean-list grid-2col">` + ORGAN_OPTIONS.map(org => {
+      const orgPts = pts.filter(p => pointMatchesOrgan(p, org));
+      if (hasF && !orgPts.length) return "";
+      const isSel = BI_STATE.organs.has(org);
+      return `
+        <div class="rx-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-weight:800;font-size:0.96rem;color:var(--accent);">🫁 ${org} (${orgPts.length})</span>
+            <button type="button" class="icon-pill-btn" style="height:30px;font-size:0.74rem;" onclick="toggleBiOrgan('${org}')">${isSel ? '✓ Filtrado' : 'Filtrar'}</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;">${orgPts.map(p => chipPontoHtml(p.code)).join("")}</div>
+        </div>`;
+    }).join("") + `</div>`;
+    return;
+  }
+
+  if (catalogMode === "syndromes") {
+    box.innerHTML = `<div class="clean-list grid-2col">` + synList.map(s => {
+      const matchingPts = pts.filter(pt => pointMatchesSyndrome(pt, s.sindrome));
+      const isSel = BI_STATE.syndromes.has(s.sindrome);
+      const safeSyn = s.sindrome.replace(/'/g, "\\'");
+      return `
+        <div class="rx-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+            <span style="font-weight:800;font-size:0.94rem;color:var(--accent);">☯️ ${highlightText(s.sindrome, rawQ)}</span>
+            <button type="button" class="icon-pill-btn" style="height:30px;font-size:0.73rem;flex-shrink:0;" onclick="toggleBiSyndrome('${safeSyn}')">${isSel ? '✓ Ativa' : 'Filtrar'}</button>
+          </div>
+          <div style="font-size:0.82rem;"><b>Quadro:</b> ${s.mecanismo}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;">${matchingPts.map(p => chipPontoHtml(p.code)).join("")}</div>
+          <div style="font-size:0.79rem;color:var(--muted);border-top:1px dashed var(--border);padding-top:6px;">${s.conduta}</div>
+        </div>`;
+    }).join("") + `</div>`;
+  }
+}
+
+// ==================== 12. GAVETA DE FICHA COMPLETA DO PONTO ====================
+function openPointModal(code) {
+  const pt = getPoints().find(p => p.code === code);
+  if (!pt) return;
+  const relatedProtos = getPathologies().filter(pr => pr.opcoes.some(o => (o.codes || []).concat(o.aux_codes || []).includes(code)));
+
+  document.getElementById("point-sheet-hdr").innerHTML = `
+    <div>
+      <div style="font-size:1.12rem;font-weight:800;color:var(--accent);line-height:1.2;">${pt.code} • ${pt.py} <span style="font-family:serif;">(${pt.ideo})</span></div>
+      <div style="font-size:0.82rem;font-weight:700;color:var(--muted);margin-top:2px;">${pt.pt} • Zona ${pt.zone}.00</div>
+    </div>
+    <button type="button" class="icon-pill-btn" style="height:34px;padding:0 12px;" onclick="closePointModal()">✕ Fechar</button>
+  `;
+
+  document.getElementById("point-sheet-body").innerHTML = `
+    <div style="display:flex;gap:12px;align-items:center;background:var(--card);padding:10px 12px;border-radius:13px;margin-bottom:12px;">
+      <div style="width:94px;height:102px;background:#fffdf9;border:1px solid var(--border);border-radius:10px;padding:4px;flex-shrink:0;">
+        ${renderAnatomySvg(pt.code)}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:0;">
+        <div class="meta-tags-row">
+          <span class="tag-pill tap-tag" onclick="closePointModal(); clearAllBiFilters(); toggleBiChannel('${pt.channel}'); switchTab('catalog');">🧭 Canal ${pt.channel} (${pt.bietong})</span>
+          ${pt.reaction.map(r => `<span class="tag-pill tap-tag" onclick="closePointModal(); clearAllBiFilters(); toggleBiOrgan('${r}'); switchTab('catalog');">🫁 ${r}</span>`).join("")}
+        </div>
+        <button type="button" class="icon-pill-btn" style="align-self:flex-start;height:34px;color:var(--accent);border-color:var(--accent);" onclick="closePointModal(); openPlateForCode('${pt.code}')">
+          🗺️ Destacar na Prancha do Atlas
+        </button>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:10px;font-size:0.88rem;">
+      <div><b>📍 Localização Anatômica:</b><br>${pt.loc}</div>
+      <div><b>🪡 Punção &amp; Manipulação:</b><br>${pt.manip}</div>
+      <div><b>🩺 Indicações Clínicas:</b><br>${pt.ind}</div>
+      <div style="background:var(--card);padding:11px 13px;border-radius:11px;font-size:0.84rem;">
+        <b>☯️ Fundamento &amp; Mecanismo:</b><br>${cleanClinicalText(pt.mech)}
+      </div>
+    </div>
+
+    ${relatedProtos.length ? `
+    <div style="border-top:1px solid var(--border);margin-top:14px;padding-top:12px;">
+      <div style="font-size:0.82rem;font-weight:800;margin-bottom:8px;">🩺 Presente em ${relatedProtos.length} protocolo(s) clínico(s):</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        ${relatedProtos.map(rp => `<button type="button" class="icon-pill-btn" style="height:34px;font-size:0.78rem;" onclick="closePointModal(); jumpToProtocol('${rp.id}')">${rp.patologia} →</button>`).join("")}
+      </div>
+    </div>` : ""}
+  `;
+
+  document.getElementById("point-sheet").classList.remove("hidden");
+}
+
+function closePointModal() {
+  document.getElementById("point-sheet").classList.add("hidden");
+}
+
+function closeAuxSheet() {
+  document.getElementById("aux-sheet").classList.add("hidden");
+}
+
+function openAboutSheet() {
+  document.getElementById("aux-sheet-title").textContent = "🏛️ Instituto Huashan & Como Usar";
+  document.getElementById("aux-sheet-body").innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:12px;font-size:0.87rem;">
+      <div style="background:var(--card);padding:13px;border-radius:13px;border:1px solid var(--border);">
+        <div style="font-weight:800;color:var(--accent);font-size:0.95rem;margin-bottom:4px;">Instituto Huashan de Artes Taoístas</div>
+        <div>📩 Informações e atendimentos: <a href="https://wa.me/5511989442077" target="_blank" style="color:var(--accent);font-weight:700;">WhatsApp +55 11 98944-2077</a></div>
+        <div>✉️ E-mail: <a href="mailto:institutohuashan@gmail.com" style="color:var(--accent);font-weight:700;">institutohuashan@gmail.com</a></div>
+        <div style="margin-top:8px;">🎓 Formação completa: <a href="https://www.institutohuashan.com/" target="_blank" style="color:var(--accent);font-weight:700;">Conheça nosso Curso de Acupuntura de Mestre Tung →</a></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="font-weight:800;">✨ Fluxo Clínico Rápido</div>
+        <div><b>1. Atlas Anatômico:</b> Escolha a Zona na faixa superior, amplie o desenho com 2 dedos (pinça) e toque em qualquer ponto para abrir sua ficha.</div>
+        <div><b>2. Prontuário de Protocolos:</b> Toque na aba <b>🩺 Protocolos</b> para abrir o diretório limpo de 54 patologias; ao escolher uma queixa, veja todas as linhas de prescrição e seus mapas multi-zona.</div>
+        <div><b>3. Filtros Cruzados &amp; Teoria (ⓘ):</b> Toque em <b>🎛️ Filtros</b> ao lado da busca para cruzar sintomas, órgãos de reação, síndromes, canais Bié Tōng e correspondências teciduais. Toque nos botões <b>i</b> para estudar o conceito clássico.</div>
+      </div>
+    </div>
+  `;
+  document.getElementById("aux-sheet").classList.remove("hidden");
+}
+
+function cycleFontScale() {
+  const steps = [1, 1.08, 1.16];
+  const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--font-scale")) || 1;
+  let idx = steps.findIndex(s => Math.abs(s - cur) < 0.03) + 1;
+  if (idx >= steps.length || idx < 0) idx = 0;
+  const v = steps[idx];
+  document.documentElement.style.setProperty("--font-scale", v);
+  document.getElementById("font-scale-lbl").textContent = Math.round(v * 100) + "%";
+}
+
+// ==================== 13. VIEW 4: CALCULADORA DOS 5 SISTEMAS & EQUILÍBRIO GLOBAL ====================
+function setBalanceMode(mode) {
+  document.getElementById("bseg-5sis").classList.toggle("active", mode === "5sis");
+  document.getElementById("bseg-global").classList.toggle("active", mode === "global");
+  document.getElementById("balance-5sis-pane").classList.toggle("hidden", mode !== "5sis");
+  document.getElementById("balance-global-pane").classList.toggle("hidden", mode !== "global");
+}
+
+function setGlobalVisual(mode) {
+  globalVisualMode = mode;
+  document.getElementById("gvis-apk").classList.toggle("active", mode === "apk");
+  document.getElementById("gvis-svg").classList.toggle("active", mode === "svg");
+  renderGlobalMatrices();
+}
+
+function init5SisSelector() {
+  document.getElementById("ch-selector-grid").innerHTML = Object.values(CHANNELS).map(c => `
+    <button type="button" class="ch-btn" id="chbtn-${c.id}" onclick="toggleCh5Sis('${c.id}')">
+      <span style="font-weight:800;font-size:0.86rem;"><b class="el-${c.el}">${c.id}</b> • ${c.nome}</span>
+      <span style="font-size:0.68rem;color:var(--muted);">${c.limb === "hand" ? "Mão" : "Pé"} • ${c.el}</span>
+    </button>`).join("");
+  render5SisResults();
+}
+
+function toggleCh5Sis(id) {
+  const idx = sel5Sis.indexOf(id);
+  if (idx >= 0) sel5Sis.splice(idx, 1);
+  else if (sel5Sis.length < 6) sel5Sis.push(id);
+  Object.keys(CHANNELS).forEach(k => document.getElementById("chbtn-" + k).classList.toggle("sel", sel5Sis.includes(k)));
+  render5SisResults();
+}
+
+function clear5Sis() {
+  sel5Sis = [];
+  Object.keys(CHANNELS).forEach(k => document.getElementById("chbtn-" + k).classList.remove("sel"));
+  render5SisResults();
+}
+
+function filterCatalogByChannel(chId) {
+  BI_STATE.channels.clear();
+  BI_STATE.channels.add(chId);
+  catalogMode = "points";
+  refreshAllViews();
+  switchTab("catalog");
+  setCatalogMode("points");
+}
+
+function render5SisResults() {
+  const out = document.getElementById("res-5sis-list");
+  if (!out) return;
+  if (!sel5Sis.length) {
+    out.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:18px;background:var(--surface-elev);border-radius:13px;border:1px solid var(--border);font-size:0.84rem;">Selecione acima os meridianos dolorosos/afetados para calcular os canais equilibrantes.</div>`;
+    return;
+  }
+  const results = [];
+  Object.keys(CHANNELS).forEach(cand => {
+    const rels = [];
+    let ok = true;
+    for (const target of sel5Sis) {
+      const hits = [];
+      FIVE_SYSTEMS_MAP[target].forEach((c, idx) => { if (c === cand) hits.push(idx + 1); });
+      if (!hits.length) { ok = false; break; }
+      rels.push({ target, hits });
+    }
+    if (ok) results.push({ cand, rels });
+  });
+
+  if (!results.length) {
+    out.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--fire);font-weight:700;padding:18px;background:var(--surface-elev);border-radius:13px;border:1px solid var(--border);">Nenhum canal único equilibra todos juntos — alterne para <b>Equilíbrio Global (4 Membros)</b> acima.</div>`;
+    return;
+  }
+
+  out.innerHTML = results.map(r => {
+    const c = CHANNELS[r.cand];
+    const sysLines = r.rels.map(rl =>
+      `<div>• Equilibra <b>${CHANNELS[rl.target].nome}</b> via Sist. <b>${rl.hits.join(", ")}</b>${rl.hits.includes(2) ? ' <span class="tag-pill" style="color:var(--accent);">Bié Tōng</span>' : ""}</div>`
+    ).join("");
+    const chPts = getBiFilteredPoints().filter(pt => pt.channel === r.cand);
+    const chips = chPts.slice(0, 7).map(pt => chipPontoHtml(pt.code)).join("");
+    return `
+      <div class="rx-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:1rem;font-weight:800;" class="el-${c.el}">${c.id} — ${c.nome}</span>
+          <button type="button" class="icon-pill-btn" style="height:30px;font-size:0.73rem;" onclick="filterCatalogByChannel('${c.id}')">Ver ${chPts.length} pts →</button>
+        </div>
+        <div style="font-size:0.82rem;display:flex;flex-direction:column;gap:3px;">${sysLines}</div>
+        ${chips ? `<div style="display:flex;flex-wrap:wrap;gap:5px;border-top:1px dashed var(--border);padding-top:7px;">${chips}</div>` : ""}
+      </div>`;
+  }).join("");
+}
+
+function svgPattern(type) {
+  const h = (type === "empe" || type === "square");
+  const v = (type === "deitado" || type === "square");
+  const x = (type === "empe" || type === "deitado");
+  return `
+    <svg viewBox="0 0 80 80" width="78" height="78">
+      <circle cx="40" cy="14" r="6" fill="none" stroke="#8c7b65" stroke-width="1.8"/>
+      <line x1="40" y1="20" x2="40" y2="48" stroke="#8c7b65" stroke-width="1.8"/>
+      <line x1="14" y1="26" x2="66" y2="26" stroke="#8c7b65" stroke-width="1.8"/>
+      <line x1="40" y1="48" x2="18" y2="70" stroke="#8c7b65" stroke-width="1.8"/>
+      <line x1="40" y1="48" x2="62" y2="70" stroke="#8c7b65" stroke-width="1.8"/>
+      ${h ? '<line x1="14" y1="18" x2="66" y2="18" stroke="#b8251e" stroke-width="3"/><line x1="14" y1="68" x2="66" y2="68" stroke="#b8251e" stroke-width="3"/>' : ''}
+      ${v ? '<line x1="14" y1="18" x2="14" y2="68" stroke="#b8251e" stroke-width="3"/><line x1="66" y1="18" x2="66" y2="68" stroke="#b8251e" stroke-width="3"/>' : ''}
+      ${x ? '<line x1="14" y1="18" x2="66" y2="68" stroke="#b8251e" stroke-width="3"/><line x1="66" y1="18" x2="14" y2="68" stroke="#b8251e" stroke-width="3"/>' : ''}
+    </svg>`;
+}
+
+function initGlobalSelects() {
+  const hands = `<option value="">Qualquer Mão</option>` + ["P","Pc","C","IG","TA","ID"].map(k => `<option value="${k}">${k} — ${CHANNELS[k].nome}</option>`).join("");
+  const feet = `<option value="">Qualquer Pé</option>` + ["Bp","F","R","E","VB","B"].map(k => `<option value="${k}">${k} — ${CHANNELS[k].nome}</option>`).join("");
+  document.getElementById("g-p1").innerHTML = hands;
+  document.getElementById("g-p2").innerHTML = hands;
+  document.getElementById("g-p3").innerHTML = feet;
+  document.getElementById("g-p4").innerHTML = feet;
+  renderGlobalMatrices();
+}
+
+function clearGlobal() {
+  ["g-p1","g-p2","g-p3","g-p4"].forEach(id => document.getElementById(id).value = "");
+  renderGlobalMatrices();
+}
+
+function renderGlobalMatrices() {
+  const v1 = document.getElementById("g-p1").value, v2 = document.getElementById("g-p2").value;
+  const v3 = document.getElementById("g-p3").value, v4 = document.getElementById("g-p4").value;
+  const filtered = GLOBAL_MATRICES.filter(m => (!v1 || m[0]===v1) && (!v2 || m[1]===v2) && (!v3 || m[2]===v3) && (!v4 || m[3]===v4));
+  const labelPat = { empe:"Ampulheta Horizontal (— + X)", deitado:"Ampulheta Vertical (| + X)", square:"Quadrado Fechado (□)" };
+
+  document.getElementById("res-global-list").innerHTML = filtered.map(m => {
+    const apkImgs = window.TUNG_APK_IMAGES || {};
+    const centerVisual = (globalVisualMode === "apk" && apkImgs[m[4]])
+      ? `<img src="${apkImgs[m[4]]}" alt="${labelPat[m[4]]}">`
+      : svgPattern(m[4]);
+    return `
+    <div class="rx-card" style="gap:7px;">
+      <div style="text-align:center;font-size:0.74rem;font-weight:800;color:var(--muted);">${labelPat[m[4]]}</div>
+      <div class="matrix-box">
+        <div class="matrix-ch el-${CHANNELS[m[0]].el}" onclick="filterCatalogByChannel('${m[0]}')">${m[0]}<br><small>${CHANNELS[m[0]].nome}</small></div>
+        <div class="matrix-center-img">${centerVisual}</div>
+        <div class="matrix-ch el-${CHANNELS[m[1]].el}" onclick="filterCatalogByChannel('${m[1]}')">${m[1]}<br><small>${CHANNELS[m[1]].nome}</small></div>
+        <div class="matrix-ch el-${CHANNELS[m[2]].el}" onclick="filterCatalogByChannel('${m[2]}')">${m[2]}<br><small>${CHANNELS[m[2]].nome}</small></div>
+        <div class="matrix-ch el-${CHANNELS[m[3]].el}" onclick="filterCatalogByChannel('${m[3]}')">${m[3]}<br><small>${CHANNELS[m[3]].nome}</small></div>
+      </div>
+    </div>`;
+  }).join("") || `<div style="grid-column:1/-1;text-align:center;color:var(--fire);padding:18px;">Nenhuma matriz corresponde aos canais selecionados.</div>`;
+}
+
+// ==================== 14. MOTOR DE PINCH-TO-ZOOM & PAN DO ATLAS ====================
+let lastZoomPlateId = "";
+let pzBound = false;
+const ATLAS_PZ = { scale: 1, tx: 0, ty: 0, minScale: 1, maxScale: 4.5 };
+
+function clampAtlasTransform() {
+  const vp = document.getElementById("atlas-pz-viewport");
+  if (!vp) return;
+  const w = vp.clientWidth || 320;
+  const h = vp.clientHeight || 326;
+  if (ATLAS_PZ.scale <= 1.01) {
+    ATLAS_PZ.scale = 1; ATLAS_PZ.tx = 0; ATLAS_PZ.ty = 0;
+    return;
+  }
+  ATLAS_PZ.tx = Math.min(0, Math.max(w - w * ATLAS_PZ.scale, ATLAS_PZ.tx));
+  ATLAS_PZ.ty = Math.min(0, Math.max(h - h * ATLAS_PZ.scale, ATLAS_PZ.ty));
+}
+
+function applyAtlasTransform() {
+  const inner = document.getElementById("atlas-pz-inner");
+  const pct = document.getElementById("atlas-zoom-pct");
+  if (!inner) return;
+  clampAtlasTransform();
+  inner.style.transform = `translate(${ATLAS_PZ.tx.toFixed(1)}px, ${ATLAS_PZ.ty.toFixed(1)}px) scale(${ATLAS_PZ.scale.toFixed(3)})`;
+  if (pct) pct.textContent = Math.round(ATLAS_PZ.scale * 100) + "%";
+}
+
+function resetAtlasZoom() {
+  ATLAS_PZ.scale = 1; ATLAS_PZ.tx = 0; ATLAS_PZ.ty = 0;
+  applyAtlasTransform();
+}
+
+function zoomAtlasAt(newScale, cx, cy) {
+  const clamped = Math.min(ATLAS_PZ.maxScale, Math.max(ATLAS_PZ.minScale, newScale));
+  const ratio = clamped / ATLAS_PZ.scale;
+  ATLAS_PZ.tx = cx - (cx - ATLAS_PZ.tx) * ratio;
+  ATLAS_PZ.ty = cy - (cy - ATLAS_PZ.ty) * ratio;
+  ATLAS_PZ.scale = clamped;
+  applyAtlasTransform();
+}
+
+function stepAtlasZoom(delta) {
+  const vp = document.getElementById("atlas-pz-viewport");
+  if (!vp) return;
+  zoomAtlasAt(ATLAS_PZ.scale + delta, vp.clientWidth / 2, vp.clientHeight / 2);
+}
+
+function bindAtlasPanZoom(resetTransform) {
+  const vp = document.getElementById("atlas-pz-viewport");
+  if (!vp) return;
+  if (resetTransform) {
+    ATLAS_PZ.scale = 1; ATLAS_PZ.tx = 0; ATLAS_PZ.ty = 0;
+  }
+  applyAtlasTransform();
+  if (pzBound) return;
+  pzBound = true;
+
+  let isDragging = false, moved = false;
+  let startX = 0, startY = 0, startTx = 0, startTy = 0;
+  let pinchDist = 0, pinchScale = 1, lastTap = 0, touchTarget = null;
+
+  vp.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const r = vp.getBoundingClientRect();
+    zoomAtlasAt(ATLAS_PZ.scale * (e.deltaY < 0 ? 1.18 : 0.85), e.clientX - r.left, e.clientY - r.top);
+  }, { passive: false });
+
+  vp.addEventListener("mousedown", (e) => {
+    if (e.button !== 0) return;
+    isDragging = true; moved = false;
+    startX = e.clientX; startY = e.clientY;
+    startTx = ATLAS_PZ.tx; startTy = ATLAS_PZ.ty;
+    if (ATLAS_PZ.scale > 1) vp.classList.add("panning");
+  });
+
+  vp.addEventListener("mousemove", (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - startX, dy = e.clientY - startY;
+    if (Math.hypot(dx, dy) > 4) moved = true;
+    if (ATLAS_PZ.scale > 1 && moved) {
+      ATLAS_PZ.tx = startTx + dx; ATLAS_PZ.ty = startTy + dy;
+      applyAtlasTransform();
+    }
+  });
+
+  vp.addEventListener("mouseup", (e) => {
+    if (!isDragging) return;
+    isDragging = false; vp.classList.remove("panning");
+    if (!moved) {
+      const ptEl = e.target.closest && e.target.closest("[data-atlas-pt]");
+      if (ptEl) openPointModal(ptEl.dataset.atlasPt);
+    }
+  });
+  vp.addEventListener("mouseleave", () => { isDragging = false; vp.classList.remove("panning"); });
+
+  vp.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 2) {
+      moved = true;
+      pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY) || 1;
+      pinchScale = ATLAS_PZ.scale;
+    } else if (e.touches.length === 1) {
+      moved = false;
+      touchTarget = document.elementFromPoint(e.touches[0].clientX, e.touches[0].clientY);
+      startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+      startTx = ATLAS_PZ.tx; startTy = ATLAS_PZ.ty;
+    }
+  }, { passive: true });
+
+  vp.addEventListener("touchmove", (e) => {
+    if (e.touches.length === 2) {
+      e.preventDefault();
+      const r = vp.getBoundingClientRect();
+      const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2 - r.left;
+      const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2 - r.top;
+      const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY) || 1;
+      zoomAtlasAt(pinchScale * (dist / pinchDist), midX, midY);
+      moved = true;
+    } else if (e.touches.length === 1) {
+      const dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+      if (Math.hypot(dx, dy) > 7) moved = true;
+      if (ATLAS_PZ.scale > 1 && moved) {
+        e.preventDefault();
+        ATLAS_PZ.tx = startTx + dx; ATLAS_PZ.ty = startTy + dy;
+        applyAtlasTransform();
+      }
+    }
+  }, { passive: false });
+
+  vp.addEventListener("touchend", (e) => {
+    if (e.touches.length > 0) return;
+    if (!moved) {
+      const ptEl = touchTarget && touchTarget.closest && touchTarget.closest("[data-atlas-pt]");
+      if (ptEl) {
+        e.preventDefault();
+        openPointModal(ptEl.dataset.atlasPt);
+        return;
+      }
+      const now = Date.now();
+      if (now - lastTap < 280) {
+        const r = vp.getBoundingClientRect();
+        if (ATLAS_PZ.scale > 1.2) resetAtlasZoom();
+        else zoomAtlasAt(2.2, startX - r.left, startY - r.top);
+        lastTap = 0;
+      } else {
+        lastTap = now;
+      }
+    }
+  });
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && !["INPUT","TEXTAREA","SELECT"].includes((document.activeElement || {}).tagName)) {
+    e.preventDefault();
+    document.getElementById("global-search-input").focus();
+  }
+  if (e.key === "Escape") {
+    closePointModal();
+    closeFilterSheet();
+    closeAuxSheet();
+    document.getElementById("omni-dropdown").classList.add("hidden");
+  }
+});
+
+window.addEventListener("resize", () => {
+  if (currentTab === "protocols") renderProtocolsView();
+});
+
+window.addEventListener("DOMContentLoaded", () => {
+  if (!getPoints().length) {
+    document.getElementById("plate-points-list").innerHTML = `<div style="padding:20px;text-align:center;color:var(--fire);font-weight:700;background:#fff5f5;border:1px solid #efb9b9;border-radius:12px;">⚠️ Mantenha <code>tung_db.js</code> e <code>tung_svg_maps.js</code> na mesma pasta deste <code>index.html</code>.</div>`;
+  }
+  init5SisSelector();
+  initGlobalSelects();
+  renderHeaderFilterState();
+  renderBoardsView();
+});
+</script>
+</body>
+</html>
