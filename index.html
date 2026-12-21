@@ -1,0 +1,3543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>TungDex &amp; Atlas Anatômico — Instituto Huashan de Artes Taoístas</title>
+<meta name="theme-color" content="#fbf9f5">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Catálogo rápido estilo Pokédex e Explorador Anatômico SVG de Acupuntura de Mestre Tung (Dǒng Shì Qí Xué) — Instituto Huashan.">
+<link rel="icon" type="image/x-icon" href="instituto_huashan.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f3efe7;
+    --surface: #fbf9f5;
+    --elev: #ffffff;
+    --card: #f5f0e6;
+    --row-alt: #faf7f1;
+    --row-hover: #fdf1ee;
+    --border: #e1d9ca;
+    --border-strong: #cbbda7;
+    --text: #1e1915;
+    --muted: #685d51;
+    --accent: #b83b28;
+    --accent-dark: #8e2919;
+    --accent-soft: #fcefed;
+    --gold: #9a6d14;
+    --gold-soft: #fdf5e4;
+
+    /* Cores dos 5 Elementos (Badges estilo Type-Pill do PokemonDB!) */
+    --wood-bg: #e5f4e7; --wood-fg: #1b6622; --wood-bd: #b7dfb9;
+    --fire-bg: #fde8e7; --fire-fg: #b0231c; --fire-bd: #f3b8b5;
+    --earth-bg: #faefe0; --earth-fg: #825311; --earth-bd: #e5caa3;
+    --metal-bg: #eaeff2; --metal-fg: #3c525c; --metal-bd: #c4d1d8;
+    --water-bg: #e6effa; --water-fg: #124d96; --water-bd: #b6d0f0;
+    --extra-bg: #f1ebf8; --extra-fg: #59358c; --extra-bd: #d3c2ea;
+
+    --font-scale: 1;
+    --radius-lg: 16px;
+    --radius-md: 11px;
+    --radius-sm: 7px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    font-size: calc(15px * var(--font-scale));
+    background: var(--bg);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    overflow-x: hidden;
+    padding-bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+
+  input, select, button, textarea { font-family: inherit; }
+  @media (max-width: 959px) {
+    input[type="search"], input[type="text"], select {
+      font-size: 16px !important; /* Zero auto-zoom intrusivo no iPhone */
+    }
+  }
+
+  .hidden { display: none !important; }
+
+  /* ==================== TOPBAR COMPACTA INSTITUTO HUASHAN ==================== */
+  .top-appbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: max(8px, env(safe-area-inset-top)) 14px 8px;
+  }
+  .top-appbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    min-width: 0;
+  }
+  .brand-seal { width: 29px; height: 37px; flex-shrink: 0; }
+  .brand-logo-svg { display: none; }
+  .brand-txt-main {
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text);
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-txt-sub {
+    font-size: 0.69rem;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Navegação Principal Desktop (embutida na Topbar em >= 960px) */
+  .desk-topnav { display: none; }
+
+  .top-utilities {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .util-btn {
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--elev);
+    color: var(--text);
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .util-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ==================== BARRA DE FILTROS INLINE ESTILO POKEMONDB ==================== */
+  .pokedb-filter-dock {
+    position: sticky;
+    top: 0;
+    z-index: 750;
+    background: rgba(251, 249, 245, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1.5px solid var(--border-strong);
+    padding: 9px 12px;
+    box-shadow: 0 3px 12px rgba(30, 25, 21, 0.05);
+  }
+  .filter-dock-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  /* Linha 1: Busca Instantânea + Contador Ao Vivo + Botão Mais Filtros (Mobile) */
+  .filter-primary-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    position: relative;
+  }
+  .pokedb-search-box {
+    position: relative;
+    flex: 1 1 260px;
+    display: flex;
+    align-items: center;
+  }
+  .pokedb-search-ico {
+    position: absolute;
+    left: 11px;
+    font-size: 0.88rem;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  .pokedb-search-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 34px 0 33px;
+    border-radius: 9px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--elev);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .pokedb-search-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(184, 59, 40, 0.12);
+  }
+  .pokedb-clear-x {
+    position: absolute;
+    right: 6px;
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Linha 2: Seletores Nativos Rápidos (<select>) estilo PokemonDB! */
+  .pokedb-selects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .pokedb-select-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .pokedb-select {
+    width: 100%;
+    height: 36px;
+    padding: 0 24px 0 9px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--elev);
+    color: var(--text);
+    font-size: 0.79rem;
+    font-weight: 700;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23685d51' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 7px center;
+  }
+  .pokedb-select:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .pokedb-select.active-sel {
+    background-color: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .mob-more-filters-toggle {
+    height: 40px;
+    padding: 0 11px;
+    border-radius: 9px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--elev);
+    color: var(--text);
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .mob-more-filters-toggle.open, .mob-more-filters-toggle.has-extra {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  /* Filtros extras recolhíveis inline no celular, sempre visíveis no Desktop */
+  .extra-selects-row {
+    display: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .extra-selects-row.expanded {
+    display: grid;
+  }
+  @media (max-width: 480px) {
+    .extra-selects-row.expanded {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Barra de Chips Ativos + Contador Pokédex + Botão Teoria */
+  .active-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 2px;
+  }
+  .active-chips-scroll {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex: 1 1 auto;
+  }
+  .active-chips-scroll::-webkit-scrollbar { display: none; }
+  .filter-pill {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 26px;
+    padding: 0 9px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .filter-pill.reset { background: #261f1a; }
+  .kpi-counter {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ==================== CONTAINER PRINCIPAL ==================== */
+  .main-wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 12px 10px 28px;
+  }
+
+  /* ==================== BADGES ELEMENTAIS ESTILO POKEMONDB TYPE-PILLS ==================== */
+  .type-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 0.69rem;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+  .type-Madeira { background: var(--wood-bg); color: var(--wood-fg); border-color: var(--wood-bd); }
+  .type-Fogo    { background: var(--fire-bg); color: var(--fire-fg); border-color: var(--fire-bd); }
+  .type-Terra   { background: var(--earth-bg); color: var(--earth-fg); border-color: var(--earth-bd); }
+  .type-Metal   { background: var(--metal-bg); color: var(--metal-fg); border-color: var(--metal-bd); }
+  .type-Agua    { background: var(--water-bg); color: var(--water-fg); border-color: var(--water-bd); }
+  .type-Extra   { background: var(--extra-bg); color: var(--extra-fg); border-color: var(--extra-bd); }
+
+  .organ-tag {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .organ-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+  mark.hl {
+    background: #ffe194;
+    color: #1e1915;
+    padding: 0 2px;
+    border-radius: 3px;
+    font-weight: 700;
+  }
+
+  /* ==================== ABA 1: EXPLORADOR ZYGOTEBODY + POKEDB ==================== */
+  .zygote-explorer-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  /* Palco Estilo ZygoteBody */
+  .zygote-stage-shell {
+    background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f8f3e9 72%, #efe7d8 100%);
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 6px 22px rgba(30, 25, 21, 0.07);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Barra Superior do Palco: Navegador Corporal Rápido (Silhueta/Regiões) */
+  .zygote-hud-top {
+    padding: 9px 10px 7px;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .body-region-pills {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .body-region-pills::-webkit-scrollbar { display: none; }
+  .region-pill {
+    flex-shrink: 0;
+    height: 31px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--elev);
+    color: var(--text);
+    font-size: 0.75rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.12s;
+  }
+  .region-pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .region-pill.has-hit:not(.active) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .region-hit-dot {
+    font-size: 0.65rem;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: rgba(0,0,0,0.08);
+  }
+  .region-pill.active .region-hit-dot {
+    background: rgba(255,255,255,0.25);
+    color: #fff;
+  }
+
+  /* Sub-barra: Troca de Vista (Ex: Palmar / Dorsal / Medial / Lateral) + Setas */
+  .zygote-subview-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .view-faces-group {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .face-toggle-btn {
+    height: 27px;
+    padding: 0 9px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .face-toggle-btn.active {
+    background: #241d18;
+    border-color: #241d18;
+    color: #fff;
+  }
+
+  /* Canvas Central SVG estilo ZygoteBody */
+  .zygote-canvas-viewport {
+    position: relative;
+    width: 100%;
+    height: min(64vw, 370px);
+    min-height: 268px;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .zygote-canvas-viewport.panning { cursor: grabbing; }
+  .zygote-pz-layer {
+    width: 100%;
+    height: 100%;
+    transform-origin: 0 0;
+    will-change: transform;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .zygote-pz-layer svg {
+    width: 100%;
+    height: 100%;
+    max-width: 380px;
+    max-height: 370px;
+    display: block;
+  }
+
+  /* Mini-Silhueta Corporal Interativa no canto esquerdo do palco Zygote */
+  .body-minimap-dock {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    z-index: 12;
+    width: 54px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 4px 2px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .body-minimap-dock svg {
+    width: 46px;
+    height: 104px;
+    display: block;
+  }
+  .bmap-part {
+    fill: #dfd5c5;
+    stroke: #8f806d;
+    stroke-width: 1;
+    cursor: pointer;
+    transition: fill 0.14s;
+  }
+  .bmap-part:hover { fill: #e09b8f; }
+  .bmap-part.active { fill: var(--accent); stroke: var(--accent-dark); }
+
+  /* Controles Flutuantes Direitos do ZygoteBody (Zoom + Rótulos) */
+  .zygote-controls-dock {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    z-index: 12;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .zctrl-btn {
+    width: 31px;
+    height: 31px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text);
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .zctrl-btn:hover { background: var(--card); }
+  .zctrl-btn.active-lbl { background: var(--accent-soft); color: var(--accent); }
+
+  /* Card Flutuante Inferior ("Zygote Pin Inspector") ao tocar num ponto do SVG */
+  .zygote-pin-hud {
+    margin: 0 10px 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--elev);
+    border: 1.5px solid var(--accent);
+    box-shadow: 0 6px 18px rgba(184, 59, 40, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .svg-pt-dot { cursor: pointer; transition: opacity 0.15s, fill 0.15s; }
+  .svg-pt-hit { cursor: pointer; fill: transparent; pointer-events: all; }
+  .svg-pt-dot.dimmed { opacity: 0.16; }
+  .hide-svg-labels .svg-pt-lbl { display: none; }
+  @keyframes pulseTung {
+    0% { stroke-width: 2px; stroke-opacity: 0.95; }
+    70% { stroke-width: 10px; stroke-opacity: 0; }
+    100% { stroke-width: 2px; stroke-opacity: 0; }
+  }
+  .svg-pt-active { fill: #c21d08 !important; stroke: #c21d08; animation: pulseTung 1.6s infinite; }
+
+  /* ==================== TABELAS / LISTAS ESTILO POKEMONDB ==================== */
+  .pokedb-card-panel {
+    background: var(--elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(30, 25, 21, 0.04);
+  }
+  .pokedb-panel-hdr {
+    padding: 10px 13px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pokedb-panel-title {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0;
+  }
+
+  .pokedb-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+  }
+  .pokedb-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.82rem;
+  }
+  .pokedb-table th {
+    background: #efe8db;
+    color: #3a3027;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    padding: 9px 10px;
+    border-bottom: 1.5px solid var(--border-strong);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+  }
+  .pokedb-table th:hover { background: #e6ddcd; color: var(--accent); }
+  .pokedb-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #ede6d9;
+    vertical-align: middle;
+  }
+  .pokedb-table tbody tr:nth-child(even) td { background: var(--row-alt); }
+  .pokedb-table tbody tr:hover td {
+    background: var(--row-hover);
+    cursor: pointer;
+  }
+  .pokedb-table tbody tr.row-selected td {
+    background: var(--accent-soft);
+  }
+
+  .dex-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 800;
+    font-size: 0.81rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid #ebc9c2;
+    padding: 2px 6px;
+    border-radius: 6px;
+    white-space: nowrap;
+    display: inline-block;
+  }
+  .dex-name-main {
+    font-weight: 800;
+    color: var(--text);
+    font-size: 0.88rem;
+    line-height: 1.2;
+  }
+  .dex-name-sub {
+    font-size: 0.74rem;
+    color: var(--muted);
+    font-weight: 500;
+    margin-top: 1px;
+  }
+  .dex-ind-preview {
+    font-size: 0.79rem;
+    color: var(--text);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.38;
+  }
+
+  /* Responsividade da Tabela Pokédex no Celular: 3 colunas ultra-limpas sem scroll horizontal forçado! */
+  @media (max-width: 720px) {
+    .col-hide-mob { display: none !important; }
+    .pokedb-table th, .pokedb-table td { padding: 9px 8px; }
+  }
+
+  /* Segmented Control Interno (Pontos | Dǎo Mǎ | Síndromes) */
+  .sub-seg {
+    display: inline-flex;
+    background: #e7dfd0;
+    padding: 3px;
+    border-radius: 9px;
+    gap: 3px;
+  }
+  .sub-seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .sub-seg-btn.active {
+    background: var(--elev);
+    color: var(--accent);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+
+  .pt-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 7px;
+    font-size: 0.77rem;
+    font-weight: 700;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .pt-chip:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+  /* ==================== CARTÕES DE PRESCRIÇÃO / EQUILÍBRIO ==================== */
+  .rx-card {
+    background: var(--elev);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-md);
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .rx-card.bleed { border-left-color: #8f1d17; background: #fff9f8; }
+  .rx-card.alt   { border-left-color: var(--water); }
+  .rx-tier {
+    display: inline-block;
+    font-size: 0.69rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 5px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .rx-maps-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 3px 1px;
+  }
+  .rx-maps-strip::-webkit-scrollbar { display: none; }
+  .mini-map-card {
+    flex-shrink: 0;
+    width: 118px;
+    background: #fffdf9;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+  }
+  .mini-map-card:hover { border-color: var(--accent); }
+  .mini-map-card svg { width: 100%; height: 90px; display: block; }
+  .mini-map-hdr {
+    font-size: 0.62rem;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 4px;
+    padding: 1px 5px;
+    width: 100%;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Calculadora 5 Sistemas */
+  .ch-grid-compact {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin: 10px 0;
+  }
+  .ch-btn {
+    padding: 8px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--elev);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    text-align: left;
+  }
+  .ch-btn.sel { border-color: var(--accent); background: var(--accent-soft); }
+  .matrix-box {
+    display: grid;
+    grid-template-columns: 1fr 90px 1fr;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+    background: var(--surface);
+    padding: 8px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .matrix-center-img { grid-row: span 2; display: flex; align-items: center; justify-content: center; }
+  .matrix-center-img img { width: 82px; height: auto; border-radius: 6px; }
+  .matrix-ch {
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 6px 4px;
+    border-radius: 7px;
+    background: var(--elev);
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+
+  /* ==================== BOTTOM TAB BAR (MOBILE & TABLET < 960px) ==================== */
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 850;
+    background: rgba(251, 249, 245, 0.97);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border-strong);
+    padding: 4px 6px calc(4px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    box-shadow: 0 -3px 16px rgba(30, 25, 21, 0.07);
+  }
+  .bnav-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    border-radius: 10px;
+    padding: 5px 2px;
+    min-height: 49px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    position: relative;
+  }
+  .bnav-btn .ico { font-size: 1.15rem; line-height: 1; }
+  .bnav-btn .lbl { font-size: 0.68rem; font-weight: 800; }
+  .bnav-btn.active { color: var(--accent); background: var(--accent-soft); }
+  .bnav-badge {
+    position: absolute;
+    top: 2px;
+    right: calc(50% - 26px);
+    font-size: 0.58rem;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .bnav-btn.active .bnav-badge { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* ==================== FICHA MODAL / BOTTOM SHEET (AO CLICAR NUM ITEM) ==================== */
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(24, 19, 15, 0.52);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .sheet-card {
+    width: 100%;
+    max-width: 760px;
+    max-height: 90dvh;
+    background: var(--elev);
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.26);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
+    animation: slideUp 0.18s ease-out;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(28px); opacity: 0.7; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .sheet-grab {
+    width: 38px;
+    height: 4px;
+    border-radius: 999px;
+    background: #d0c3b0;
+    margin: 8px auto 3px;
+    flex-shrink: 0;
+  }
+  .sheet-hdr {
+    padding: 8px 16px 11px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .sheet-body {
+    padding: 14px 16px 20px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    flex: 1 1 auto;
+  }
+
+  /* ficha estilo Pokédex Data Card */
+  .dex-entry-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .dex-vitals-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+  }
+  .dex-vitals-table th {
+    width: 125px;
+    text-align: left;
+    color: var(--muted);
+    font-weight: 700;
+    padding: 7px 8px;
+    border-bottom: 1px solid #efe8dc;
+    vertical-align: top;
+  }
+  .dex-vitals-table td {
+    padding: 7px 8px;
+    border-bottom: 1px solid #efe8dc;
+    color: var(--text);
+  }
+
+  /* ==================== DESKTOP EXPANSION (>= 960px) ==================== */
+  @media (min-width: 960px) {
+    body { padding-bottom: 32px; }
+    .bottom-nav { display: none !important; }
+    .mob-more-filters-toggle { display: none !important; }
+    .brand-seal { display: none; }
+    .brand-logo-svg {
+      display: block;
+      height: 44px;
+      width: auto;
+      color: var(--text);
+    }
+
+    .desk-topnav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dnav-btn {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dnav-btn:hover { background: var(--card); }
+    .dnav-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .dnav-cnt {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.08);
+    }
+    .dnav-btn.active .dnav-cnt { background: rgba(255,255,255,0.24); color: #fff; }
+
+    /* No Desktop todos os 5 selects ficam alinhados numa única barra estilo PokemonDB! */
+    .filter-dock-inner {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-primary-row { flex: 1 1 270px; }
+    .pokedb-selects-grid {
+      display: flex;
+      flex: 2 1 520px;
+      gap: 7px;
+    }
+    .extra-selects-row {
+      display: flex !important;
+      flex: 1.5 1 380px;
+      gap: 7px;
+    }
+    .pokedb-select-wrap { flex: 1 1 0; min-width: 120px; }
+    .active-status-row { width: 100%; }
+
+    /* No Desktop: Palco ZygoteBody à esquerda (460px fixo) + Tabela Pokédex da Área à direita! */
+    .zygote-explorer-layout {
+      grid-template-columns: 460px 1fr;
+      align-items: start;
+      gap: 18px;
+    }
+    .zygote-stage-shell {
+      position: sticky;
+      top: 118px;
+    }
+    .zygote-canvas-viewport {
+      height: 410px;
+    }
+
+    .dex-entry-grid {
+      grid-template-columns: 190px 1fr;
+      align-items: start;
+    }
+
+    .ch-grid-compact { grid-template-columns: repeat(4, 1fr); }
+
+    .sheet-backdrop { align-items: center; padding: 20px; }
+    .sheet-card { border-radius: 16px; border: 1.5px solid var(--border-strong); max-height: 86vh; }
+    .sheet-grab { display: none; }
+  }
+
+  /* ==========================================================================
+     AJUSTES MOBILE v3 — itens 1, 2 e 3
+     ========================================================================== */
+  .fs-label, .dex-sort-wrap, .mob-menu-btn, .mob-menu, .mob-menu-backdrop, .fsheet-ftr { display: none; }
+  .mob-prev { display: none; }
+  .mob-fcnt:empty { display: none; }
+  .mob-fcnt {
+    min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: #fff;
+    font-size: 0.7rem; font-weight: 800; align-items: center; justify-content: center; display: inline-flex;
+  }
+  .mob-fcnt:empty { display: none; }
+
+  /* ---- Tabelas em cartões (sem rolagem lateral): celulares ---- */
+  @media (max-width: 720px) {
+    .dex-sort-wrap { display: flex; align-items: center; gap: 8px; width: 100%; font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+    .dex-sort-wrap .pokedb-select { flex: 1 1 auto; }
+    #dex-sort-hint { display: none; }
+    .dex-ind-preview.mob-prev { display: -webkit-box; }
+    .dex-name-sub.mob-prev { display: block; margin-top: 3px; }
+
+    .pokedb-table, .pokedb-table tbody { display: block; width: 100%; }
+    .pokedb-table thead { display: none; }
+    .pokedb-table tbody tr {
+      display: grid; gap: 6px 10px; padding: 11px 12px; align-items: start;
+      border-bottom: 1px solid #ede6d9; cursor: pointer;
+    }
+    .pokedb-table tbody tr:nth-child(even) { background: var(--row-alt); }
+    .pokedb-table tbody tr:active { background: var(--row-hover); }
+    .pokedb-table tbody tr.row-selected { background: var(--accent-soft); }
+    .pokedb-table tbody tr td { display: block; padding: 0; border: 0; min-width: 0; background: transparent !important; }
+    .pokedb-table .type-badge, .pokedb-table .organ-tag { pointer-events: none; }   /* toque na linha = abrir ficha (sem filtrar sem querer) */
+
+    .t-points tbody tr { grid-template-columns: 74px minmax(0, 1fr); }
+    .t-points td:nth-child(1) { grid-column: 1; grid-row: 1 / span 2; }
+    .t-points td:nth-child(2), .t-points td:nth-child(3) { grid-column: 2; }
+    .t-daoma tbody tr { grid-template-columns: auto minmax(0, 1fr); }
+    .t-daoma td:nth-child(1) { grid-column: 1 / -1; }
+    .t-daoma td:nth-child(2) { grid-column: 1; }
+    .t-daoma td:nth-child(3) { grid-column: 2; }
+    .t-syn tbody tr { grid-template-columns: minmax(0, 1fr) auto; }
+    .t-proto tbody tr { grid-template-columns: minmax(0, 1fr) auto; }
+    .t-proto td:nth-child(1) { grid-column: 1 / -1; }
+    .t-proto td:nth-child(2) { grid-column: 1; }
+    .t-proto td:nth-child(3) { grid-column: 2; justify-self: end; }
+  }
+
+  @media (max-width: 959px) {
+    /* ---- Item 1: grade do Equilíbrio cabia 509px em 340px (3ª coluna cortada) ---- */
+    .ch-grid-compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ch-btn { min-width: 0; min-height: 56px; }
+    .ch-btn .type-badge { white-space: normal; text-align: left; line-height: 1.25; justify-content: flex-start; }
+    #res-5sis-box, #res-global-box { grid-template-columns: minmax(0, 1fr) !important; }
+
+    /* ---- Item 2: dock enxuto (busca + Filtros), chips/contador só quando filtrando ---- */
+    .pokedb-filter-dock { padding: 8px 10px; transition: transform 0.22s ease; }
+    .pokedb-filter-dock.dock-hidden { transform: translateY(-110%); }
+    .filter-dock-inner { gap: 6px; }
+    .pokedb-search-box { min-width: 0; }
+    .active-status-row { display: none; }
+    .pokedb-filter-dock.has-active .active-status-row { display: flex; }
+    body[data-tab="balance"]:not(.has-filters) .pokedb-filter-dock { display: none; }   /* sem efeito em Equilíbrio, a menos que haja filtro ativo */
+    .active-status-row { flex-wrap: nowrap; gap: 8px; }
+    .active-chips-scroll { min-width: 0; flex: 1 1 0; }
+    .kpi-counter { flex-shrink: 0; font-size: 12px; }
+    #sel-proto-cat { min-height: 44px !important; }
+    .face-toggle-btn { height: 40px; min-width: 40px; }
+    .desk-util { display: none !important; }
+    .mob-menu-btn { display: inline-flex; justify-content: center; font-size: 1.25rem; padding: 0; width: 44px; }
+    .top-appbar { padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: 6px; }
+
+    .mob-menu-backdrop { display: block; position: fixed; inset: 0; z-index: 1890; background: transparent; }
+    .mob-menu {
+      display: flex; flex-direction: column; position: fixed; right: 10px; z-index: 1900; min-width: 230px;
+      background: var(--elev); border: 1.5px solid var(--border-strong); border-radius: 14px; padding: 6px;
+      box-shadow: 0 12px 32px rgba(30, 25, 21, 0.24);
+    }
+    .mob-menu button {
+      min-height: 48px; text-align: left; padding: 0 12px; border: 0; background: transparent; border-radius: 9px;
+      font-size: 0.95rem; font-weight: 700; color: var(--text); cursor: pointer; display: flex; align-items: center; gap: 8px;
+    }
+    .mob-menu button:active { background: var(--accent-soft); }
+    .mob-menu.hidden, .mob-menu-backdrop.hidden { display: none; }
+
+    /* Gaveta de filtros: seletores empilhados, um por linha */
+    #filter-sheet .sheet-card { max-height: 88dvh; }
+    .fsheet-ftr { display: block; padding: 10px 14px 12px; border-top: 1px solid var(--border); background: var(--elev); flex-shrink: 0; }
+    .mob-cta {
+      width: 100%; min-height: 48px; border: 0; border-radius: 12px; background: var(--accent); color: #fff;
+      font-size: 0.98rem; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(184, 59, 40, 0.25);
+    }
+    .mob-cta:active { background: var(--accent-dark); }
+    #filter-sheet-body .pokedb-selects-grid, #filter-sheet-body .extra-selects-row { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 0; }
+    #filter-sheet-body .pokedb-select-wrap { flex-direction: column; align-items: stretch; }
+    #filter-sheet-body .fs-label { display: block; font-size: 12px; font-weight: 800; color: var(--muted); margin: 12px 0 5px; }
+    #filter-sheet-body .pokedb-select { height: 48px; font-size: 16px !important; white-space: normal; }
+
+    /* ---- Item 3: selos da bottom nav no canto do ícone ---- */
+    .bnav-badge { top: 1px; right: calc(50% - 38px); }
+    .bnav-btn .ico { margin-top: 2px; }
+
+    /* ---- Item 3: alvos de toque >= 44px nas ações primárias ---- */
+    .util-btn { min-height: 44px !important; }
+    .pokedb-search-input, .mob-more-filters-toggle { height: 44px; }
+    .pokedb-select { height: 44px; }
+    .sub-seg-btn { min-height: 40px; padding: 8px 12px; }
+    .region-pill { height: 40px; }
+    .zctrl-btn { width: 40px; height: 40px; }
+    .filter-pill { height: 34px; }
+    .pokedb-clear-x { width: 32px; height: 32px; }
+    .pt-chip { min-height: 36px; }
+    .bnav-btn { min-height: 52px; }
+
+    /* ---- Item 3: piso de fonte de 12px (gerado a partir das regras < 12px) ---- */
+    .brand-txt-sub { font-size: max(12px, 0.69rem); }
+    .util-btn { font-size: max(12px, 0.76rem); }
+    .pokedb-clear-x { font-size: max(12px, 0.76rem); }
+    .pokedb-select { font-size: max(12px, 0.79rem); }
+    .mob-more-filters-toggle { font-size: max(12px, 0.78rem); }
+    .filter-pill { font-size: max(12px, 0.72rem); }
+    .kpi-counter { font-size: max(12px, 0.75rem); }
+    /* ==================== BADGES ELEMENTAIS ESTILO POKEMONDB TYPE-PILLS ==================== */
+  .type-badge { font-size: max(12px, 0.69rem); }
+    .organ-tag { font-size: max(12px, 0.68rem); }
+    .region-pill { font-size: max(12px, 0.75rem); }
+    .region-hit-dot { font-size: max(12px, 0.65rem); }
+    .face-toggle-btn { font-size: max(12px, 0.72rem); }
+    .pokedb-table th { font-size: max(12px, 0.72rem); }
+    .dex-name-sub { font-size: max(12px, 0.74rem); }
+    .dex-ind-preview { font-size: max(12px, 0.79rem); }
+    .sub-seg-btn { font-size: max(12px, 0.76rem); }
+    .pt-chip { font-size: max(12px, 0.77rem); }
+    .rx-tier { font-size: max(12px, 0.69rem); }
+    .mini-map-hdr { font-size: max(12px, 0.62rem); }
+    .matrix-ch { font-size: max(12px, 0.78rem); }
+    .bnav-btn .lbl { font-size: max(12px, 0.68rem); }
+    .bnav-badge { font-size: max(12px, 0.58rem); }
+    .dnav-cnt { font-size: max(12px, 0.7rem); }
+    [style*="font-size:0.5"], [style*="font-size:0.6"], [style*="font-size:0.7"] { font-size: 12px !important; }
+    .bnav-badge, .mob-fcnt, .region-hit-dot { font-size: 11px; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ==================== TOPBAR INSTITUCIONAL + ABAS DESKTOP ==================== -->
+<header class="top-appbar">
+  <div class="top-appbar-inner">
+    <div class="brand-row" onclick="switchTab('explore')">
+      <svg class="brand-seal" viewBox="36 2 254 380" role="img" aria-label="Instituto Huashan">
+        <rect x="42" y="8" width="242" height="368" rx="56" fill="#fffdf9" stroke="#c21d08" stroke-width="14"/>
+        <g fill="none" stroke="#c21d08" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 88 39 L 88 42 C 88 50 94 53 103 53 L 127 53 C 136 53 142 50 142 42 L 142 39"/>
+          <line x1="115" y1="36" x2="115" y2="62"/>
+          <path d="M 184 39 L 184 42 C 184 50 190 53 199 53 L 223 53 C 232 53 238 50 238 42 L 238 39"/>
+          <line x1="211" y1="36" x2="211" y2="62"/>
+          <path d="M 163 126 L 163 85 C 163 74 170 71 181 71"/>
+          <path d="M 88 90 Q 114 83 140 84"/><path d="M 88 108 Q 114 103 140 107"/>
+          <path d="M 184 88 Q 211 85 238 91"/><path d="M 185 107 Q 211 103 238 109"/>
+          <line x1="88" y1="126" x2="238" y2="126"/><line x1="88" y1="144" x2="238" y2="144"/>
+          <path d="M 140 163 L 104.5 163 A 16.5 16.5 0 0 0 104.5 196 L 221.5 196 A 16.5 16.5 0 0 0 221.5 163 L 185 163 C 171 163 164 156 163 144"/>
+          <path d="M 87 273 C 94 258 94 250 88 237 C 84 225 94 221 109 221 C 124 221 131 227 131 239 L 131 279 Q 131 291 119 291 L 100 291 Q 88 291 88 303 L 88 332 Q 88 345 101 345 L 225 345 Q 238 345 238 332 L 238 303 Q 238 291 226 291 L 207 291 Q 195 291 195 279 L 195 239 C 195 227 202 221 217 221 C 232 221 242 225 238 237 C 232 250 232 258 239 273"/>
+          <line x1="163" y1="223" x2="163" y2="297"/><line x1="163" y1="297" x2="114" y2="345"/><line x1="163" y1="297" x2="212" y2="345"/>
+        </g>
+      </svg>
+      <svg class="brand-logo-svg" viewBox="0 0 1080 384" role="img" aria-label="Instituto Huashan de Artes Taoístas">
+      <rect x="42" y="8" width="242" height="368" rx="56" fill="none" stroke="#c21d08" stroke-width="10.5"/>
+      <g fill="none" stroke="#c21d08" stroke-width="13.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 88 39 L 88 42 C 88 50 94 53 103 53 L 127 53 C 136 53 142 50 142 42 L 142 39"/>
+        <line x1="115" y1="36" x2="115" y2="62"/>
+        <path d="M 184 39 L 184 42 C 184 50 190 53 199 53 L 223 53 C 232 53 238 50 238 42 L 238 39"/>
+        <line x1="211" y1="36" x2="211" y2="62"/>
+        <path d="M 163 126 L 163 85 C 163 74 170 71 181 71"/>
+        <path d="M 88 90 Q 114 83 140 84"/><path d="M 88 108 Q 114 103 140 107"/>
+        <path d="M 184 88 Q 211 85 238 91"/><path d="M 185 107 Q 211 103 238 109"/>
+        <line x1="88" y1="126" x2="238" y2="126"/><line x1="88" y1="144" x2="238" y2="144"/>
+        <path d="M 140 163 L 104.5 163 A 16.5 16.5 0 0 0 104.5 196 L 221.5 196 A 16.5 16.5 0 0 0 221.5 163 L 185 163 C 171 163 164 156 163 144"/>
+        <path d="M 87 273 C 94 258 94 250 88 237 C 84 225 94 221 109 221 C 124 221 131 227 131 239 L 131 279 Q 131 291 119 291 L 100 291 Q 88 291 88 303 L 88 332 Q 88 345 101 345 L 225 345 Q 238 345 238 332 L 238 303 Q 238 291 226 291 L 207 291 Q 195 291 195 279 L 195 239 C 195 227 202 221 217 221 C 232 221 242 225 238 237 C 232 250 232 258 239 273"/>
+        <line x1="163" y1="223" x2="163" y2="297"/><line x1="163" y1="297" x2="114" y2="345"/><line x1="163" y1="297" x2="212" y2="345"/>
+      </g>
+      <text x="310" y="96" font-family="'Palatino Linotype', 'Lora', Georgia, serif" font-size="103" fill="currentColor">Instituto</text>
+      <text x="306" y="252" font-family="'Palatino Linotype', 'Lora', Georgia, serif" font-size="184" font-weight="700" fill="currentColor">Huashan</text>
+      <text x="310" y="352" font-family="'Palatino Linotype', 'Lora', Georgia, serif" font-size="94" fill="currentColor">de Artes Taoístas</text>
+    </svg>
+      <div>
+        <div class="brand-txt-main">TungDex &amp; Atlas</div>
+        <div class="brand-txt-sub">Instituto Huashan • 董氏奇穴</div>
+      </div>
+    </div>
+
+    <nav class="desk-topnav" aria-label="Abas Principais">
+      <button type="button" class="dnav-btn active" id="dtab-explore" onclick="switchTab('explore')">
+        🧍 Explorar Corpo <span class="dnav-cnt" id="dcnt-explore">21</span>
+      </button>
+      <button type="button" class="dnav-btn" id="dtab-dex" onclick="switchTab('dex')">
+        📍 Catálogo TungDex <span class="dnav-cnt" id="dcnt-dex">214</span>
+      </button>
+      <button type="button" class="dnav-btn" id="dtab-protocols" onclick="switchTab('protocols')">
+        🩺 Protocolos <span class="dnav-cnt" id="dcnt-protocols">54</span>
+      </button>
+      <button type="button" class="dnav-btn" id="dtab-balance" onclick="switchTab('balance')">
+        ☯️ 5 Sistemas
+      </button>
+    </nav>
+
+    <div class="top-utilities">
+      <button type="button" class="util-btn mob-menu-btn" id="mob-menu-btn" aria-label="Mais opções" aria-haspopup="menu" aria-expanded="false" onclick="toggleMobMenu()">⋯</button>
+      <button type="button" class="util-btn desk-util" title="Guia Teórico dos Filtros (Bié Tōng, Tecidos, Síndromes)" onclick="openTheoryGuideModal()">
+        📖 Teoria
+      </button>
+      <button type="button" class="util-btn desk-util" title="Aumentar/Diminuir Fonte" onclick="cycleFontScale()">
+        Aa <span id="font-pct-lbl" style="color:var(--accent);">100%</span>
+      </button>
+      <button type="button" class="util-btn desk-util" title="Contato &amp; Curso Instituto Huashan" onclick="openHuashanModal()">
+        ⓘ
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== BARRA DE FILTROS INLINE ESTILO POKEMONDB (ZERO MODAIS!) ==================== -->
+<section class="pokedb-filter-dock" aria-label="Filtros Rápidos">
+  <div class="filter-dock-inner">
+    <div class="filter-primary-row">
+      <div class="pokedb-search-box">
+        <span class="pokedb-search-ico">🔎</span>
+        <input type="search" id="dex-search" class="pokedb-search-input"
+          placeholder="Filtrar por nome, ponto (22.05) ou sintoma (ciática, mioma)..."
+          autocomplete="off" autocapitalize="off" enterkeyhint="search" inputmode="search"
+          oninput="onDexSearch(this.value)">
+        <button type="button" id="dex-clear-q" class="pokedb-clear-x hidden" onclick="clearSearchOnly()" title="Limpar busca">✕</button>
+      </div>
+      <button type="button" id="mob-extra-btn" class="mob-more-filters-toggle" onclick="toggleMobExtraFilters()">
+        🎛️ Filtros <span id="mob-extra-cnt" class="mob-fcnt"></span>
+      </button>
+    </div>
+
+    <!-- 2 Seletores Primários Sempre Visíveis no Celular (Patologia + Órgão/Reação) -->
+    <div class="pokedb-selects-grid">
+      <div class="pokedb-select-wrap">
+        <select id="sel-pathology" class="pokedb-select" aria-label="Filtrar por Patologia" onchange="onNativeSelectFilter('pathology', this)">
+          <option value="">🩺 Patologia: Todas</option>
+        </select>
+      </div>
+      <div class="pokedb-select-wrap">
+        <select id="sel-organ" class="pokedb-select" aria-label="Filtrar por Órgão de Reação" onchange="onNativeSelectFilter('organ', this)">
+          <option value="">🫁 Reação: Todos Órgãos</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 3 Seletores Complementares (Sempre na mesma linha no Desktop; expandem inline com 1 toque em +Filtros no Celular) -->
+    <div id="extra-selects-row" class="extra-selects-row">
+      <div class="pokedb-select-wrap">
+        <select id="sel-channel" class="pokedb-select" aria-label="Filtrar por Canal e Bié Tōng" onchange="onNativeSelectFilter('channel', this)">
+          <option value="">🧭 Canal / Bié Tōng: Todos</option>
+        </select>
+      </div>
+      <div class="pokedb-select-wrap">
+        <select id="sel-zone" class="pokedb-select" aria-label="Filtrar por Zona Anatômica" onchange="onNativeSelectFilter('zone', this)">
+          <option value="">📍 Zona: Todas (11–VT)</option>
+        </select>
+      </div>
+      <div class="pokedb-select-wrap">
+        <select id="sel-techsyn" class="pokedb-select" aria-label="Filtrar por Tecido, Técnica ou Síndrome" onchange="onNativeSelectFilter('techsyn', this)">
+          <option value="">🧬 Tecido / Síndrome: Todos</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Faixa de Chips Empilhados + Contador Instantâneo -->
+    <div class="active-status-row" id="active-status-row">
+      <div class="active-chips-scroll" id="active-chips-box"></div>
+      <div class="kpi-counter" id="live-kpi-text">Mostrando <b>214</b> pontos • <b>54</b> protocolos</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTEÚDO DAS 4 ABAS ==================== -->
+<main class="main-wrap">
+
+  <!-- ABA 1: EXPLORAR CORPO (ZYGOTEBODY SVG STAGE + LISTA POKEDB DA ÁREA) -->
+  <section id="pane-explore">
+    <div class="zygote-explorer-layout">
+
+      <!-- Palco Interativo Estilo ZygoteBody -->
+      <div class="zygote-stage-shell">
+        <div class="zygote-hud-top">
+          <div class="body-region-pills" id="zygote-region-pills"></div>
+          <div class="zygote-subview-bar">
+            <div class="view-faces-group" id="zygote-face-btns"></div>
+            <div style="display:flex;gap:4px;">
+              <button type="button" class="face-toggle-btn" onclick="stepPlate(-1)" title="Prancha anterior">‹</button>
+              <button type="button" class="face-toggle-btn" onclick="stepPlate(1)" title="Próxima prancha">›</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="zygote-canvas-viewport" id="zygote-viewport">
+          <!-- Mini-Silhueta Corporal Clicável (Zygote Navigator) -->
+          <div class="body-minimap-dock" title="Toque numa parte do corpo para saltar">
+            <svg viewBox="0 0 60 136" xmlns="http://www.w3.org/2000/svg">
+              <!-- Cabeça / Orelha -->
+              <circle id="bmap-head" class="bmap-part" cx="30" cy="14" r="9.5" onclick="jumpBodyRegion('1010')" />
+              <!-- Tronco (VT / DT) -->
+              <rect id="bmap-trunk" class="bmap-part" x="19" y="26" width="22" height="38" rx="5" onclick="jumpBodyRegion('VT')" />
+              <!-- Braços (44 / 33) -->
+              <rect id="bmap-arm-l" class="bmap-part" x="8" y="28" width="9" height="32" rx="4" onclick="jumpBodyRegion('33')" />
+              <rect id="bmap-arm-r" class="bmap-part" x="43" y="28" width="9" height="32" rx="4" onclick="jumpBodyRegion('44')" />
+              <!-- Mãos / Dedos (22 / 11) -->
+              <circle id="bmap-hand-l" class="bmap-part" cx="12" cy="67" r="5.5" onclick="jumpBodyRegion('22')" />
+              <circle id="bmap-hand-r" class="bmap-part" cx="48" cy="67" r="5.5" onclick="jumpBodyRegion('11')" />
+              <!-- Coxas (88) -->
+              <rect id="bmap-thigh-l" class="bmap-part" x="19" y="66" width="10" height="27" rx="4" onclick="jumpBodyRegion('88')" />
+              <rect id="bmap-thigh-r" class="bmap-part" x="31" y="66" width="10" height="27" rx="4" onclick="jumpBodyRegion('88')" />
+              <!-- Pernas (77) -->
+              <rect id="bmap-leg-l" class="bmap-part" x="20" y="95" width="8.5" height="25" rx="3.5" onclick="jumpBodyRegion('77')" />
+              <rect id="bmap-leg-r" class="bmap-part" x="31.5" y="95" width="8.5" height="25" rx="3.5" onclick="jumpBodyRegion('77')" />
+              <!-- Pés (66 / 55) -->
+              <ellipse id="bmap-foot-l" class="bmap-part" cx="23" cy="127" rx="6" ry="4" onclick="jumpBodyRegion('66')" />
+              <ellipse id="bmap-foot-r" class="bmap-part" cx="37" cy="127" rx="6" ry="4" onclick="jumpBodyRegion('55')" />
+            </svg>
+            <span style="font-size:0.56rem;font-weight:800;color:var(--muted);margin-top:1px;">CORPO</span>
+          </div>
+
+          <!-- Dock de Zoom & Rótulos -->
+          <div class="zygote-controls-dock">
+            <button type="button" class="zctrl-btn" onclick="stepZygoteZoom(0.45)" title="Ampliar">+</button>
+            <button type="button" class="zctrl-btn" id="zygote-zoom-pct" onclick="resetZygoteZoom()" title="Resetar 100%" style="font-size:0.65rem;color:var(--accent);">100%</button>
+            <button type="button" class="zctrl-btn" onclick="stepZygoteZoom(-0.35)" title="Reduzir">−</button>
+            <button type="button" class="zctrl-btn active-lbl" id="btn-toggle-svg-lbls" onclick="toggleSvgLabels()" title="Mostrar/Ocultar códigos no desenho">🏷️</button>
+          </div>
+
+          <div class="zygote-pz-layer" id="zygote-pz-inner"></div>
+        </div>
+
+        <!-- Inspetor Rápido do Ponto Selecionado no Mapa (Estilo Zygote Pin HUD) -->
+        <div id="zygote-pin-inspector" class="zygote-pin-hud hidden"></div>
+      </div>
+
+      <!-- Lista Estilo PokemonDB dos Pontos desta Área Anatômica -->
+      <div class="pokedb-card-panel">
+        <div class="pokedb-panel-hdr">
+          <div>
+            <h2 class="pokedb-panel-title" id="area-table-title">📍 Pontos nesta Área</h2>
+            <div style="font-size:0.73rem;color:var(--muted);" id="area-table-subtitle">Toque em qualquer linha ou ponto do desenho para abrir a ficha clínica</div>
+          </div>
+          <button type="button" class="util-btn" style="height:30px;font-size:0.73rem;" onclick="switchTab('dex')">
+            Ver TungDex Completo →
+          </button>
+        </div>
+        <div class="pokedb-table-scroll" id="area-pokedb-table-box"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABA 2: CATÁLOGO TUNGDEX COMPLETO (TABELA ULTRA-RÁPIDA ESTILO POKEMONDB + DÀO MǍ + SÍNDROMES) -->
+  <section id="pane-dex" class="hidden">
+    <div class="pokedb-card-panel">
+      <div class="pokedb-panel-hdr">
+        <div class="sub-seg">
+          <button type="button" class="sub-seg-btn active" id="dexmode-points" onclick="setDexMode('points')">
+            📍 Pontos <span id="dexcnt-pts">(214)</span>
+          </button>
+          <button type="button" class="sub-seg-btn" id="dexmode-daoma" onclick="setDexMode('daoma')">
+            🐎 Dǎo Mǎ <span id="dexcnt-dm">(44)</span>
+          </button>
+          <button type="button" class="sub-seg-btn" id="dexmode-syndromes" onclick="setDexMode('syndromes')">
+            ☯️ Síndromes <span id="dexcnt-syn">(9)</span>
+          </button>
+        </div>
+        <div style="font-size:0.74rem;color:var(--muted);font-weight:600;" id="dex-sort-hint">
+          Toque no cabeçalho da coluna para ordenar • Toque no ponto para abrir
+        </div>
+        <label id="dex-sort-wrap" class="dex-sort-wrap">
+          <span>Ordenar</span>
+          <select id="dex-sort-select" class="pokedb-select" onchange="setDexSort(this.value)" aria-label="Ordenar pontos">
+            <option value="auto">Relevância / código</option>
+            <option value="py">Nome (A–Z)</option>
+            <option value="channel">Canal</option>
+            <option value="zone">Zona</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="pokedb-table-scroll" id="full-pokedb-box"></div>
+    </div>
+  </section>
+
+  <!-- ABA 3: PROTOCOLOS POR PATOLOGIA (TABELA POKEMONDB -> CLICA E ABRE PRESCRIÇÃO) -->
+  <section id="pane-protocols" class="hidden">
+    <div class="pokedb-card-panel">
+      <div class="pokedb-panel-hdr">
+        <h2 class="pokedb-panel-title">🩺 Prontuário de Patologias &amp; Protocolos (<span id="protocnt-hdr">54</span>)</h2>
+        <select id="sel-proto-cat" class="pokedb-select" style="width:auto;min-width:175px;height:32px;" onchange="activeProtoCat=this.value; renderProtocolsTable();">
+          <option value="Todas">Especialidade: Todas</option>
+        </select>
+      </div>
+      <div class="pokedb-table-scroll" id="protocols-pokedb-box"></div>
+    </div>
+  </section>
+
+  <!-- ABA 4: CALCULADORA DOS 5 SISTEMAS & EQUILÍBRIO GLOBAL -->
+  <section id="pane-balance" class="hidden">
+    <div class="pokedb-card-panel" style="padding:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <div class="sub-seg">
+          <button type="button" class="sub-seg-btn active" id="balmode-5sis" onclick="setBalanceMode('5sis')">🧭 5 Sistemas &amp; Bié Tōng</button>
+          <button type="button" class="sub-seg-btn" id="balmode-global" onclick="setBalanceMode('global')">⚖️ Global (4 Membros)</button>
+        </div>
+        <button type="button" class="util-btn" style="height:30px;" onclick="clear5Sis(); clearGlobal();">Limpar Seleção</button>
+      </div>
+
+      <div id="box-5sis">
+        <div style="font-size:0.81rem;color:var(--muted);font-weight:600;">Toque em 1 a 6 canais afetados para cruzar os meridianos equilibrantes:</div>
+        <div id="ch-selector-grid" class="ch-grid-compact"></div>
+        <div id="res-5sis-box" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px;margin-top:10px;"></div>
+      </div>
+
+      <div id="box-global" class="hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+          <span style="font-size:0.81rem;color:var(--muted);font-weight:600;">Escolha os canais nos quadrantes para filtrar as 24 matrizes:</span>
+          <div class="sub-seg">
+            <button type="button" class="sub-seg-btn active" id="gvis-apk" onclick="setGlobalVisual('apk')">🖼️ Corpo</button>
+            <button type="button" class="sub-seg-btn" id="gvis-svg" onclick="setGlobalVisual('svg')">📐 Vetor</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-bottom:12px;">
+          <div><label style="font-size:0.68rem;font-weight:800;color:var(--muted);">MÃO ESQ.</label><select id="g-p1" class="pokedb-select" onchange="renderGlobalMatrices()"></select></div>
+          <div><label style="font-size:0.68rem;font-weight:800;color:var(--muted);">MÃO DIR.</label><select id="g-p2" class="pokedb-select" onchange="renderGlobalMatrices()"></select></div>
+          <div><label style="font-size:0.68rem;font-weight:800;color:var(--muted);">PÉ ESQ.</label><select id="g-p3" class="pokedb-select" onchange="renderGlobalMatrices()"></select></div>
+          <div><label style="font-size:0.68rem;font-weight:800;color:var(--muted);">PÉ DIR.</label><select id="g-p4" class="pokedb-select" onchange="renderGlobalMatrices()"></select></div>
+        </div>
+        <div id="res-global-box" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== BOTTOM TAB BAR MOBILE (< 960px) ==================== -->
+<nav class="bottom-nav" aria-label="Menu Inferior">
+  <button type="button" class="bnav-btn active" id="mtab-explore" onclick="switchTab('explore')">
+    <span class="ico">🧍</span>
+    <span class="lbl">Explorar</span>
+    <span class="bnav-badge" id="mcnt-explore">21</span>
+  </button>
+  <button type="button" class="bnav-btn" id="mtab-dex" onclick="switchTab('dex')">
+    <span class="ico">📍</span>
+    <span class="lbl">TungDex</span>
+    <span class="bnav-badge" id="mcnt-dex">214</span>
+  </button>
+  <button type="button" class="bnav-btn" id="mtab-protocols" onclick="switchTab('protocols')">
+    <span class="ico">🩺</span>
+    <span class="lbl">Protocolos</span>
+    <span class="bnav-badge" id="mcnt-protocols">54</span>
+  </button>
+  <button type="button" class="bnav-btn" id="mtab-balance" onclick="switchTab('balance')">
+    <span class="ico">☯️</span>
+    <span class="lbl">Equilíbrio</span>
+  </button>
+</nav>
+
+<!-- ==================== GAVETA DE FILTROS (CELULAR) ==================== -->
+<div id="filter-sheet" class="sheet-backdrop hidden" onclick="if(event.target===this)closeFilterSheet()">
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-label="Filtros">
+    <div class="sheet-grab"></div>
+    <div class="sheet-hdr" style="align-items:center;">
+      <div style="font-weight:800;font-size:1.02rem;color:var(--accent);">🎛️ Filtros</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="util-btn" onclick="clearAllFilters()">Limpar tudo</button>
+        <button type="button" class="util-btn" onclick="closeFilterSheet()" aria-label="Fechar filtros">✕</button>
+      </div>
+    </div>
+    <div class="sheet-body" id="filter-sheet-body"></div>
+    <div class="fsheet-ftr"><button type="button" class="mob-cta" id="filter-sheet-cta" onclick="closeFilterSheet()">Ver resultados</button></div>
+  </div>
+</div>
+
+<!-- Menu ⋯ do topo (celular) -->
+<div id="mob-menu-backdrop" class="mob-menu-backdrop hidden" onclick="closeMobMenu()"></div>
+<div id="mob-menu" class="mob-menu hidden" role="menu">
+  <button type="button" role="menuitem" onclick="closeMobMenu(); openTheoryGuideModal()">📖 Teoria dos filtros</button>
+  <button type="button" role="menuitem" onclick="cycleFontScale()">Aa Tamanho da letra <b id="font-pct-lbl-m" style="color:var(--accent);">100%</b></button>
+  <button type="button" role="menuitem" onclick="closeMobMenu(); openHuashanModal()">ⓘ Contato &amp; curso</button>
+</div>
+
+<!-- ==================== MODAL / GAVETA DE ENTRADA COMPLETA (PONTO / PROTOCOLO / DÀO MǍ / TEORIA) ==================== -->
+<div id="entry-modal" class="sheet-backdrop hidden" onclick="if(event.target===this)closeEntryModal()">
+  <div class="sheet-card">
+    <div class="sheet-grab"></div>
+    <div class="sheet-hdr" id="entry-modal-hdr"></div>
+    <div class="sheet-body" id="entry-modal-body"></div>
+  </div>
+</div>
+
+<script src="tung_svg_maps.js"></script>
+<script src="tung_db.js"></script>
+
+<script>
+// ==================== 1. CONECTORES DOS BANCOS EXTERNOS & MOTOR SVG ====================
+function getPlates()      { return window.TUNG_SVG_PLATES || {}; }
+function getCoordsMap()   { return window.TUNG_PT_COORDS || {}; }
+function getPoints()      { return Array.isArray(window.TUNG_DB_POINTS) ? window.TUNG_DB_POINTS : []; }
+function getPathologies() { return Array.isArray(window.TUNG_DB_PATHOLOGIES) ? window.TUNG_DB_PATHOLOGIES : []; }
+function getDaoma()       { return Array.isArray(window.TUNG_DB_DAOMA) ? window.TUNG_DB_DAOMA : []; }
+function getSyndromes()   { return Array.isArray(window.TUNG_DB_SYNDROMES) ? window.TUNG_DB_SYNDROMES.filter(s => !/^correspond/i.test(s.sindrome || "")) : []; }
+
+function inferFallbackCoord(code) {
+  const z = String(code).split(".")[0];
+  const mapZ = {
+    "11":"11_palmar", "22":"22_dorsal", "33":"33_antebraco", "44":"44_braco",
+    "55":"55_planta", "66":"66_pe_dorso", "77":"77_perna_lat", "88":"88_coxa",
+    "99":"99_orelha", "1010":"99_1010_cabeca", "DT":"DT_VT_tronco", "VT":"VT_ventre", "A":"22_dorsal"
+  };
+  return { plate: mapZ[z] || "22_dorsal", pts: [[96, 96]] };
+}
+
+const PLATE_SHORT_LABELS = {
+  "11_palmar":      "Dedos Palmar",
+  "11_dorsal":      "Dedos Dorsal",
+  "22_palmar":      "Mão Palmar",
+  "22_dorsal":      "Mão Dorsal",
+  "33_antebraco":   "Antebraço",
+  "33_ventral":     "Antebraço Vent.",
+  "44_braco":       "Braço / Ombro",
+  "44_posterior":   "Braço Post.",
+  "55_planta":      "Planta do Pé",
+  "66_pe_dorso":    "Dorso do Pé",
+  "66_pe_medial":   "Pé Medial",
+  "77_perna_lat":   "Perna Lat.",
+  "77_perna_med":   "Perna Medial",
+  "77_aquiles":     "Perna Post.",
+  "88_coxa":        "Coxa Ant.",
+  "88_coxa_lat":    "Coxa Lat.",
+  "88_coxa_med":    "Coxa Medial",
+  "99_orelha":      "Orelha",
+  "99_1010_cabeca": "Cabeça / Face",
+  "DT_VT_tronco":   "Dorso (DT)",
+  "VT_ventre":      "Ventre (VT)"
+};
+
+function renderAnatomySvg(codes, interactivePlateId, forcedThumbPlateId) {
+  const plates = getPlates();
+  const cmap = getCoordsMap();
+  const arr = (Array.isArray(codes) ? codes : [codes]).filter(Boolean);
+  const firstInfo = cmap[arr[0]] || inferFallbackCoord(arr[0] || "22.05");
+  const plateId = interactivePlateId || forcedThumbPlateId || firstInfo.plate;
+  const plate = plates[plateId] || { title: plateId, bg: "" };
+
+  let dotsHtml = "";
+  if (interactivePlateId) {
+    getPoints().forEach(pt => {
+      const ci = cmap[pt.code];
+      if (!ci || ci.plate !== plateId) return;
+      const isHi = arr.includes(pt.code);
+      ci.pts.forEach((xy, idx) => {
+        dotsHtml += `<circle class="svg-pt-hit" cx="${xy[0]}" cy="${xy[1]}" r="11" data-pt-code="${pt.code}" onclick="event.stopPropagation(); openPointModal('${pt.code}')"/>`;
+        dotsHtml += `<circle class="svg-pt-dot ${isHi ? 'svg-pt-active' : ''}" cx="${xy[0]}" cy="${xy[1]}" r="${isHi ? 5.5 : 4.2}"
+          fill="${isHi ? '#c21d08' : '#b64937'}" stroke="#fff" stroke-width="1.3"
+          data-pt-code="${pt.code}" onclick="event.stopPropagation(); openPointModal('${pt.code}')"/>`;
+        if (idx === 0) {
+          dotsHtml += `<text x="${xy[0]+6}" y="${xy[1]+3}" font-size="7.5" font-weight="700" fill="#221d18" pointer-events="none">${pt.code}</text>`;
+        }
+      });
+    });
+  } else {
+    arr.forEach(code => {
+      const ci = cmap[code] || inferFallbackCoord(code);
+      if (ci.plate !== plateId) return;
+      ci.pts.forEach((xy, idx) => {
+        dotsHtml += `<circle class="svg-pt-active" cx="${xy[0]}" cy="${xy[1]}" r="5.5" fill="#c21d08" stroke="#fff" stroke-width="1.4"/>`;
+        if (idx === 0) {
+          dotsHtml += `<text x="${Math.min(148, xy[0]+7)}" y="${xy[1]+3}" font-size="9" font-weight="800" fill="#933627">${code}</text>`;
+        }
+      });
+    });
+  }
+
+  return `<svg viewBox="0 0 192 196" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${plate.title}">
+    ${plate.bg}
+    ${dotsHtml}
+  </svg>`;
+}
+
+// Agrupa códigos de pontos por prancha anatômica distinta mantendo a ordem clínica
+function groupCodesByPlate(codes) {
+  const cmap = getCoordsMap();
+  const map = new Map();
+  (codes || []).forEach(code => {
+    if (!code) return;
+    const ci = cmap[code] || inferFallbackCoord(code);
+    const pl = ci.plate;
+    if (!map.has(pl)) map.set(pl, []);
+    const list = map.get(pl);
+    if (!list.includes(code)) list.push(code);
+  });
+  return Array.from(map.entries()).map(([plateId, ptCodes]) => ({
+    plateId,
+    shortLabel: PLATE_SHORT_LABELS[plateId] || plateId,
+    codes: ptCodes
+  }));
+}
+
+
+
+// ==================== 2. ESTRUTURA DOS 12 CANAIS & 5 SISTEMAS ====================
+const CHANNELS = {
+  P:  { id:"P",  nome:"Pulmão",            py:"Shǒu Tài Yīn Fèi",         el:"Metal",   limb:"hand" },
+  IG: { id:"IG", nome:"Intestino Grosso",  py:"Shǒu Yáng Míng Dà Cháng",  el:"Metal",   limb:"hand" },
+  E:  { id:"E",  nome:"Estômago",          py:"Zú Yáng Míng Wèi",         el:"Terra",   limb:"foot" },
+  Bp: { id:"Bp", nome:"Baço-Pâncreas",     py:"Zú Tài Yīn Pí",            el:"Terra",   limb:"foot" },
+  C:  { id:"C",  nome:"Coração",           py:"Shǒu Shào Yīn Xīn",        el:"Fogo",    limb:"hand" },
+  ID: { id:"ID", nome:"Intestino Delgado", py:"Shǒu Tài Yáng Xiǎo Cháng", el:"Fogo",    limb:"hand" },
+  B:  { id:"B",  nome:"Bexiga",            py:"Zú Tài Yáng Páng Guāng",   el:"Agua",    limb:"foot" },
+  R:  { id:"R",  nome:"Rim",               py:"Zú Shào Yīn Shèn",         el:"Agua",    limb:"foot" },
+  Pc: { id:"Pc", nome:"Pericárdio",        py:"Shǒu Jué Yīn Xīn Bāo",     el:"Fogo",    limb:"hand" },
+  TA: { id:"TA", nome:"Triplo Aquecedor",  py:"Shǒu Shào Yáng Sān Jiāo",  el:"Fogo",    limb:"hand" },
+  VB: { id:"VB", nome:"Vesícula Biliar",   py:"Zú Shào Yáng Dǎn",         el:"Madeira", limb:"foot" },
+  F:  { id:"F",  nome:"Fígado",            py:"Zú Jué Yīn Gān",           el:"Madeira", limb:"foot" }
+};
+
+const FIVE_SYSTEMS_MAP = {
+  P:  ["Bp","B","IG","B","F"],   IG: ["E","F","P","R","E"],
+  E:  ["IG","Pc","Bp","Pc","IG"],Bp: ["P","ID","E","TA","C"],
+  C:  ["R","VB","ID","VB","Bp"], ID: ["B","Bp","C","F","B"],
+  B:  ["ID","P","R","P","ID"],   R:  ["C","TA","B","IG","Pc"],
+  Pc: ["F","E","TA","E","R"],    TA: ["VB","R","Pc","Bp","VB"],
+  VB: ["TA","C","F","C","TA"],   F:  ["Pc","IG","VB","ID","P"]
+};
+
+const GLOBAL_MATRICES = [
+  ["IG","P","Bp","E","empe"],  ["IG","P","R","B","square"], ["IG","Pc","F","E","deitado"], ["IG","Pc","R","E","deitado"],
+  ["TA","Pc","Bp","E","square"],["TA","Pc","F","VB","empe"], ["TA","C","Bp","VB","deitado"],["TA","C","R","VB","deitado"],
+  ["ID","P","Bp","B","deitado"],["ID","P","F","B","deitado"],["ID","C","F","VB","square"],  ["ID","C","R","B","empe"],
+  ["P","IG","B","R","square"],  ["P","IG","E","Bp","empe"],  ["P","ID","B","Bp","deitado"], ["P","ID","B","F","deitado"],
+  ["Pc","IG","E","F","deitado"],["Pc","IG","E","R","deitado"],["Pc","TA","E","Bp","square"],["Pc","TA","VB","F","empe"],
+  ["C","TA","VB","Bp","deitado"],["C","TA","VB","R","deitado"],["C","ID","B","R","empe"],   ["C","ID","VB","F","square"]
+];
+
+const TUNG_ZONES = [
+  { id:"ALL", label:"Todas" },
+  { id:"11", label:"11 Dedos" }, { id:"22", label:"22 Mão" }, { id:"33", label:"33 Antebraço" },
+  { id:"44", label:"44 Braço" }, { id:"55", label:"55 Planta Pé" }, { id:"66", label:"66 Dorso Pé" },
+  { id:"77", label:"77 Perna" }, { id:"88", label:"88 Coxa" }, { id:"99", label:"99 Orelha" },
+  { id:"1010", label:"1010 Cabeça" }, { id:"DT", label:"DT Dorso" }, { id:"VT", label:"VT Ventre" },
+  { id:"A", label:"A.01–07 Extras" }
+];
+
+// ==================== 4. ENGINE DE FILTROS CRUZADOS ESTILO Filtros Clínicos (CROSS-FILTERING) ====================
+const CLINICAL_SYNONYMS = {
+  "colica": "dismenorreia menstrual abdomen",
+  "menstruacao": "dismenorreia irregular amenorreia metrorragia ciclo",
+  "engravidar": "infertilidade tubaria",
+  "corrimento": "leucorreia vaginite",
+  "cabeca": "cefaleia enxaqueca occipital frontal",
+  "tontura": "vertigem meniere",
+  "coluna": "lombalgia cervicalgia vertebral ciatica",
+  "costas": "dorsalgia lombalgia escapular",
+  "peito": "toracica angina mama mastalgia",
+  "estomago": "gastrite refluxo epigastrica ulcera",
+  "pele": "psoriase acne eczema urticaria dermatose",
+  "derrame": "avc hemiplegia apoplexia"
+};
+
+function norm(s) {
+  return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+function expandQueryTokens(raw) {
+  const base = norm(raw).trim().split(/\s+/).filter(Boolean);
+  return base.map(tok => {
+    const extra = CLINICAL_SYNONYMS[tok] ? CLINICAL_SYNONYMS[tok].split(" ") : [];
+    return [tok, ...extra];
+  });
+}
+
+function matchAndScore(textFields, tokenGroups) {
+  if (!tokenGroups.length) return 1;
+  const hay = norm(textFields.join(" | "));
+  let score = 0;
+  for (const grp of tokenGroups) {
+    let hit = false;
+    for (let i = 0; i < grp.length; i++) {
+      const term = grp[i];
+      if (hay.includes(term)) {
+        hit = true;
+        score += (i === 0 ? 12 : 6);
+        if (norm(textFields[0] || "").startsWith(term)) score += 25;
+        else if (norm(textFields[0] || "").includes(term)) score += 14;
+        // posição na 3ª ficha (indicações): quanto mais cedo o termo aparece, mais relevante
+        const f2 = norm(textFields[2] || ""); const pos2 = f2.indexOf(term);
+        if (pos2 === 0) score += 20; else if (pos2 > 0) score += Math.max(0, 10 - Math.floor(pos2 / 25));
+        break;
+      }
+    }
+    if (!hit) return 0;
+  }
+  return score;
+}
+
+function highlightText(text, rawQuery) {
+  const q = String(rawQuery || "").trim();
+  if (!q || q.length < 2) return text;
+  const tok = norm(q).split(/\s+/)[0];
+  if (!tok || tok.length < 2) return text;
+  const nText = norm(text);
+  const idx = nText.indexOf(tok);
+  if (idx < 0) return text;
+  return text.slice(0, idx) + `<mark class="hl">` + text.slice(idx, idx + tok.length) + `</mark>` + text.slice(idx + tok.length);
+}
+
+// Estado Global Unificado de Filtros (Filtros Clínicos State)
+const BI_STATE = {
+  q: "",
+  pathologies: new Set(), // tags clínicas extraídas de indicações + protocolos (ex: "ciatica", "joelho", "mioma")
+  organs: new Set(),      // Áreas de reação / Zàng-Fǔ (ex: "Rim", "Fígado", "Útero")
+  syndromes: new Set(),   // IDs/nomes de Síndromes Clássicas
+  channels: new Set(),    // Canais (ex: "IG", "P", "Bp")
+  zones: new Set(),       // Zonas ("11".."A")
+  techs: new Set()        // Técnicas ("osso", "sangria", "gestante", "daoma")
+};
+
+// Extrator inteligente de tags de patologias/sintomas presentes nos pontos e protocolos
+const CANONICAL_PATHOLOGY_TAGS = [
+  { id:"ciatica", label:"Ciática / Lombociatalgia", terms:["ciatica","lombociatalgia"] },
+  { id:"lombalgia", label:"Lombalgia & Entorse Lombar", terms:["lombalgia","lombar"] },
+  { id:"cervical", label:"Cervicalgia, Torcicolo & Nuca", terms:["cervical","torcicolo","nucal","pescoco"] },
+  { id:"ombro", label:"Ombro & Escápula (Capsulite)", terms:["ombro","escapul","periartrite","acromio"] },
+  { id:"joelho", label:"Joelho & Gonartrose", terms:["joelho","gonartrose"] },
+  { id:"tornozelo_pe", label:"Tornozelo, Calcanhar & Pé", terms:["tornozelo","calcanhar","artelho","planta"] },
+  { id:"punho_mao_cotovelo", label:"Cotovelo, Punho & Dedos", terms:["cotovelo","punho","tenossinovite","dedos"] },
+  { id:"cefaleia", label:"Cefaleia & Enxaqueca", terms:["cefaleia","enxaqueca","supraorbital"] },
+  { id:"tontura_zumbido", label:"Tontura, Vertigem & Zumbido", terms:["tontura","vertigem","meniere","zumbido","surdez"] },
+  { id:"avc_facial", label:"AVC / Hemiplegia & Paralisia Facial", terms:["hemiplegia","avc","paralisia facial","trigemeo"] },
+  { id:"olhos", label:"Olhos & Visão (Glaucoma/Catarata)", terms:["olho","ocular","visao","glaucoma","catarata","conjuntivite"] },
+  { id:"rinite_garganta", label:"Rinite, Nariz & Garganta", terms:["rinite","nasal","coriza","garganta","amigdalite","epistaxe"] },
+  { id:"asma_pulmao", label:"Asma, Tosse & Pneumonia", terms:["asma","tosse","pneumonia","bronquite","dispneia"] },
+  { id:"pele", label:"Dermatologia (Psoríase/Acne/Eczema)", terms:["psoriase","acne","eczema","urticaria","dermat","prurido"] },
+  { id:"gineco_ciclo", label:"Dismenorreia & Ciclo Menstrual", terms:["dismenorreia","menstrual","amenorreia","metrorragia","menorragia"] },
+  { id:"gineco_mioma_fert", label:"Infertilidade, Mioma & Útero", terms:["infertilidade","mioma","uterin","tubaria","leucorreia","vaginite"] },
+  { id:"digestivo", label:"Gastrite, Refluxo, Intestino & Hérnia", terms:["gastrite","gastralgia","ulcera","refluxo","enterite","diarreia","hernia"] },
+  { id:"figado", label:"Hepatite, Cirrose & Vesícula", terms:["hepatite","cirrose","ictericia","biliar","esplenomegalia"] },
+  { id:"urologia_rim", label:"Rim, Nefrite, Edema & Andrologia", terms:["nefrite","edema","miccao","impotencia","ejaculacao","testicular","diabetes"] },
+  { id:"coracao_has", label:"Coração, Hipertensão & Insônia", terms:["cardiopatia","palpitacao","angina","hipertensao","insonia","ansiedade"] }
+];
+
+const ORGAN_OPTIONS = [
+  "Pulmão", "Coração", "Fígado", "Baço", "Rim", "Útero", "Coluna Vertebral", "Cérebro", "Seis Vísceras"
+];
+
+const TECH_OPTIONS = [
+  { id:"osso",     group:"tecido", label:"🦴 Osso Trata Osso & Rim (以骨治骨)", tip:"<b>Correspondência Tecidual 1 — Yǐ Gǔ Zhì Gǔ (以骨治骨):</b> Puncionar tocando ou raspando o periósteo trata osteófitos (esporão ósseo), coluna vertebral, artrose deformante e tonifica profundamente a Essência do Rim." },
+  { id:"tendao",   group:"tecido", label:"🪢 Tendão Trata Tendão & Fígado (以筋治筋)", tip:"<b>Correspondência Tecidual 2 — Yǐ Jīn Zhì Jīn (以筋治筋):</b> Puncionar transfixando ou tangenciando grandes tendões (como o calcâneo ou o tendão do bíceps) libera torcicolo, câimbras, espasticidade pós-AVC e contraturas miofasciais à distância." },
+  { id:"musculo",  group:"tecido", label:"💪 Músculo Trata Músculo, Pele & Baço (以肉治肉)", tip:"<b>Correspondência Tecidual 3 — Yǐ Ròu Zhì Ròu (以肉治肉):</b> Agulhar ventres musculares espessos (como o deltoide em Jiān Zhōng ou o vasto lateral em Sì Mǎ) fortalece Baço e Pulmão, tratando atrofias, fraqueza motora e doenças dermatológicas extensas." },
+  { id:"vaso",     group:"tecido", label:"🫀 Vaso Trata Vaso & Coração (以脈治脈)", tip:"<b>Correspondência Tecidual 4 — Yǐ Mài Zhì Mài (以脈治脈):</b> Puncionar junto a grandes troncos vasculares ou descongestionar vênulas estagnadas regula a circulação sanguínea, coronariopatias, arteriosclerose, hipertensão e extremidades frias." },
+  { id:"sangria",  group:"tecnica", label:"🩸 Técnica de Sangria (Cì Luò — 刺絡)", tip:"<b>Micro-Sangria Cì Luò (刺絡):</b> Em quadros crônicos, refratários ou agudos severos com 'sombras venosas' escuras, a sangria superficial com agulha triangular/lanceta evacua Estase de Sangue e Calor Tóxico imediatamente." },
+  { id:"daoma",    group:"tecnica", label:"🐎 Acoplamento em Esquadrão Dǎo Mǎ (倒馬)", tip:"<b>Técnica Dǎo Mǎ Zhēn ('Cavalos Invertidos' — 倒馬針):</b> Uso acoplado de 2 ou 3 agulhas alinhadas em paralelo ou sequência longitudinal na mesma zona para multiplicar o DeQi e abranger simultaneamente os três Aquecedores (Sān Jiāo)." },
+  { id:"gestante", group:"tecnica", label:"🚫 Contraindicado na Gestação", tip:"<b>Segurança Obstétrica:</b> Pontos com forte estímulo descendente de Qì ou ação oxitócica/uterina (como Líng Gǔ 22.05, Huǒ Bāo 55.01, Huǒ Yìng/Zhǔ 66.03/04 e Xià Sān Huáng 77.17–21) que não devem ser agulhados durante a gravidez." }
+];
+
+// Dicionário Conceitual dos Filtros Clínicos (Exibido em Rollover)
+const FILTER_CONCEPT_TIPS = {
+  geral_filtros: {
+    titulo: "🎛️ Conceito dos Filtros Clínicos Cruzados",
+    corpo: "Permite cruzar livremente os pilares diagnósticos da Acupuntura de Mestre Tung: <b>Sintoma/Patologia</b>, <b>Área de Reação (Wǔ Zàng / Liù Fǔ)</b>, <b>Síndrome Clássica</b>, <b>Canal &amp; Conexão Zàng-Fǔ Bié Tōng</b> e <b>Zona Somatotópica + Correspondência Tecidual (Tǐ Yīng)</b>. Ao marcar qualquer item, as pranchas anatômicas, o catálogo e os protocolos se atualizam juntos."
+  },
+  pathology: {
+    titulo: "🩺 1. Patologia / Sintoma (Indicação Clínica Direta)",
+    corpo: "Agrupa os pontos e protocolos pelas grandes famílias de queixas clínicas (ortopedia, neurologia, órgãos dos sentidos, ginecologia e clínica interna). Cruza tanto as <b>indicações diretas da ficha de cada ponto</b> quanto sua presença nas <b>linhas de prescrição clínica</b>."
+  },
+  organ: {
+    titulo: "🫁 2. Órgão &amp; Área de Reação (Shén Jīng / Fǎn Yìng Qū)",
+    corpo: "Conceito exclusivo da linhagem de Mestre Tung: diferente dos meridianos convencionais, cada ponto possui uma <b>Área de Reação Visceral ou Neural</b> (Cinco Zàng, Seis Vísceras, Útero, Cérebro ou Coluna Vertebral), indicando sobre qual sistema interno o ponto exerce ação fisiológica direta."
+  },
+  syndrome: {
+    titulo: "☯️ 3. Síndrome Clássica (Biàn Zhèng — 辨證)",
+    corpo: "Filtra os pontos pelo <b>padrão energético de desarmonia</b> da Medicina Chinesa Clássica (Deficiência de Qì/Yáng, Vazio Renal/Jīng, Deficiência do Pulmão, Desarmonia Fígado-Baço, Vento-Fogo Hepático, Vento-Fleuma/Massas, Desarmonia Coração-Rim, Umidade-Calor e Estase Sanguínea)."
+  },
+  channel: {
+    titulo: "🧭 4. Canal &amp; Conexão Extraordinária (Zàng-Fǔ Bié Tōng — 臟腑別通)",
+    corpo: "Associa a topografia dos 12 Meridianos + Dū/Rèn Mài à teoria <b>Zàng-Fǔ Bié Tōng</b> ('Comunicação Especial Órgão-Víscera' derivada da abertura/fechamento dos 6 Níveis): <b>P↔B</b>, <b>IG↔F</b>, <b>E↔Pc</b>, <b>Bp↔ID</b>, <b>C↔VB</b> e <b>R↔TA</b> — explicando por que pontos no Estômago tratam o Coração e pontos no IG tratam o Fígado e hérnias."
+  },
+  zonetech: {
+    titulo: "📍 5. Zona Somatotópica, Técnica &amp; Correspondência Tecidual (Tǐ Yīng — 體應)",
+    corpo: "Reúne dois fundamentos técnicos de Mestre Tung:<br>• <b>Correspondência Tecidual (Yǐ Tǐ Yīng Tǐ):</b> agulhar rente ao <i>osso</i> trata osso e Rim; no <i>tendão</i> trata tendão e Fígado; no <i>músculo espesso</i> trata músculo, pele e Baço; junto ao <i>vaso</i> trata vaso e Coração.<br>• <b>12 Zonas Holográficas (11 a 1010, DT/VT):</b> cada segmento corporal funciona como um microssistema completo do corpo inteiro."
+  },
+  sub_tecido: {
+    titulo: "🧬 Correspondência Tecidual (Tǐ Yīng — 體應 / Cinco Tecidos)",
+    corpo: "Princípio operatório clássico: a profundidade e o tecido tocado pela agulha determinam o alvo terapêutico — <b>Osso → Osso/Rim</b>, <b>Tendão → Tendão/Fígado</b>, <b>Músculo → Músculo/Pele/Baço</b> e <b>Vaso → Vaso/Coração</b>."
+  },
+  sub_tecnica: {
+    titulo: "🪡 Modalidade Técnica &amp; Segurança",
+    corpo: "Filtra pontos de <b>Micro-Sangria (Cì Luò)</b> para evacuar estase antiga, pontos que formam <b>Esquadrões Dǎo Mǎ</b> (2–3 agulhas acopladas) e pontos <b>proibidos na gestação</b>."
+  },
+  sub_zona: {
+    titulo: "🗺️ Divisão Topográfica de Mestre Tung (Zonas 11–1010, DT &amp; VT)",
+    corpo: "Mestre Tung organizou os pontos fora da nomenclatura tradicional em <b>zonas anatômicas somatotópicas</b>: Dedos (11), Mão (22), Antebraço (33), Braço (44), Planta (55), Dorso do Pé (66), Perna (77), Coxa (88), Orelha (99), Cabeça/Face (1010), Dorso (DT) e Ventre (VT)."
+  }
+};
+
+// Verifica se um ponto pertence a uma tag de patologia (via indicações diretas OU presença em protocolo daquela patologia)
+function pointMatchesPathologyTag(pt, tagId) {
+  const tag = CANONICAL_PATHOLOGY_TAGS.find(t => t.id === tagId);
+  if (!tag) return false;
+  const indHay = norm(`${pt.ind} ${pt.mech}`);
+  if (tag.terms.some(term => indHay.includes(term))) return true;
+  // Verifica também se o ponto faz parte de algum protocolo dessa família
+  return getPathologies().some(pr => {
+    const prHay = norm(`${pr.patologia} ${pr.keywords || ""}`);
+    if (!tag.terms.some(term => prHay.includes(term))) return false;
+    return pr.opcoes.some(op => (op.codes || []).includes(pt.code));
+  });
+}
+
+function pointMatchesOrgan(pt, org) {
+  const oN = norm(org);
+  return pt.reaction.some(r => norm(r).includes(oN)) || norm(pt.bietong).includes(oN) || norm(pt.ind).includes(oN);
+}
+
+// Conexão Síndrome <-> Ponto: pontos citados na síndrome OU cujo mecanismo/indicação expressa os termos da síndrome
+function getSyndromeKeywords(synObj) {
+  const s = norm(synObj.sindrome);
+  const extra = [];
+  if (s.includes("yang") || s.includes("qi")) extra.push("tonico", "fadiga", "aquece", "deficiencia");
+  if (s.includes("vento") || s.includes("fleuma")) extra.push("vento", "fleuma", "nodulo", "paralisia", "mioma");
+  if (s.includes("fogo") || s.includes("figado")) extra.push("figado", "irritabilidade", "fogo", "madeira");
+  if (s.includes("estase") || s.includes("sangue") || s.includes("venosa")) extra.push("sangria", "estase", "triangular");
+  return extra;
+}
+
+function pointMatchesSyndrome(pt, synName) {
+  const syn = getSyndromes().find(s => s.sindrome === synName);
+  if (!syn) return false;
+  if ((syn.pontos || []).includes(pt.code)) return true;
+  const kws = getSyndromeKeywords(syn);
+  const ptHay = norm(`${pt.manip} ${pt.mech} ${pt.ind}`);
+  return kws.filter(k => ptHay.includes(k)).length >= 2;
+}
+
+const TISSUE_CANONICAL_CODES = {
+  osso: new Set(["22.05","22.04","22.08","22.09","77.11","77.12","11.22","11.27","33.12","44.02","44.03","66.04","66.09","88.12","88.25"]),
+  tendao: new Set(["77.01","77.02","77.03","77.04","33.16","33.05","33.06","33.08","33.09","66.14","66.15","88.24"]),
+  musculo: new Set(["44.06","44.10","44.11","44.12","44.15","44.16","88.17","88.18","88.19","33.07","22.01","22.02"]),
+  vaso: new Set(["44.09","66.03","66.04","33.16","77.09","77.10","88.01","88.02","88.03","55.01","DT.04","DT.05","DT.11"])
+};
+
+function pointMatchesTech(pt, techId) {
+  const mNorm = norm(`${pt.loc} ${pt.manip} ${pt.mech}`);
+  const indNorm = norm(pt.ind);
+  if (techId === "osso") {
+    return TISSUE_CANONICAL_CODES.osso.has(pt.code) || mNorm.includes("rente ao osso") || mNorm.includes("periosteo") || mNorm.includes("rente a falange") || mNorm.includes("rente a borda ossea") || mNorm.includes("rente a ulna") || mNorm.includes("rente a tibia") || mNorm.includes("rente ao umero") || indNorm.includes("osteofito");
+  }
+  if (techId === "tendao") {
+    return TISSUE_CANONICAL_CODES.tendao.has(pt.code) || mNorm.includes("tendao") || indNorm.includes("torcicolo") || indNorm.includes("caimbra");
+  }
+  if (techId === "musculo") {
+    return TISSUE_CANONICAL_CODES.musculo.has(pt.code) || mNorm.includes("deltoide") || mNorm.includes("ventre muscular") || indNorm.includes("atrofia muscular") || indNorm.includes("psoriase");
+  }
+  if (techId === "vaso") {
+    return TISSUE_CANONICAL_CODES.vaso.has(pt.code) || indNorm.includes("arteriosclerose") || indNorm.includes("coronari") || indNorm.includes("angina") || mNorm.includes("ma circulacao");
+  }
+  if (techId === "sangria") return norm(pt.manip).includes("sangr") || pt.zone === "DT" || pt.zone === "VT";
+  if (techId === "gestante") return norm(pt.manip).includes("gestant") || norm(pt.manip).includes("gravidez");
+  if (techId === "daoma") return getDaoma().some(d => d.codes.includes(pt.code));
+  return false;
+}
+
+// Avalia um ponto contra TODOS os filtros ativos (exceto opcionalmente uma dimensão `ignoreFacet` para calcular contagens cruzadas estilo Filtros Clínicos!)
+// Sanitiza qualquer referência residual a páginas, capítulos, apêndices ou autores
+function cleanClinicalText(str) {
+  if (!str) return "";
+  let t = String(str)
+    .replace(/^\s*P[áa]gs?\.?\s*[\d–\-,\se]+:\s*/i, "")
+    .replace(/\s*\((?:P[áa]gs?\.?\s*[\d–\-,\se]+|Ap[êe]ndice\s*\d+)\)/gi, "")
+    .replace(/Ap[êe]ndice\s*\d+:\s*/gi, "")
+    .replace(/mais de \d+ casos[^.]*?(?:Dr\.\s*Young|Dr\.\s*Y[áa]ng)[^.]*\./gi, "")
+    .replace(/\s*(?:documentados\s+)?(?:pelo|do|de)\s+Dr\.\s*(?:Wei-Chieh\s*)?(?:Young|Y[áa]ng(?:\s*W[ée]i\s*Ji[ée])?)/gi, "")
+    .replace(/Dr\.\s*(?:Wei-Chieh\s*)?(?:Young|Y[áa]ng(?:\s*W[ée]i\s*Ji[ée])?)/gi, "")
+    .trim();
+  return t ? t.charAt(0).toUpperCase() + t.slice(1) : "";
+}
+
+// Extrai automaticamente códigos de pontos Tung citados em qualquer texto
+function extractTungCodesFromText(text, excludeSet) {
+  const found = [];
+  const validCodes = new Set(getPoints().map(pt => pt.code));
+  const re = /\b((?:1010|11|22|33|44|55|66|77|88|99|DT|VT|A)\.\d{2})\b/g;
+  let m;
+  while ((m = re.exec(String(text || ""))) !== null) {
+    const c = m[1];
+    if (validCodes.has(c) && !(excludeSet && excludeSet.has(c)) && !found.includes(c)) {
+      found.push(c);
+    }
+  }
+  return found;
+}
+
+function pointPassesBiFilter(pt, ignoreFacet) {
+  if (ignoreFacet !== "q" && BI_STATE.q.trim()) {
+    const tGroups = expandQueryTokens(BI_STATE.q);
+    // Busca também nas linhas específicas de protocolos onde o ponto entra (principal ou complementar)!
+    const protoSnippets = [];
+    getPathologies().forEach(pr => {
+      pr.opcoes.forEach(o => {
+        const inMain = (o.codes || []).includes(pt.code);
+        const inAux = (o.aux_codes || []).includes(pt.code);
+        if (inMain || inAux) {
+          protoSnippets.push(`${pr.patologia} ${pr.keywords || ""} ${o.tier || ""} ${o.titulo || ""}`);
+        }
+      });
+    });
+    const sc = matchAndScore([`${pt.code} ${pt.py}`, pt.pt, pt.ideo, pt.ind, pt.loc, cleanClinicalText(pt.mech), pt.reaction.join(" "), pt.bietong, protoSnippets.join(" ")], tGroups);
+    if (sc <= 0) return false;
+  }
+  if (ignoreFacet !== "pathology" && BI_STATE.pathologies.size > 0) {
+    let ok = false;
+    BI_STATE.pathologies.forEach(tagId => { if (pointMatchesPathologyTag(pt, tagId)) ok = true; });
+    if (!ok) return false;
+  }
+  if (ignoreFacet !== "organ" && BI_STATE.organs.size > 0) {
+    let ok = false;
+    BI_STATE.organs.forEach(org => { if (pointMatchesOrgan(pt, org)) ok = true; });
+    if (!ok) return false;
+  }
+  if (ignoreFacet !== "syndrome" && BI_STATE.syndromes.size > 0) {
+    let ok = false;
+    BI_STATE.syndromes.forEach(syn => { if (pointMatchesSyndrome(pt, syn)) ok = true; });
+    if (!ok) return false;
+  }
+  if (ignoreFacet !== "channel" && BI_STATE.channels.size > 0) {
+    if (!BI_STATE.channels.has(pt.channel)) return false;
+  }
+  if (ignoreFacet !== "zone" && BI_STATE.zones.size > 0) {
+    if (!BI_STATE.zones.has(pt.zone)) return false;
+  }
+  if (ignoreFacet !== "tech" && BI_STATE.techs.size > 0) {
+    let ok = true;
+    BI_STATE.techs.forEach(t => { if (!pointMatchesTech(pt, t)) ok = false; });
+    if (!ok) return false;
+  }
+  return true;
+}
+
+function getBiFilteredPoints() {
+  const all = getPoints().filter(pt => pointPassesBiFilter(pt, null));
+  if (!BI_STATE.q.trim()) return all;
+  const tGroups = expandQueryTokens(BI_STATE.q);
+  return all.sort((a, b) =>
+    matchAndScore([`${b.code} ${b.py}`, b.pt, b.ind], tGroups) -
+    matchAndScore([`${a.code} ${a.py}`, a.pt, a.ind], tGroups)
+  );
+}
+
+function getBiFilteredPathologies() {
+  const filteredPts = getBiFilteredPoints();
+  const filteredPtCodes = new Set(filteredPts.map(p => p.code));
+  const hasAnyFacet = hasActiveBiFilters();
+  const qTrim = BI_STATE.q.trim();
+  const tGroups = qTrim ? expandQueryTokens(qTrim) : [];
+  const allProtos = getPathologies();
+
+  if (!hasAnyFacet) return allProtos;
+
+  const directTextMatches = tGroups.length
+    ? allProtos.filter(pr => matchAndScore([
+        pr.patologia,
+        pr.keywords || "",
+        pr.cat,
+        cleanClinicalText(pr.resumo),
+        pr.opcoes.map(o => `${o.titulo} ${o.tier}`).join(" ")
+      ], tGroups) > 0)
+    : allProtos;
+
+  const onlyTextQuery = qTrim && !BI_STATE.pathologies.size && !BI_STATE.organs.size &&
+    !BI_STATE.syndromes.size && !BI_STATE.channels.size && !BI_STATE.zones.size && !BI_STATE.techs.size;
+
+  // Se o usuário digitou o nome de uma patologia (ex.: "diabetes"), mostra apenas os protocolos daquela patologia;
+  // se digitou o código/nome de um ponto (ex.: "22.05" ou "ling gu"), mostra todos os protocolos que usam o ponto.
+  if (onlyTextQuery) {
+    if (directTextMatches.length > 0) return directTextMatches;
+    return allProtos.filter(pr => pr.opcoes.some(op => (op.codes || []).concat(op.aux_codes || []).some(c => filteredPtCodes.has(c))));
+  }
+
+  return allProtos.filter(pr => {
+    const codeHit = pr.opcoes.some(op => (op.codes || []).concat(op.aux_codes || []).some(c => filteredPtCodes.has(c)));
+    const textHit = !tGroups.length || directTextMatches.includes(pr);
+    return codeHit && textHit;
+  });
+}
+
+function hasActiveBiFilters() {
+  return Boolean(
+    BI_STATE.q.trim() ||
+    BI_STATE.pathologies.size ||
+    BI_STATE.organs.size ||
+    BI_STATE.syndromes.size ||
+    BI_STATE.channels.size ||
+    BI_STATE.zones.size ||
+    BI_STATE.techs.size
+  );
+}
+
+
+
+const ZONE_CONCEPT_TIPS = {
+  "11": "<b>Zona 11.00 — Dedos da Mão (一一部):</b> Microssistema digital de altíssima precisão nos Cinco Elementos; atua rapidamente em quadros agudos, ginecologia, hérnias, olhos e coluna.",
+  "22": "<b>Zona 22.00 — Palma e Dorso da Mão (二二部):</b> Holograma metacarpal do tronco (cabeça ao sacro). Sede de grandes pontos motores de Qì e Yáng como Líng Gǔ, Dà Bái, Zhōng Bái e Chóng Zǐ.",
+  "33": "<b>Zona 33.00 — Antebraço (三三部):</b> Espelha diretamente a perna/pé contralaterais e os Três Aquecedores (cardiopulmonar, hepatobiliar/entérico e plexo anorretal).",
+  "44": "<b>Zona 44.00 — Braço e Ombro (四四部):</b> Ventre do deltoide e eixo umeral posterior: trata joelho contralateral, atrofias musculares, coluna vertebral, hipertensão e resgate do Yáng cardíaco.",
+  "55": "<b>Zona 55.00 — Planta do Pé (五五部):</b> Correspondência 'Portão da Terra ↔ Topo do Céu': ação direta sobre encéfalo (tumores/concussão), útero e emergências cardíacas.",
+  "66": "<b>Zona 66.00 — Dorso e Borda Medial do Pé (六六部):</b> Espaços intermetatarsais e retropé que drenam Fogo do Fígado/Estômago, reconectam Coração-Rim e tonificam a Água renal.",
+  "77": "<b>Zona 77.00 — Perna (七七部):</b> Grande eixo clínico: tendão calcâneo (coluna/nuca), crista tibial (Coração/Estômago e osteófitos), fíbula (Vento-Fleuma/face) e borda medial (Xià Sān Huáng — Rim/Baço).",
+  "88": "<b>Zona 88.00 — Coxa (八八部):</b> Centro dos maiores esquadrões de regulação interna crônica dos Cinco Zàng: Coração (Tōng Guān), Fígado (Shàng Sān Huáng), Pulmão/Pele (Sì Mǎ), Rim e Útero (Jiě Mèi).",
+  "99": "<b>Zona 99.00 — Pavilhão Auricular (九九部):</b> Microssistema somatotópico completo para regulação visceral e drenagem de Calor/Estase por punção superficial ou micro-sangria.",
+  "1010": "<b>Zona 1010.00 — Cabeça e Face (十十部):</b> Convergência do Dū Mài no crânio (córtex motor e Shén) e microssistemas faciais urológico (Cavalos da Água) e cardiopulmonar-renal (Shuǐ Jīn/Tōng).",
+  "DT": "<b>Zona DT — Dorso e Coluna (後背部位):</b> Grades torácicas e lombossacrais sobre Dū Mài e Bexiga operadas sobretudo por micro-sangria (Cì Luò) para hipertensão, AVC, artrose e estase antiga.",
+  "VT": "<b>Zona VT — Tórax e Ventre (前胸腹部位):</b> Grades cervicais, esternais, epigástricas e umbilicais sobre o Rèn Mài para desobstruir estase visceral aguda na garganta, tórax, estômago e pelve.",
+  "A": "<b>Pontos Especiais (A.01–A.07):</b> Pontos extras consagrados na linhagem Tung — incluindo as Três Interseções (Sān Chā 1–3), Qī Lǐ, Xiǎo Jié (tornozelo) e Yè Máng."
+};
+
+const CHANNEL_BIETONG_TIPS = {
+  "P":  "<b>Pulmão ↔ Bexiga (Zàng-Fǔ Bié Tōng — Tài Yīn / Tài Yáng):</b> Explica por que pontos do Pulmão (Chóng Zǐ/Xiān, Sān Shì) liberam imediatamente cervicalgia, dorsalgia, ciática Tài Yáng e regulam a via das águas.",
+  "IG": "<b>Intestino Grosso ↔ Fígado (Zàng-Fǔ Bié Tōng — Yáng Míng / Jué Yīn):</b> Rico em Qì e Sangue; explica a ação direta sobre hérnias inguinais (Cinco Jiān), olhos/coriza (Mù Xué), tendões e plexo hemorroidário.",
+  "E":  "<b>Estômago ↔ Pericárdio (Zàng-Fǔ Bié Tōng — Yáng Míng / Jué Yīn):</b> A mais potente conexão cardíaca de Mestre Tung (Tōng Guān e Sì Huā tratam angina, arritmias e perfusão cerebral).",
+  "Bp": "<b>Baço-Pâncreas ↔ Intestino Delgado (Zàng-Fǔ Bié Tōng — Tài Yīn / Tài Yáng):</b> Une transformação da Umidade e nutrição muscular à liberação de ombro, escápula e coluna (Xià Sān Huáng).",
+  "C":  "<b>Coração ↔ Vesícula Biliar (Zàng-Fǔ Bié Tōng — Shào Yīn / Shào Yáng):</b> Ancora o Shén, trata neuralgias Shào Yáng e governa diretamente a articulação do joelho ('pontos cardíacos tratam o joelho').",
+  "ID": "<b>Intestino Delgado ↔ Baço-Pâncreas (Zàng-Fǔ Bié Tōng — Tài Yáng / Tài Yīn):</b> Drena Umidade-Calor hepatobiliar e entérica (Gān Mén / Cháng Mén) e conecta-se por mesmo nome (Tài Yáng) à Bexiga e coluna.",
+  "B":  "<b>Bexiga ↔ Pulmão (Zàng-Fǔ Bié Tōng — Tài Yáng / Tài Yīn):</b> Libera toda a cadeia miofascial posterior da nuca ao tendão calcâneo (Zhèng Jīn/Zōng) e ventila o exterior.",
+  "R":  "<b>Rim ↔ Triplo Aquecedor (Zàng-Fǔ Bié Tōng — Shào Yīn / Shào Yáng):</b> Nutre a Essência Jīng, ossos, medula, audição e regula o metabolismo hídrico nos Três Aquecedores.",
+  "Pc": "<b>Pericárdio ↔ Estômago (Zàng-Fǔ Bié Tōng — Jué Yīn / Yáng Míng):</b> Abre o tórax, acalma o Coração, harmoniza o epigástrio e projeta a coluna vertebral no dedo médio dorsal.",
+  "TA": "<b>Triplo Aquecedor ↔ Rim (Zàng-Fǔ Bié Tōng — Shào Yáng / Shào Yīn):</b> Aquece o Yáng renal e ovariano (Huán Cháo, Zhōng Bái, Sān Chā Sān) e trata lombalgia renal, zumbido e fadiga.",
+  "VB": "<b>Vesícula Biliar ↔ Coração (Zàng-Fǔ Bié Tōng — Shào Yáng / Shào Yīn):</b> Extingue Vento externo e interno (enxaqueca, paralisia facial, trigêmeo) e pacifica o Shén.",
+  "F":  "<b>Fígado ↔ Intestino Grosso (Zàng-Fǔ Bié Tōng — Jué Yīn / Yáng Míng):</b> Move Sangue estagnado, nutre tendões e visão, regula o Útero e alcança mandíbula/ATM (Huǒ Yìng/Zhǔ e Shàng Sān Huáng).",
+  "DU": "<b>Vaso Governador (Dū Mài — 督脈):</b> Mar de todos os Meridianos Yáng; comanda diretamente o córtex cerebral, o espírito Shén e todo o eixo espinhal.",
+  "RN": "<b>Vaso Concepção (Rèn Mài — 任脈):</b> Mar de todos os Meridianos Yīn; governa garganta, tórax, epigástrio, Útero e a recepção do Qì pulmonar pelo Rim."
+};
+
+
+
+
+
+// ==================== 5. CONTROLADORES DO HÍBRIDO POKEMONDB + ZYGOTEBODY ====================
+let currentTab = "explore";   // "explore" | "dex" | "protocols" | "balance"
+let dexMode = "points";       // "points" | "daoma" | "syndromes"
+let dexSortCol = "auto";      // "auto" (relevância se há busca, senão código) | "code" | "py" | "channel" | "zone"
+let dexSortAsc = true;
+let activePlateId = "22_dorsal";
+let selectedPinCode = "";
+let showSvgCodeLabels = true;
+let activeProtoCat = "Todas";
+let sel5Sis = [];
+let globalVisualMode = "apk";
+
+const BODY_REGIONS = [
+  { z:"11",   lbl:"✋ 11 Dedos",    pls:["11_palmar","11_dorsal"],   bmap:["bmap-hand-r"] },
+  { z:"22",   lbl:"🖐️ 22 Mão",      pls:["22_dorsal","22_palmar"],   bmap:["bmap-hand-l"] },
+  { z:"33",   lbl:"💪 33 Antebr.",  pls:["33_antebraco","33_ventral"], bmap:["bmap-arm-l"] },
+  { z:"44",   lbl:"🦾 44 Braço",    pls:["44_braco","44_posterior"], bmap:["bmap-arm-r"] },
+  { z:"55",   lbl:"🦶 55 Planta",   pls:["55_planta"],               bmap:["bmap-foot-r"] },
+  { z:"66",   lbl:"👟 66 Pé",       pls:["66_pe_dorso","66_pe_medial"], bmap:["bmap-foot-l"] },
+  { z:"77",   lbl:"🦵 77 Perna",    pls:["77_perna_lat","77_perna_med","77_aquiles"], bmap:["bmap-leg-l","bmap-leg-r"] },
+  { z:"88",   lbl:"🦵 88 Coxa",     pls:["88_coxa","88_coxa_lat","88_coxa_med"], bmap:["bmap-thigh-l","bmap-thigh-r"] },
+  { z:"99",   lbl:"👂 99 Orelha",   pls:["99_orelha"],               bmap:["bmap-head"] },
+  { z:"1010", lbl:"🙂 1010 Cabeça", pls:["99_1010_cabeca"],          bmap:["bmap-head"] },
+  { z:"DT",   lbl:"🔙 DT Dorso",    pls:["DT_VT_tronco"],            bmap:["bmap-trunk"] },
+  { z:"VT",   lbl:"🫁 VT Ventre",   pls:["VT_ventre"],               bmap:["bmap-trunk"] }
+];
+
+function getChannelElementClass(ch) {
+  if (CHANNELS[ch]) return "type-" + CHANNELS[ch].el;
+  return "type-Extra";
+}
+
+function chipPontoHtml(code) {
+  const pt = getPoints().find(p => p.code === code);
+  const label = pt ? `${pt.code} ${pt.py}` : code;
+  return `<button type="button" class="pt-chip" onclick="event.stopPropagation(); openPointModal('${code}')">📍 ${label}</button>`;
+}
+
+function renderProtocolMapsStripHtml(codes) {
+  const groups = groupCodesByPlate(codes);
+  if (!groups.length) return "";
+  return `<div class="rx-maps-strip">` + groups.map(g => `
+    <div class="mini-map-card" title="Abrir ${g.shortLabel} no Explorador Corporal" onclick="event.stopPropagation(); closeEntryModal(); openPlateForCode('${g.codes[0]}')">
+      <div class="mini-map-hdr">${g.shortLabel} (${g.codes.length})</div>
+      ${renderAnatomySvg(g.codes, null, g.plateId)}
+      <div style="font-size:0.61rem;font-weight:700;color:var(--muted);">${g.codes.slice(0,2).join(", ")}${g.codes.length > 2 ? "…" : ""} →</div>
+    </div>
+  `).join("") + `</div>`;
+}
+
+function switchTab(tab, fromHistory) {
+  currentTab = tab;
+  document.body.dataset.tab = tab;
+  navHistoryOnTab(tab, fromHistory);
+  dockReveal();
+  ["explore","dex","protocols","balance"].forEach(t => {
+    document.getElementById("pane-" + t).classList.toggle("hidden", t !== tab);
+    const mBtn = document.getElementById("mtab-" + t);
+    const dBtn = document.getElementById("dtab-" + t);
+    if (mBtn) mBtn.classList.toggle("active", t === tab);
+    if (dBtn) dBtn.classList.toggle("active", t === tab);
+  });
+  if (tab === "explore") renderExploreView();
+  if (tab === "dex") renderFullDexView();
+  if (tab === "protocols") renderProtocolsTable();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ==================== 6. FILTROS INLINE ESTILO POKEMONDB (SELECTS NATIVOS COM CONTAGEM AO VIVO + CHIPS EMPILHÁVEIS) ====================
+function toggleMobExtraFilters() {
+  // No celular os seletores ficam numa gaveta inferior (ver placeFilterControls)
+  openFilterSheet();
+}
+
+function onDexSearch(val) {
+  BI_STATE.q = val;
+  refreshEverything();
+}
+
+function clearSearchOnly() {
+  BI_STATE.q = "";
+  document.getElementById("dex-search").value = "";
+  refreshEverything();
+}
+
+function clearAllFilters() {
+  BI_STATE.q = "";
+  document.getElementById("dex-search").value = "";
+  BI_STATE.pathologies.clear();
+  BI_STATE.organs.clear();
+  BI_STATE.syndromes.clear();
+  BI_STATE.channels.clear();
+  BI_STATE.zones.clear();
+  BI_STATE.techs.clear();
+  selectedPinCode = "";
+  refreshEverything();
+}
+
+// Ao escolher um item no <select> estilo PokemonDB:
+// Substitui de forma limpa ou empilha se escolher outro, e mantém o select sincronizado!
+function onNativeSelectFilter(kind, selEl) {
+  const val = selEl.value;
+  if (kind === "pathology") {
+    BI_STATE.pathologies.clear();
+    if (val) BI_STATE.pathologies.add(val);
+  } else if (kind === "organ") {
+    BI_STATE.organs.clear();
+    if (val) BI_STATE.organs.add(val);
+  } else if (kind === "channel") {
+    BI_STATE.channels.clear();
+    if (val) BI_STATE.channels.add(val);
+  } else if (kind === "zone") {
+    BI_STATE.zones.clear();
+    if (val) BI_STATE.zones.add(val);
+    if (val && currentTab === "explore") {
+      const reg = BODY_REGIONS.find(r => r.z === val);
+      if (reg) activePlateId = reg.pls[0];
+    }
+  } else if (kind === "techsyn") {
+    BI_STATE.techs.clear();
+    BI_STATE.syndromes.clear();
+    if (val.startsWith("tech:")) BI_STATE.techs.add(val.slice(5));
+    else if (val.startsWith("syn:")) {
+      const sObj = getSyndromes()[parseInt(val.slice(4), 10)];
+      if (sObj) BI_STATE.syndromes.add(sObj.sindrome);
+    }
+  }
+  refreshEverything();
+}
+
+function toggleQuickOrganFilter(org) {
+  if (BI_STATE.organs.has(org)) BI_STATE.organs.delete(org);
+  else BI_STATE.organs.add(org);
+  refreshEverything();
+}
+
+function toggleQuickChannelFilter(ch) {
+  if (BI_STATE.channels.has(ch)) BI_STATE.channels.delete(ch);
+  else BI_STATE.channels.add(ch);
+  refreshEverything();
+}
+
+function renderPokemonDbFilterBar() {
+  const allPts = getPoints();
+
+  // 1. Select Patologia (com contagem cruzada ao vivo!)
+  const basePat = allPts.filter(pt => pointPassesBiFilter(pt, "pathology"));
+  const curPat = BI_STATE.pathologies.size === 1 ? Array.from(BI_STATE.pathologies)[0] : "";
+  const selPat = document.getElementById("sel-pathology");
+  selPat.innerHTML = `<option value="">🩺 Patologia: Todas</option>` +
+    CANONICAL_PATHOLOGY_TAGS.map(t => {
+      const cnt = basePat.filter(pt => pointMatchesPathologyTag(pt, t.id)).length;
+      return `<option value="${t.id}" ${t.id === curPat ? "selected" : ""}>${t.label} (${cnt})</option>`;
+    }).join("");
+  selPat.classList.toggle("active-sel", BI_STATE.pathologies.size > 0);
+
+  // 2. Select Órgão / Área de Reação
+  const baseOrg = allPts.filter(pt => pointPassesBiFilter(pt, "organ"));
+  const curOrg = BI_STATE.organs.size === 1 ? Array.from(BI_STATE.organs)[0] : "";
+  const selOrg = document.getElementById("sel-organ");
+  selOrg.innerHTML = `<option value="">🫁 Reação: Todos Órgãos</option>` +
+    ORGAN_OPTIONS.map(org => {
+      const cnt = baseOrg.filter(pt => pointMatchesOrgan(pt, org)).length;
+      return `<option value="${org}" ${org === curOrg ? "selected" : ""}>${org} (${cnt})</option>`;
+    }).join("");
+  selOrg.classList.toggle("active-sel", BI_STATE.organs.size > 0);
+
+  // 3. Select Canal / Bié Tōng
+  const baseCh = allPts.filter(pt => pointPassesBiFilter(pt, "channel"));
+  const curCh = BI_STATE.channels.size === 1 ? Array.from(BI_STATE.channels)[0] : "";
+  const chKeys = ["P","IG","E","Bp","C","ID","B","R","Pc","TA","VB","F","DU","RN"];
+  const chNames = Object.assign({ DU:{nome:"Dū Mài"}, RN:{nome:"Rèn Mài"} }, CHANNELS);
+  const selCh = document.getElementById("sel-channel");
+  selCh.innerHTML = `<option value="">🧭 Canal / Bié Tōng: Todos</option>` +
+    chKeys.map(ch => {
+      const cnt = baseCh.filter(pt => pt.channel === ch).length;
+      return `<option value="${ch}" ${ch === curCh ? "selected" : ""}>${ch} — ${(chNames[ch]||{}).nome || ch} (${cnt})</option>`;
+    }).join("");
+  selCh.classList.toggle("active-sel", BI_STATE.channels.size > 0);
+
+  // 4. Select Zona Anatômica
+  const baseZone = allPts.filter(pt => pointPassesBiFilter(pt, "zone"));
+  const curZone = BI_STATE.zones.size === 1 ? Array.from(BI_STATE.zones)[0] : "";
+  const selZone = document.getElementById("sel-zone");
+  selZone.innerHTML = `<option value="">📍 Zona: Todas (11–VT)</option>` +
+    TUNG_ZONES.filter(z => z.id !== "ALL").map(z => {
+      const cnt = baseZone.filter(pt => pt.zone === z.id).length;
+      return `<option value="${z.id}" ${z.id === curZone ? "selected" : ""}>Zona ${z.label} (${cnt})</option>`;
+    }).join("");
+  selZone.classList.toggle("active-sel", BI_STATE.zones.size > 0);
+
+  // 5. Select Combinado: Correspondência Tecidual, Técnica & Síndrome Clássica
+  const baseTech = allPts.filter(pt => pointPassesBiFilter(pt, "tech"));
+  const baseSyn = allPts.filter(pt => pointPassesBiFilter(pt, "syndrome"));
+  let curTS = "";
+  if (BI_STATE.techs.size === 1) curTS = "tech:" + Array.from(BI_STATE.techs)[0];
+  else if (BI_STATE.syndromes.size === 1) {
+    const sName = Array.from(BI_STATE.syndromes)[0];
+    const sIdx = getSyndromes().findIndex(x => x.sindrome === sName);
+    if (sIdx >= 0) curTS = "syn:" + sIdx;
+  }
+  const selTS = document.getElementById("sel-techsyn");
+  selTS.innerHTML = `<option value="">🧬 Tecido / Síndrome: Todos</option>` +
+    `<optgroup label="🧬 Correspondência Tecidual & Técnica">` +
+    TECH_OPTIONS.map(t => {
+      const cnt = baseTech.filter(pt => pointMatchesTech(pt, t.id)).length;
+      const v = "tech:" + t.id;
+      return `<option value="${v}" ${v === curTS ? "selected" : ""}>${t.label.split(" (")[0]} (${cnt})</option>`;
+    }).join("") +
+    `</optgroup><optgroup label="☯️ Síndromes Clássicas">` +
+    getSyndromes().map((s, idx) => {
+      const cnt = baseSyn.filter(pt => pointMatchesSyndrome(pt, s.sindrome)).length;
+      const v = "syn:" + idx;
+      return `<option value="${v}" ${v === curTS ? "selected" : ""}>${s.sindrome.split(" (")[0]} (${cnt})</option>`;
+    }).join("") + `</optgroup>`;
+  selTS.classList.toggle("active-sel", BI_STATE.techs.size > 0 || BI_STATE.syndromes.size > 0);
+
+  // Indicador de filtros extras no botão mobile "+Filtros"
+  const extraCount = BI_STATE.pathologies.size + BI_STATE.organs.size + BI_STATE.channels.size + BI_STATE.zones.size + BI_STATE.techs.size + BI_STATE.syndromes.size;
+  const extraBtn = document.getElementById("mob-extra-btn");
+  extraBtn.classList.toggle("has-extra", extraCount > 0);
+  document.getElementById("mob-extra-cnt").textContent = extraCount > 0 ? String(extraCount) : "";
+
+  document.getElementById("dex-clear-q").classList.toggle("hidden", !BI_STATE.q.trim());
+
+  // Pílulas ativas & contadores gerais
+  const pts = getBiFilteredPoints();
+  const protos = getBiFilteredPathologies();
+  const nPlates = Object.keys(getPlates()).length;
+
+  ["mcnt-dex","dcnt-dex"].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = pts.length; });
+  ["mcnt-protocols","dcnt-protocols"].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = protos.length; });
+  ["mcnt-explore","dcnt-explore"].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = nPlates; });
+
+  document.getElementById("live-kpi-text").innerHTML =
+    `<b>${pts.length}</b>/${allPts.length} pts • <b>${protos.length}</b> prot.`;
+
+  // Estado "filtrando": dock mostra chips/contador, selos da bottom nav só aparecem filtrando
+  const filtering = hasActiveBiFilters();
+  const dockEl = document.querySelector(".pokedb-filter-dock");
+  if (dockEl) dockEl.classList.toggle("has-active", filtering);
+  document.body.classList.toggle("has-filters", filtering);
+  const mce = document.getElementById("mcnt-explore"); if (mce) mce.classList.add("hidden");
+  ["mcnt-dex", "mcnt-protocols"].forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle("hidden", !filtering); });
+  const cta = document.getElementById("filter-sheet-cta");
+  if (cta) cta.textContent = `Ver ${pts.length} ponto${pts.length === 1 ? "" : "s"} • ${protos.length} protocolo${protos.length === 1 ? "" : "s"}`;
+
+  const chips = [];
+  if (hasActiveBiFilters()) {
+    chips.push(`<button type="button" class="filter-pill reset" onclick="clearAllFilters()">✕ Limpar</button>`);
+  }
+  if (BI_STATE.q.trim()) {
+    chips.push(`<button type="button" class="filter-pill" onclick="clearSearchOnly()">"${BI_STATE.q}" ✕</button>`);
+  }
+  BI_STATE.pathologies.forEach(id => {
+    const lbl = (CANONICAL_PATHOLOGY_TAGS.find(t => t.id === id) || {}).label || id;
+    chips.push(`<button type="button" class="filter-pill" onclick="BI_STATE.pathologies.delete('${id}'); refreshEverything();">${lbl} ✕</button>`);
+  });
+  BI_STATE.organs.forEach(org => {
+    chips.push(`<button type="button" class="filter-pill" onclick="BI_STATE.organs.delete('${org}'); refreshEverything();">🫁 ${org} ✕</button>`);
+  });
+  BI_STATE.channels.forEach(ch => {
+    chips.push(`<button type="button" class="filter-pill" onclick="BI_STATE.channels.delete('${ch}'); refreshEverything();">Canal ${ch} ✕</button>`);
+  });
+  BI_STATE.zones.forEach(z => {
+    chips.push(`<button type="button" class="filter-pill" onclick="BI_STATE.zones.delete('${z}'); refreshEverything();">Zona ${z} ✕</button>`);
+  });
+  BI_STATE.techs.forEach(t => {
+    const lbl = ((TECH_OPTIONS.find(x => x.id === t) || {}).label || t).split(" (")[0];
+    chips.push(`<button type="button" class="filter-pill" onclick="BI_STATE.techs.delete('${t}'); refreshEverything();">${lbl} ✕</button>`);
+  });
+  BI_STATE.syndromes.forEach(syn => {
+    const safe = syn.replace(/'/g, "\\'");
+    chips.push(`<button type="button" class="filter-pill" onclick="BI_STATE.syndromes.delete('${safe}'); refreshEverything();">${syn.split(" (")[0]} ✕</button>`);
+  });
+
+  document.getElementById("active-chips-box").innerHTML = chips.join("");
+}
+
+function refreshEverything() {
+  renderPokemonDbFilterBar();
+  saveSessionState();
+  if (currentTab === "explore") renderExploreView();
+  if (currentTab === "dex") renderFullDexView();
+  if (currentTab === "protocols") renderProtocolsTable();
+  if (currentTab === "balance") render5SisResults();
+}
+
+// ==================== 7. RENDERIZADOR DE TABELA ESTILO POKEMONDB (REUTILIZADO NA ÁREA & NO TUNGDEX) ====================
+function sortPointsList(list) {
+  const arr = list.slice();
+  // Com busca ativa e sem ordenação escolhida, mantém a ordem de relevância calculada em getBiFilteredPoints
+  if (dexSortCol === "auto" && BI_STATE.q.trim()) return arr;
+  arr.sort((a, b) => {
+    let va = "", vb = "";
+    if (dexSortCol === "py") { va = norm(a.py); vb = norm(b.py); }
+    else if (dexSortCol === "channel") { va = a.channel; vb = b.channel; }
+    else if (dexSortCol === "zone") { va = String(a.zone).padStart(4, "0"); vb = String(b.zone).padStart(4, "0"); }
+    else { va = a.code; vb = b.code; }
+    const cmp = va.localeCompare(vb, "pt-BR", { numeric: true });
+    return dexSortAsc ? cmp : -cmp;
+  });
+  return arr;
+}
+
+function toggleDexSort(col) {
+  if (dexSortCol === col) dexSortAsc = !dexSortAsc;
+  else { dexSortCol = col; dexSortAsc = true; }
+  if (currentTab === "explore") renderExploreView(true);
+  if (currentTab === "dex") renderFullDexView();
+}
+
+function buildPokemonDbPointsTableHtml(pts, emptyMsg) {
+  if (!pts.length) {
+    return `<div style="padding:26px;text-align:center;color:var(--muted);font-size:0.86rem;">
+      ${emptyMsg}<br>
+      <button type="button" class="util-btn" style="margin-top:10px;" onclick="clearAllFilters()">✕ Limpar filtros</button>
+    </div>`;
+  }
+  const rawQ = BI_STATE.q;
+  const sorted = sortPointsList(pts);
+  const effCol = (dexSortCol === "auto" && !BI_STATE.q.trim()) ? "code" : dexSortCol;
+  const arrow = (c) => effCol === c ? (dexSortAsc ? " ▲" : " ▼") : "";
+
+  return `
+    <table class="pokedb-table t-points">
+      <thead>
+        <tr>
+          <th style="width:74px;" onclick="toggleDexSort('code')">#${arrow('code')}</th>
+          <th onclick="toggleDexSort('py')">Ponto${arrow('py')}</th>
+          <th onclick="toggleDexSort('channel')">Canal &amp; Reação${arrow('channel')}</th>
+          <th class="col-hide-mob">Indicações Principais</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${sorted.map(pt => {
+          const elCls = getChannelElementClass(pt.channel);
+          const isSel = selectedPinCode === pt.code;
+          return `
+            <tr class="${isSel ? 'row-selected' : ''}" onclick="openPointModal('${pt.code}')">
+              <td><span class="dex-num">${highlightText(pt.code, rawQ)}</span></td>
+              <td>
+                <div class="dex-name-main">${highlightText(pt.py, rawQ)} <span style="font-family:serif;font-weight:600;opacity:0.85;">${pt.ideo}</span></div>
+                <div class="dex-name-sub">${highlightText(pt.pt, rawQ)}</div>
+                <div class="dex-ind-preview mob-prev" style="margin-top:3px;">${highlightText(pt.ind, rawQ)}</div>
+              </td>
+              <td>
+                <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;">
+                  <span class="type-badge ${elCls}" title="Filtrar Canal ${pt.channel} (${pt.bietong})" onclick="event.stopPropagation(); toggleQuickChannelFilter('${pt.channel}')">
+                    ${pt.channel} • ${pt.bietong.split('/')[0]}
+                  </span>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:4px;">
+                  ${pt.reaction.slice(0, 3).map(r => `<span class="organ-tag" onclick="event.stopPropagation(); toggleQuickOrganFilter('${r}')">${r}</span>`).join("")}
+                </div>
+              </td>
+              <td class="col-hide-mob">
+                <div class="dex-ind-preview">${highlightText(pt.ind, rawQ)}</div>
+                <div style="font-size:0.72rem;color:var(--muted);margin-top:2px;">📍 ${highlightText(pt.loc, rawQ)}</div>
+              </td>
+            </tr>`;
+        }).join("")}
+      </tbody>
+    </table>`;
+}
+
+// ==================== 8. ABA 1: EXPLORAR CORPO (ZYGOTEBODY + TABELA DA ÁREA) ====================
+function jumpBodyRegion(zoneId) {
+  const reg = BODY_REGIONS.find(r => r.z === zoneId);
+  if (!reg) return;
+  const cmap = getCoordsMap();
+  const filteredSet = new Set(getBiFilteredPoints().map(p => p.code));
+  const hasF = hasActiveBiFilters();
+  const bestPlate = hasF
+    ? (reg.pls.find(pk => getPoints().some(pt => (cmap[pt.code] || {}).plate === pk && filteredSet.has(pt.code))) || reg.pls[0])
+    : reg.pls[0];
+  activePlateId = bestPlate;
+  selectedPinCode = "";
+  renderExploreView(true);
+}
+
+function selectPlate(plateKey) {
+  activePlateId = plateKey;
+  selectedPinCode = "";
+  renderExploreView(true);
+}
+
+function stepPlate(dir) {
+  const keys = Object.keys(getPlates());
+  if (!keys.length) return;
+  let idx = keys.indexOf(activePlateId);
+  if (idx < 0) idx = 0;
+  idx = (idx + dir + keys.length) % keys.length;
+  selectPlate(keys[idx]);
+}
+
+function openPlateForCode(code) {
+  const ci = getCoordsMap()[code] || inferFallbackCoord(code);
+  activePlateId = ci.plate;
+  selectedPinCode = code;
+  switchTab("explore");
+  renderExploreView(true);
+}
+
+function toggleSvgLabels() {
+  showSvgCodeLabels = !showSvgCodeLabels;
+  document.getElementById("zygote-viewport").classList.toggle("hide-svg-labels", !showSvgCodeLabels);
+  document.getElementById("btn-toggle-svg-lbls").classList.toggle("active-lbl", showSvgCodeLabels);
+}
+
+function onSvgDotTap(code) {
+  // Estilo ZygoteBody: 1º toque destaca o pino e mostra o HUD flutuante com resumo + botão "Abrir Ficha";
+  // se tocar no mesmo pino já selecionado (ou no HUD), abre direto a ficha completa!
+  if (selectedPinCode === code) {
+    openPointModal(code);
+    return;
+  }
+  selectedPinCode = code;
+  renderExploreView(true);
+}
+
+function renderExploreView(manualNavigation) {
+  const plates = getPlates();
+  const cmap = getCoordsMap();
+  const filteredPts = getBiFilteredPoints();
+  const filteredSet = new Set(filteredPts.map(p => p.code));
+  const hasF = hasActiveBiFilters();
+  const keys = Object.keys(plates);
+  if (!keys.length) return;
+  if (!plates[activePlateId]) activePlateId = keys[0];
+
+  // Auto-salto inteligente quando o usuário aplica um filtro e a prancha atual não tem nenhum ponto filtrado
+  if (hasF && !manualNavigation && !selectedPinCode) {
+    const curMatches = getPoints().filter(pt => (cmap[pt.code] || {}).plate === activePlateId && filteredSet.has(pt.code));
+    if (!curMatches.length && filteredPts.length) {
+      const firstPl = (cmap[filteredPts[0].code] || {}).plate;
+      if (firstPl && plates[firstPl]) activePlateId = firstPl;
+    }
+  }
+
+  // 1. Pílulas de Regiões Corporais no topo do palco Zygote
+  const curRegion = BODY_REGIONS.find(r => r.pls.includes(activePlateId)) || BODY_REGIONS[1];
+  document.getElementById("zygote-region-pills").innerHTML = BODY_REGIONS.map(r => {
+    const isCur = r.pls.includes(activePlateId);
+    const hitCnt = getPoints().filter(pt => r.pls.includes((cmap[pt.code] || {}).plate) && (!hasF || filteredSet.has(pt.code))).length;
+    return `<button type="button" class="region-pill ${isCur ? 'active' : ''} ${hasF && hitCnt > 0 ? 'has-hit' : ''}"
+      onclick="jumpBodyRegion('${r.z}')">
+      <span>${r.lbl}</span><span class="region-hit-dot">${hitCnt}</span>
+    </button>`;
+  }).join("");
+
+  // Atualiza destaque na mini-silhueta corporal (Zygote Minimap)
+  document.querySelectorAll(".bmap-part").forEach(el => el.classList.remove("active"));
+  (curRegion.bmap || []).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add("active");
+  });
+
+  // 2. Botões de Vista/Face (Ex: Dedos Palmar | Dedos Dorsal)
+  document.getElementById("zygote-face-btns").innerHTML = curRegion.pls.map(pk => {
+    const cnt = getPoints().filter(pt => (cmap[pt.code] || {}).plate === pk && (!hasF || filteredSet.has(pt.code))).length;
+    return `<button type="button" class="face-toggle-btn ${pk === activePlateId ? 'active' : ''}" onclick="selectPlate('${pk}')">
+      ${PLATE_SHORT_LABELS[pk] || pk} (${cnt})
+    </button>`;
+  }).join("");
+
+  // 3. Renderiza SVG Interativo no Palco ZygoteBody
+  const pl = plates[activePlateId] || { title: activePlateId, bg: "" };
+  const ptsInPlate = getPoints().filter(pt => (cmap[pt.code] || {}).plate === activePlateId);
+  const matchingInPlate = ptsInPlate.filter(pt => filteredSet.has(pt.code));
+
+  let dotsHtml = "";
+  ptsInPlate.forEach(pt => {
+    const ci = cmap[pt.code];
+    if (!ci) return;
+    const isMatch = filteredSet.has(pt.code);
+    const isPin = selectedPinCode === pt.code;
+    const isHi = isPin || (hasF && isMatch && !selectedPinCode);
+    ci.pts.forEach((xy, idx) => {
+      dotsHtml += `<circle class="svg-pt-hit" cx="${xy[0]}" cy="${xy[1]}" r="11.5" data-zygote-pt="${pt.code}"/>`;
+      dotsHtml += `<circle class="svg-pt-dot ${isHi ? 'svg-pt-active' : ''} ${hasF && !isMatch ? 'dimmed' : ''}"
+        cx="${xy[0]}" cy="${xy[1]}" r="${isPin ? 6.2 : (isHi ? 5.4 : 4.2)}"
+        fill="${isHi ? '#c21d08' : '#b83b28'}" stroke="#fff" stroke-width="${isPin ? 1.8 : 1.3}"
+        data-zygote-pt="${pt.code}"/>`;
+      if (idx === 0 && (!hasF || isMatch)) {
+        dotsHtml += `<text class="svg-pt-lbl" x="${xy[0]+6}" y="${xy[1]+3}" font-size="7.5" font-weight="800" fill="${isPin ? '#c21d08' : '#1e1915'}" pointer-events="none">${pt.code}</text>`;
+      }
+    });
+  });
+
+  document.getElementById("zygote-pz-inner").innerHTML =
+    `<svg viewBox="0 0 192 196" xmlns="http://www.w3.org/2000/svg" aria-label="${pl.title}">${pl.bg}${dotsHtml}</svg>`;
+
+  // 4. Inspetor de Pino Selecionado (Zygote Pin HUD)
+  const hud = document.getElementById("zygote-pin-inspector");
+  const pinPt = selectedPinCode ? getPoints().find(p => p.code === selectedPinCode) : null;
+  if (pinPt && (cmap[pinPt.code] || {}).plate === activePlateId) {
+    const elCls = getChannelElementClass(pinPt.channel);
+    hud.innerHTML = `
+      <div style="min-width:0;cursor:pointer;" onclick="openPointModal('${pinPt.code}')">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span class="dex-num">${pinPt.code}</span>
+          <b style="font-size:0.92rem;">${pinPt.py} (${pinPt.ideo})</b>
+          <span class="type-badge ${elCls}">${pinPt.channel}</span>
+        </div>
+        <div style="font-size:0.76rem;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+          ${pinPt.pt} • ${pinPt.ind}
+        </div>
+      </div>
+      <button type="button" class="util-btn" style="background:var(--accent);color:#fff;border-color:var(--accent);flex-shrink:0;" onclick="openPointModal('${pinPt.code}')">
+        Abrir Ficha →
+      </button>
+    `;
+    hud.classList.remove("hidden");
+  } else {
+    hud.classList.add("hidden");
+  }
+
+  // 5. Tabela Estilo PokemonDB dos Pontos desta Área
+  const listForArea = hasF ? matchingInPlate : ptsInPlate;
+  document.getElementById("area-table-title").textContent = `📍 ${pl.title} (${listForArea.length} pts)`;
+  document.getElementById("area-table-subtitle").textContent = hasF
+    ? `Exibindo ${listForArea.length} de ${ptsInPlate.length} pontos desta área que atendem aos filtros acima`
+    : `Toque num pino do corpo (pinça para dar zoom) ou clique na linha abaixo para abrir a ficha`;
+
+  document.getElementById("area-pokedb-table-box").innerHTML =
+    buildPokemonDbPointsTableHtml(listForArea, "Nenhum ponto desta prancha atende aos filtros selecionados acima.");
+
+  bindZygotePanZoom(activePlateId !== lastZoomPlateId);
+  lastZoomPlateId = activePlateId;
+}
+
+// ==================== 9. ABA 2: CATÁLOGO TUNGDEX COMPLETO (PONTOS, DÀO MǍ & SÍNDROMES) ====================
+function setDexMode(m) {
+  dexMode = m;
+  ["points","daoma","syndromes"].forEach(k => {
+    document.getElementById("dexmode-" + k).classList.toggle("active", k === m);
+  });
+  renderFullDexView();
+}
+
+function renderFullDexView() {
+  const pts = getBiFilteredPoints();
+  const ptSet = new Set(pts.map(p => p.code));
+  const hasF = hasActiveBiFilters();
+  const rawQ = BI_STATE.q;
+
+  const daomaList = getDaoma().filter(d => !hasF || d.codes.some(c => ptSet.has(c)));
+  const synList = getSyndromes().filter(s => !hasF || pts.some(pt => pointMatchesSyndrome(pt, s.sindrome)));
+
+  document.getElementById("dexcnt-pts").textContent = `(${pts.length})`;
+  document.getElementById("dexcnt-dm").textContent = `(${daomaList.length})`;
+  document.getElementById("dexcnt-syn").textContent = `(${synList.length})`;
+
+  const box = document.getElementById("full-pokedb-box");
+  const sortWrap = document.getElementById("dex-sort-wrap");
+  if (sortWrap) {
+    sortWrap.classList.toggle("hidden", dexMode !== "points");
+    const ss = document.getElementById("dex-sort-select"); if (ss) ss.value = dexSortCol;
+  }
+
+  if (dexMode === "points") {
+    box.innerHTML = buildPokemonDbPointsTableHtml(pts, "Nenhum dos 214 pontos corresponde simultaneamente a estes filtros.");
+    return;
+  }
+
+  if (dexMode === "daoma") {
+    if (!daomaList.length) {
+      box.innerHTML = `<div style="padding:26px;text-align:center;color:var(--muted);">Nenhum esquadrão Dǎo Mǎ encontrado neste filtro.</div>`;
+      return;
+    }
+    box.innerHTML = `
+      <table class="pokedb-table t-daoma">
+        <thead>
+          <tr>
+            <th>Esquadrão Dǎo Mǎ</th>
+            <th>Zona</th>
+            <th>Pontos</th>
+            <th class="col-hide-mob">Alvo Clínico</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${daomaList.map((d, idx) => {
+            const realIdx = getDaoma().indexOf(d);
+            return `
+              <tr onclick="openDaomaModal(${realIdx})">
+                <td>
+                  <div class="dex-name-main">🐎 ${highlightText(cleanClinicalText(d.nome), rawQ)}</div>
+                  <div class="dex-name-sub mob-prev">${highlightText(cleanClinicalText(d.alvo), rawQ)}</div>
+                </td>
+                <td><span class="dex-num">${d.zona}</span></td>
+                <td><div style="display:flex;flex-wrap:wrap;gap:4px;">${d.codes.map(c => `<span class="organ-tag">${c}</span>`).join("")}</div></td>
+                <td class="col-hide-mob">${highlightText(cleanClinicalText(d.alvo), rawQ)}</td>
+              </tr>`;
+          }).join("")}
+        </tbody>
+      </table>`;
+    return;
+  }
+
+  if (dexMode === "syndromes") {
+    box.innerHTML = `
+      <table class="pokedb-table t-syn">
+        <thead>
+          <tr>
+            <th>Síndrome Clássica (Biàn Zhèng)</th>
+            <th>Pontos-Chave</th>
+            <th class="col-hide-mob">Quadro &amp; Conduta</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${synList.map(s => {
+            const realIdx = getSyndromes().indexOf(s);
+            const matchingPts = pts.filter(pt => pointMatchesSyndrome(pt, s.sindrome));
+            return `
+              <tr onclick="openSyndromeModal(${realIdx})">
+                <td>
+                  <div class="dex-name-main">☯️ ${highlightText(s.sindrome, rawQ)}</div>
+                  <div class="dex-name-sub mob-prev">${s.mecanismo}</div>
+                </td>
+                <td><span class="dex-num">${matchingPts.length} pts</span></td>
+                <td class="col-hide-mob">
+                  <div class="dex-ind-preview"><b>Quadro:</b> ${s.mecanismo} — <b>Conduta:</b> ${s.conduta}</div>
+                </td>
+              </tr>`;
+          }).join("")}
+        </tbody>
+      </table>`;
+  }
+}
+
+// ==================== 10. ABA 3: PROTOCOLOS EM TABELA POKEMONDB -> CLICA E ABRE ====================
+function renderProtocolsTable() {
+  const allFiltered = getBiFilteredPathologies();
+  const cats = ["Todas", ...Array.from(new Set(allFiltered.map(p => p.cat)))];
+  if (!cats.includes(activeProtoCat)) activeProtoCat = "Todas";
+
+  const selCat = document.getElementById("sel-proto-cat");
+  selCat.innerHTML = cats.map(c => {
+    const cnt = c === "Todas" ? allFiltered.length : allFiltered.filter(p => p.cat === c).length;
+    return `<option value="${c}" ${c === activeProtoCat ? 'selected' : ''}>Especialidade: ${c} (${cnt})</option>`;
+  }).join("");
+
+  const list = allFiltered.filter(p => activeProtoCat === "Todas" || p.cat === activeProtoCat);
+  document.getElementById("protocnt-hdr").textContent = list.length;
+  const rawQ = BI_STATE.q;
+
+  const box = document.getElementById("protocols-pokedb-box");
+  if (!list.length) {
+    box.innerHTML = `<div style="padding:26px;text-align:center;color:var(--muted);">
+      Nenhuma patologia corresponde aos filtros selecionados.<br>
+      <button type="button" class="util-btn" style="margin-top:10px;" onclick="clearAllFilters()">✕ Limpar filtros</button>
+    </div>`;
+    return;
+  }
+
+  box.innerHTML = `
+    <table class="pokedb-table t-proto">
+      <thead>
+        <tr>
+          <th>Patologia / Queixa Clínica</th>
+          <th>Área</th>
+          <th>Linhas</th>
+          <th class="col-hide-mob">Diretriz &amp; Pontos Principais</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${list.map(p => {
+          const codes = [];
+          p.opcoes.forEach(op => (op.codes || []).forEach(c => { if (!codes.includes(c)) codes.push(c); }));
+          return `
+            <tr onclick="openProtocolModal('${p.id}')">
+              <td>
+                <div class="dex-name-main">🩺 ${highlightText(p.patologia, rawQ)}</div>
+                <div class="dex-ind-preview mob-prev" style="margin-top:2px;color:var(--muted);">${cleanClinicalText(p.resumo)}</div>
+              </td>
+              <td><span class="organ-tag">${p.cat}</span></td>
+              <td><span class="dex-num">${p.opcoes.length} linhas</span></td>
+              <td class="col-hide-mob">
+                <div class="dex-ind-preview">${cleanClinicalText(p.resumo)}</div>
+                <div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:3px;">
+                  ${codes.slice(0, 6).map(c => `<span class="organ-tag">${c}</span>`).join("")}
+                </div>
+              </td>
+            </tr>`;
+        }).join("")}
+      </tbody>
+    </table>`;
+}
+
+// ==================== 11. FICHAS COMPLETAS AO CLICAR (ESTILO POKÉDEX ENTRY CARD) ====================
+function openPointModal(code) {
+  const pt = getPoints().find(p => p.code === code);
+  if (!pt) return;
+  const elCls = getChannelElementClass(pt.channel);
+  const relatedProtos = getPathologies().filter(pr => pr.opcoes.some(o => (o.codes || []).concat(o.aux_codes || []).includes(code)));
+
+  document.getElementById("entry-modal-hdr").innerHTML = `
+    <div>
+      <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+        <span class="dex-num" style="font-size:0.9rem;">#${pt.code}</span>
+        <span style="font-size:1.12rem;font-weight:800;color:var(--text);">${pt.py} <span style="font-family:serif;">(${pt.ideo})</span></span>
+        <span class="type-badge ${elCls}">${pt.channel} • ${pt.bietong}</span>
+      </div>
+      <div style="font-size:0.82rem;font-weight:700;color:var(--muted);margin-top:3px;">${pt.pt} • Zona ${pt.zone}.00</div>
+    </div>
+    <button type="button" class="util-btn" onclick="closeEntryModal()">✕ Fechar</button>
+  `;
+
+  document.getElementById("entry-modal-body").innerHTML = `
+    <div class="dex-entry-grid">
+      <div style="background:#fffdf9;border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center;">
+        <div style="max-width:165px;margin:0 auto;">${renderAnatomySvg(pt.code)}</div>
+        <button type="button" class="util-btn" style="width:100%;justify-content:center;margin-top:8px;color:var(--accent);border-color:var(--accent);"
+          onclick="closeEntryModal(); openPlateForCode('${pt.code}')">
+          🧍 Ver no Corpo (Atlas)
+        </button>
+      </div>
+
+      <div>
+        <table class="dex-vitals-table">
+          <tr>
+            <th>Canal / Bié Tōng</th>
+            <td>
+              <span class="type-badge ${elCls}" onclick="closeEntryModal(); clearAllFilters(); toggleQuickChannelFilter('${pt.channel}')">
+                ${pt.channel} (${pt.bietong})
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th>Área de Reação</th>
+            <td>
+              <div style="display:flex;flex-wrap:wrap;gap:5px;">
+                ${pt.reaction.map(r => `<span class="organ-tag" onclick="closeEntryModal(); clearAllFilters(); toggleQuickOrganFilter('${r}')">🫁 ${r}</span>`).join("")}
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th>📍 Localização</th>
+            <td>${pt.loc}</td>
+          </tr>
+          <tr>
+            <th>🪡 Punção</th>
+            <td>${pt.manip}</td>
+          </tr>
+          <tr>
+            <th>🩺 Indicações</th>
+            <td><b>${pt.ind}</b></td>
+          </tr>
+          <tr>
+            <th>☯️ Mecanismo</th>
+            <td style="background:var(--row-alt);border-radius:8px;">${cleanClinicalText(pt.mech)}</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    ${relatedProtos.length ? `
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+      <div style="font-size:0.8rem;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:7px;">
+        🩺 Protocolos Clínicos que usam ${pt.code} (${relatedProtos.length}):
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        ${relatedProtos.map(rp => `<button type="button" class="util-btn" onclick="openProtocolModal('${rp.id}')">${rp.patologia} →</button>`).join("")}
+      </div>
+    </div>` : ""}
+  `;
+  document.getElementById("entry-modal").classList.remove("hidden");
+}
+
+function findReversePointsForPathology(patObj) {
+  const used = new Set();
+  patObj.opcoes.forEach(o => {
+    (o.codes || []).forEach(c => used.add(c));
+    (o.aux_codes || []).forEach(c => used.add(c));
+  });
+  const kw = norm(`${patObj.patologia} ${patObj.keywords || ""}`)
+    .split(/[^a-z0-9]+/)
+    .filter(w => w.length >= 4 && !["para","como","pelo","pela","doenca","sindrome","cronica","aguda","geral"].includes(w));
+  if (!kw.length) return [];
+  return getPoints().filter(pt => !used.has(pt.code) && kw.some(w => norm(pt.ind).includes(w)));
+}
+
+function openProtocolModal(protoId) {
+  const p = getPathologies().find(x => x.id === protoId);
+  if (!p) return;
+  const headerCodes = [];
+  p.opcoes.forEach(op => (op.codes || []).forEach(c => { if (!headerCodes.includes(c)) headerCodes.push(c); }));
+  const revPts = findReversePointsForPathology(p);
+
+  document.getElementById("entry-modal-hdr").innerHTML = `
+    <div>
+      <span class="organ-tag" style="color:var(--accent);border-color:#ebc9c2;background:var(--accent-soft);">${p.cat}</span>
+      <div style="font-size:1.12rem;font-weight:800;margin-top:3px;">🩺 ${p.patologia}</div>
+    </div>
+    <button type="button" class="util-btn" onclick="closeEntryModal()">✕ Fechar</button>
+  `;
+
+  document.getElementById("entry-modal-body").innerHTML = `
+    ${p.resumo ? `<div style="background:var(--card);padding:10px 12px;border-radius:10px;font-size:0.84rem;margin-bottom:10px;"><b>🧭 Diretriz Clínica:</b> ${cleanClinicalText(p.resumo)}</div>` : ""}
+    ${headerCodes.length ? `<div style="margin-bottom:12px;">${renderProtocolMapsStripHtml(headerCodes)}</div>` : ""}
+
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      ${p.opcoes.map((op, i) => {
+        const mainCodes = op.codes || [];
+        const mainSet = new Set(mainCodes);
+        const auxCodes = (op.aux_codes && op.aux_codes.length)
+          ? op.aux_codes.filter(c => !mainSet.has(c))
+          : extractTungCodesFromText(`${op.titulo} ${op.guia} ${op.conduta}`, mainSet);
+        const allLineCodes = mainCodes.concat(auxCodes);
+        return `
+        <div class="rx-card ${op.tipo === 'bleed' ? 'bleed' : (op.tipo === 'alt' ? 'alt' : '')}">
+          <div><span class="rx-tier">Linha ${i + 1} • ${cleanClinicalText(op.tier)}</span></div>
+          <div style="font-weight:800;font-size:0.95rem;">${cleanClinicalText(op.titulo)}</div>
+          ${mainCodes.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;">${mainCodes.map(chipPontoHtml).join("")}</div>` : ""}
+          ${allLineCodes.length ? renderProtocolMapsStripHtml(allLineCodes) : ""}
+          <div style="font-size:0.82rem;"><b>🧭 Guia / Sinergia:</b> ${cleanClinicalText(op.guia)}
+            ${auxCodes.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;">${auxCodes.map(chipPontoHtml).join("")}</div>` : ""}
+          </div>
+          <div style="font-size:0.79rem;color:var(--muted);border-top:1px dashed var(--border);padding-top:6px;">
+            <b>⚡ Conduta:</b> ${cleanClinicalText(op.conduta)}
+          </div>
+        </div>`;
+      }).join("")}
+    </div>
+
+    ${revPts.length ? `
+    <div style="margin-top:12px;background:var(--gold-soft);border:1px dashed #d8be84;border-radius:10px;padding:11px;">
+      <div style="font-weight:800;font-size:0.79rem;color:#7a540c;margin-bottom:6px;">🔎 Outros pontos do TungDex com indicação direta (${revPts.length}):</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;">${revPts.map(pt => chipPontoHtml(pt.code)).join("")}</div>
+    </div>` : ""}
+  `;
+  document.getElementById("entry-modal").classList.remove("hidden");
+}
+
+function openDaomaModal(idx) {
+  const d = getDaoma()[idx];
+  if (!d) return;
+  const mainSet = new Set(d.codes || []);
+  const extraCodes = extractTungCodesFromText(`${d.sinergia || ""} ${d.uso || ""}`, mainSet);
+
+  document.getElementById("entry-modal-hdr").innerHTML = `
+    <div>
+      <span class="dex-num">${d.zona}</span>
+      <div style="font-size:1.08rem;font-weight:800;margin-top:3px;">🐎 ${cleanClinicalText(d.nome)}</div>
+      <div style="font-size:0.8rem;color:var(--muted);font-weight:600;">${cleanClinicalText(d.alvo)}</div>
+    </div>
+    <button type="button" class="util-btn" onclick="closeEntryModal()">✕ Fechar</button>
+  `;
+
+  document.getElementById("entry-modal-body").innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">${d.codes.map(chipPontoHtml).join("")}</div>
+    <div style="margin-bottom:12px;">${renderProtocolMapsStripHtml(d.codes)}</div>
+    ${d.config ? `
+      <table class="dex-vitals-table">
+        <tr><th>📐 Geometria</th><td>${cleanClinicalText(d.config)}</td></tr>
+        <tr><th>1️⃣ Ordem</th><td>${cleanClinicalText(d.ordem)}</td></tr>
+        <tr><th>🪡 Profundidade</th><td>${cleanClinicalText(d.profundidade)}</td></tr>
+        <tr><th>⚖️ Lateralidade</th><td>${cleanClinicalText(d.lateralidade)}</td></tr>
+        <tr><th>☯️ Mecanismo</th><td>${cleanClinicalText(d.mecanismo)}</td></tr>
+        <tr><th>🧭 Sinergia</th><td>${cleanClinicalText(d.sinergia)}
+          ${extraCodes.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;">${extraCodes.map(chipPontoHtml).join("")}</div>` : ""}
+        </td></tr>
+      </table>
+    ` : `<div style="font-size:0.86rem;">${cleanClinicalText(d.uso)}</div>`}
+  `;
+  document.getElementById("entry-modal").classList.remove("hidden");
+}
+
+function openSyndromeModal(idx) {
+  const s = getSyndromes()[idx];
+  if (!s) return;
+  const pts = getPoints().filter(pt => pointMatchesSyndrome(pt, s.sindrome));
+
+  document.getElementById("entry-modal-hdr").innerHTML = `
+    <div>
+      <div style="font-size:1.06rem;font-weight:800;color:var(--accent);">☯️ ${s.sindrome}</div>
+    </div>
+    <button type="button" class="util-btn" onclick="closeEntryModal()">✕ Fechar</button>
+  `;
+  document.getElementById("entry-modal-body").innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:10px;font-size:0.86rem;">
+      <div><b>Quadro Clínico:</b><br>${s.mecanismo}</div>
+      <div style="background:var(--card);padding:10px 12px;border-radius:10px;"><b>Conduta Clássica:</b><br>${s.conduta}</div>
+      <div>
+        <b>Pontos de Mestre Tung para esta Síndrome (${pts.length}):</b>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;">${pts.map(p => chipPontoHtml(p.code)).join("")}</div>
+      </div>
+    </div>
+  `;
+  document.getElementById("entry-modal").classList.remove("hidden");
+}
+
+function openTheoryGuideModal() {
+  document.getElementById("entry-modal-hdr").innerHTML = `
+    <div style="font-size:1.05rem;font-weight:800;color:var(--accent);">📖 Guia Teórico — Pilares de Mestre Tung</div>
+    <button type="button" class="util-btn" onclick="closeEntryModal()">✕ Fechar</button>
+  `;
+  document.getElementById("entry-modal-body").innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:12px;font-size:0.84rem;">
+      <div class="rx-card">
+        <b>🧭 Conexões Zàng-Fǔ Bié Tōng (臟腑別通):</b>
+        <div><b>P ↔ B</b> (Tài Yīn / Tài Yáng) • <b>IG ↔ F</b> (Yáng Míng / Jué Yīn) • <b>E ↔ Pc</b> (Yáng Míng / Jué Yīn) • <b>Bp ↔ ID</b> (Tài Yīn / Tài Yáng) • <b>C ↔ VB</b> (Shào Yīn / Shào Yáng) • <b>R ↔ TA</b> (Shào Yīn / Shào Yáng).</div>
+      </div>
+      <div class="rx-card" style="border-left-color:var(--gold);">
+        <b>🧬 Correspondência Tecidual (Tǐ Yīng — 體應):</b>
+        ${TECH_OPTIONS.map(t => `<div>• ${t.tip}</div>`).join("")}
+      </div>
+      <div class="rx-card" style="border-left-color:var(--water);">
+        <b>🫁 Áreas de Reação (Shén Jīng / Fǎn Yìng Qū):</b>
+        <div>${FILTER_CONCEPT_TIPS.organ.corpo}</div>
+      </div>
+    </div>
+  `;
+  document.getElementById("entry-modal").classList.remove("hidden");
+}
+
+function openHuashanModal() {
+  document.getElementById("entry-modal-hdr").innerHTML = `
+    <div style="font-size:1.05rem;font-weight:800;color:var(--accent);">🏛️ Instituto Huashan de Artes Taoístas</div>
+    <button type="button" class="util-btn" onclick="closeEntryModal()">✕ Fechar</button>
+  `;
+  document.getElementById("entry-modal-body").innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:11px;font-size:0.87rem;">
+      <div style="background:var(--card);padding:13px;border-radius:12px;border:1px solid var(--border);">
+        <div style="font-weight:800;color:var(--accent);margin-bottom:5px;">TungDex &amp; Equilíbrio Studio (董氏奇穴)</div>
+        <div>📩 WhatsApp: <a href="https://wa.me/5511989442077" target="_blank" style="color:var(--accent);font-weight:700;">+55 11 98944-2077</a></div>
+        <div>✉️ E-mail: <a href="mailto:institutohuashan@gmail.com" style="color:var(--accent);font-weight:700;">institutohuashan@gmail.com</a></div>
+        <div style="margin-top:8px;">🎓 Formação completa: <a href="https://www.institutohuashan.com/" target="_blank" style="color:var(--accent);font-weight:700;">Curso de Acupuntura de Mestre Tung — Instituto Huashan →</a></div>
+      </div>
+      <div style="font-size:0.82rem;color:var(--muted);line-height:1.5;">
+        <b>Como usar:</b> Use a busca e os seletores estilo Pokédex no topo para filtrar instantaneamente sem janelas extras. Na aba <b>Explorar</b>, navegue pela silhueta corporal ou amplie o SVG com dois dedos; na aba <b>TungDex</b>, ordene e clique em qualquer linha para abrir a ficha completa.
+      </div>
+    </div>
+  `;
+  document.getElementById("entry-modal").classList.remove("hidden");
+}
+
+function closeEntryModal() {
+  document.getElementById("entry-modal").classList.add("hidden");
+}
+
+function cycleFontScale() {
+  const steps = [1, 1.08, 1.16];
+  const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--font-scale")) || 1;
+  let idx = steps.findIndex(s => Math.abs(s - cur) < 0.03) + 1;
+  if (idx >= steps.length || idx < 0) idx = 0;
+  document.documentElement.style.setProperty("--font-scale", steps[idx]);
+  document.getElementById("font-pct-lbl").textContent = Math.round(steps[idx] * 100) + "%";
+  const fm = document.getElementById("font-pct-lbl-m"); if (fm) fm.textContent = Math.round(steps[idx] * 100) + "%";
+}
+
+// ==================== 12. ABA 4: CALCULADORA DOS 5 SISTEMAS ====================
+function setBalanceMode(m) {
+  document.getElementById("balmode-5sis").classList.toggle("active", m === "5sis");
+  document.getElementById("balmode-global").classList.toggle("active", m === "global");
+  document.getElementById("box-5sis").classList.toggle("hidden", m !== "5sis");
+  document.getElementById("box-global").classList.toggle("hidden", m !== "global");
+}
+
+function setGlobalVisual(mode) {
+  globalVisualMode = mode;
+  document.getElementById("gvis-apk").classList.toggle("active", mode === "apk");
+  document.getElementById("gvis-svg").classList.toggle("active", mode === "svg");
+  renderGlobalMatrices();
+}
+
+function init5SisSelector() {
+  document.getElementById("ch-selector-grid").innerHTML = Object.values(CHANNELS).map(c => `
+    <button type="button" class="ch-btn" id="chbtn-${c.id}" onclick="toggleCh5Sis('${c.id}')">
+      <span class="type-badge type-${c.el}">${c.id} • ${c.nome}</span>
+      <span style="font-size:0.68rem;color:var(--muted);">${c.limb === "hand" ? "Mão" : "Pé"}</span>
+    </button>`).join("");
+  render5SisResults();
+}
+
+function toggleCh5Sis(id) {
+  const idx = sel5Sis.indexOf(id);
+  if (idx >= 0) sel5Sis.splice(idx, 1);
+  else if (sel5Sis.length < 6) sel5Sis.push(id);
+  Object.keys(CHANNELS).forEach(k => document.getElementById("chbtn-" + k).classList.toggle("sel", sel5Sis.includes(k)));
+  render5SisResults();
+}
+
+function clear5Sis() {
+  sel5Sis = [];
+  Object.keys(CHANNELS).forEach(k => document.getElementById("chbtn-" + k).classList.remove("sel"));
+  render5SisResults();
+}
+
+function filterDexByChannel(chId) {
+  BI_STATE.channels.clear();
+  BI_STATE.channels.add(chId);
+  dexMode = "points";
+  refreshEverything();
+  switchTab("dex");
+  setDexMode("points");
+}
+
+function render5SisResults() {
+  const out = document.getElementById("res-5sis-box");
+  if (!out) return;
+  if (!sel5Sis.length) {
+    out.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:16px;font-size:0.83rem;">Selecione acima os meridianos afetados para cruzar os 5 Sistemas.</div>`;
+    return;
+  }
+  const results = [];
+  Object.keys(CHANNELS).forEach(cand => {
+    const rels = [];
+    let ok = true;
+    for (const target of sel5Sis) {
+      const hits = [];
+      FIVE_SYSTEMS_MAP[target].forEach((c, idx) => { if (c === cand) hits.push(idx + 1); });
+      if (!hits.length) { ok = false; break; }
+      rels.push({ target, hits });
+    }
+    if (ok) results.push({ cand, rels });
+  });
+
+  if (!results.length) {
+    out.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--fire);font-weight:700;padding:16px;">Nenhum canal isolado equilibra todos juntos — use o modo Global (4 Membros).</div>`;
+    return;
+  }
+
+  out.innerHTML = results.map(r => {
+    const c = CHANNELS[r.cand];
+    const sysLines = r.rels.map(rl =>
+      `<div>• Equilibra <b>${CHANNELS[rl.target].nome}</b> via Sist. <b>${rl.hits.join(", ")}</b>${rl.hits.includes(2) ? ' <span class="organ-tag" style="color:var(--accent);">Bié Tōng</span>' : ""}</div>`
+    ).join("");
+    const chPts = getBiFilteredPoints().filter(pt => pt.channel === r.cand);
+    return `
+      <div class="rx-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="type-badge type-${c.el}" style="font-size:0.8rem;">${c.id} — ${c.nome}</span>
+          <button type="button" class="util-btn" style="height:28px;font-size:0.72rem;" onclick="filterDexByChannel('${c.id}')">Ver ${chPts.length} pts →</button>
+        </div>
+        <div style="font-size:0.81rem;">${sysLines}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;">${chPts.slice(0, 6).map(pt => chipPontoHtml(pt.code)).join("")}</div>
+      </div>`;
+  }).join("");
+}
+
+function svgPattern(type) {
+  const h = (type === "empe" || type === "square");
+  const v = (type === "deitado" || type === "square");
+  const x = (type === "empe" || type === "deitado");
+  return `
+    <svg viewBox="0 0 80 80" width="76" height="76">
+      <circle cx="40" cy="14" r="6" fill="none" stroke="#8c7b65" stroke-width="1.8"/>
+      <line x1="40" y1="20" x2="40" y2="48" stroke="#8c7b65" stroke-width="1.8"/>
+      <line x1="14" y1="26" x2="66" y2="26" stroke="#8c7b65" stroke-width="1.8"/>
+      <line x1="40" y1="48" x2="18" y2="70" stroke="#8c7b65" stroke-width="1.8"/>
+      <line x1="40" y1="48" x2="62" y2="70" stroke="#8c7b65" stroke-width="1.8"/>
+      ${h ? '<line x1="14" y1="18" x2="66" y2="18" stroke="#b8251e" stroke-width="3"/><line x1="14" y1="68" x2="66" y2="68" stroke="#b8251e" stroke-width="3"/>' : ''}
+      ${v ? '<line x1="14" y1="18" x2="14" y2="68" stroke="#b8251e" stroke-width="3"/><line x1="66" y1="18" x2="66" y2="68" stroke="#b8251e" stroke-width="3"/>' : ''}
+      ${x ? '<line x1="14" y1="18" x2="66" y2="68" stroke="#b8251e" stroke-width="3"/><line x1="66" y1="18" x2="14" y2="68" stroke="#b8251e" stroke-width="3"/>' : ''}
+    </svg>`;
+}
+
+function initGlobalSelects() {
+  const hands = `<option value="">Qualquer Mão</option>` + ["P","Pc","C","IG","TA","ID"].map(k => `<option value="${k}">${k} — ${CHANNELS[k].nome}</option>`).join("");
+  const feet = `<option value="">Qualquer Pé</option>` + ["Bp","F","R","E","VB","B"].map(k => `<option value="${k}">${k} — ${CHANNELS[k].nome}</option>`).join("");
+  document.getElementById("g-p1").innerHTML = hands;
+  document.getElementById("g-p2").innerHTML = hands;
+  document.getElementById("g-p3").innerHTML = feet;
+  document.getElementById("g-p4").innerHTML = feet;
+  renderGlobalMatrices();
+}
+
+function clearGlobal() {
+  ["g-p1","g-p2","g-p3","g-p4"].forEach(id => document.getElementById(id).value = "");
+  renderGlobalMatrices();
+}
+
+function renderGlobalMatrices() {
+  const v1 = document.getElementById("g-p1").value, v2 = document.getElementById("g-p2").value;
+  const v3 = document.getElementById("g-p3").value, v4 = document.getElementById("g-p4").value;
+  const filtered = GLOBAL_MATRICES.filter(m => (!v1 || m[0]===v1) && (!v2 || m[1]===v2) && (!v3 || m[2]===v3) && (!v4 || m[3]===v4));
+  const labelPat = { empe:"Ampulheta Horizontal (— + X)", deitado:"Ampulheta Vertical (| + X)", square:"Quadrado Fechado (□)" };
+
+  document.getElementById("res-global-box").innerHTML = filtered.map(m => {
+    const apkImgs = window.TUNG_APK_IMAGES || {};
+    const centerVisual = (globalVisualMode === "apk" && apkImgs[m[4]])
+      ? `<img src="${apkImgs[m[4]]}" alt="${labelPat[m[4]]}">`
+      : svgPattern(m[4]);
+    return `
+    <div class="rx-card">
+      <div style="text-align:center;font-size:0.73rem;font-weight:800;color:var(--muted);">${labelPat[m[4]]}</div>
+      <div class="matrix-box">
+        <div class="matrix-ch" onclick="filterDexByChannel('${m[0]}')"><span class="type-badge type-${CHANNELS[m[0]].el}">${m[0]}</span><br><small>${CHANNELS[m[0]].nome}</small></div>
+        <div class="matrix-center-img">${centerVisual}</div>
+        <div class="matrix-ch" onclick="filterDexByChannel('${m[1]}')"><span class="type-badge type-${CHANNELS[m[1]].el}">${m[1]}</span><br><small>${CHANNELS[m[1]].nome}</small></div>
+        <div class="matrix-ch" onclick="filterDexByChannel('${m[2]}')"><span class="type-badge type-${CHANNELS[m[2]].el}">${m[2]}</span><br><small>${CHANNELS[m[2]].nome}</small></div>
+        <div class="matrix-ch" onclick="filterDexByChannel('${m[3]}')"><span class="type-badge type-${CHANNELS[m[3]].el}">${m[3]}</span><br><small>${CHANNELS[m[3]].nome}</small></div>
+      </div>
+    </div>`;
+  }).join("") || `<div style="grid-column:1/-1;text-align:center;color:var(--fire);padding:16px;">Nenhuma matriz corresponde aos canais escolhidos.</div>`;
+}
+
+// ==================== 13. ENGINE PAN & PINCH-TO-ZOOM DO PALCO ZYGOTEBODY ====================
+let lastZoomPlateId = "";
+let zygotePzBound = false;
+const ZYGOTE_PZ = { scale: 1, tx: 0, ty: 0, minScale: 1, maxScale: 4.5 };
+
+function clampZygoteTransform() {
+  const vp = document.getElementById("zygote-viewport");
+  if (!vp) return;
+  const w = vp.clientWidth || 340, h = vp.clientHeight || 320;
+  if (ZYGOTE_PZ.scale <= 1.01) {
+    ZYGOTE_PZ.scale = 1; ZYGOTE_PZ.tx = 0; ZYGOTE_PZ.ty = 0;
+    return;
+  }
+  ZYGOTE_PZ.tx = Math.min(0, Math.max(w - w * ZYGOTE_PZ.scale, ZYGOTE_PZ.tx));
+  ZYGOTE_PZ.ty = Math.min(0, Math.max(h - h * ZYGOTE_PZ.scale, ZYGOTE_PZ.ty));
+}
+
+function applyZygoteTransform() {
+  const inner = document.getElementById("zygote-pz-inner");
+  const pct = document.getElementById("zygote-zoom-pct");
+  if (!inner) return;
+  clampZygoteTransform();
+  inner.style.transform = `translate(${ZYGOTE_PZ.tx.toFixed(1)}px, ${ZYGOTE_PZ.ty.toFixed(1)}px) scale(${ZYGOTE_PZ.scale.toFixed(3)})`;
+  if (pct) pct.textContent = Math.round(ZYGOTE_PZ.scale * 100) + "%";
+}
+
+function resetZygoteZoom() {
+  ZYGOTE_PZ.scale = 1; ZYGOTE_PZ.tx = 0; ZYGOTE_PZ.ty = 0;
+  applyZygoteTransform();
+}
+
+function zoomZygoteAt(newScale, cx, cy) {
+  const clamped = Math.min(ZYGOTE_PZ.maxScale, Math.max(ZYGOTE_PZ.minScale, newScale));
+  const ratio = clamped / ZYGOTE_PZ.scale;
+  ZYGOTE_PZ.tx = cx - (cx - ZYGOTE_PZ.tx) * ratio;
+  ZYGOTE_PZ.ty = cy - (cy - ZYGOTE_PZ.ty) * ratio;
+  ZYGOTE_PZ.scale = clamped;
+  applyZygoteTransform();
+}
+
+function stepZygoteZoom(delta) {
+  const vp = document.getElementById("zygote-viewport");
+  if (!vp) return;
+  zoomZygoteAt(ZYGOTE_PZ.scale + delta, vp.clientWidth / 2, vp.clientHeight / 2);
+}
+
+function bindZygotePanZoom(resetTransform) {
+  const vp = document.getElementById("zygote-viewport");
+  if (!vp) return;
+  if (resetTransform) {
+    ZYGOTE_PZ.scale = 1; ZYGOTE_PZ.tx = 0; ZYGOTE_PZ.ty = 0;
+  }
+  applyZygoteTransform();
+  if (zygotePzBound) return;
+  zygotePzBound = true;
+
+  let isDragging = false, moved = false;
+  let startX = 0, startY = 0, startTx = 0, startTy = 0;
+  let pinchDist = 0, pinchScale = 1, lastTap = 0, touchTarget = null;
+
+  vp.addEventListener("wheel", (e) => {
+    if (e.target.closest(".body-minimap-dock, .zygote-controls-dock")) return;
+    e.preventDefault();
+    const r = vp.getBoundingClientRect();
+    zoomZygoteAt(ZYGOTE_PZ.scale * (e.deltaY < 0 ? 1.18 : 0.85), e.clientX - r.left, e.clientY - r.top);
+  }, { passive: false });
+
+  vp.addEventListener("mousedown", (e) => {
+    if (e.button !== 0 || e.target.closest(".body-minimap-dock, .zygote-controls-dock")) return;
+    isDragging = true; moved = false;
+    startX = e.clientX; startY = e.clientY;
+    startTx = ZYGOTE_PZ.tx; startTy = ZYGOTE_PZ.ty;
+    if (ZYGOTE_PZ.scale > 1) vp.classList.add("panning");
+  });
+
+  vp.addEventListener("mousemove", (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - startX, dy = e.clientY - startY;
+    if (Math.hypot(dx, dy) > 4) moved = true;
+    if (ZYGOTE_PZ.scale > 1 && moved) {
+      ZYGOTE_PZ.tx = startTx + dx; ZYGOTE_PZ.ty = startTy + dy;
+      applyZygoteTransform();
+    }
+  });
+
+  vp.addEventListener("mouseup", (e) => {
+    if (!isDragging) return;
+    isDragging = false; vp.classList.remove("panning");
+    if (!moved) {
+      const ptEl = e.target.closest && e.target.closest("[data-zygote-pt]");
+      if (ptEl) onSvgDotTap(ptEl.dataset.zygotePt);
+    }
+  });
+  vp.addEventListener("mouseleave", () => { isDragging = false; vp.classList.remove("panning"); });
+
+  vp.addEventListener("touchstart", (e) => {
+    if (e.target.closest(".body-minimap-dock, .zygote-controls-dock")) return;
+    if (e.touches.length === 2) {
+      moved = true;
+      pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY) || 1;
+      pinchScale = ZYGOTE_PZ.scale;
+    } else if (e.touches.length === 1) {
+      moved = false;
+      touchTarget = document.elementFromPoint(e.touches[0].clientX, e.touches[0].clientY);
+      startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+      startTx = ZYGOTE_PZ.tx; startTy = ZYGOTE_PZ.ty;
+    }
+  }, { passive: true });
+
+  vp.addEventListener("touchmove", (e) => {
+    if (e.target.closest(".body-minimap-dock, .zygote-controls-dock")) return;
+    if (e.touches.length === 2) {
+      e.preventDefault();
+      const r = vp.getBoundingClientRect();
+      const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2 - r.left;
+      const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2 - r.top;
+      const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY) || 1;
+      zoomZygoteAt(pinchScale * (dist / pinchDist), midX, midY);
+      moved = true;
+    } else if (e.touches.length === 1) {
+      const dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+      if (Math.hypot(dx, dy) > 7) moved = true;
+      if (ZYGOTE_PZ.scale > 1 && moved) {
+        e.preventDefault();
+        ZYGOTE_PZ.tx = startTx + dx; ZYGOTE_PZ.ty = startTy + dy;
+        applyZygoteTransform();
+      }
+    }
+  }, { passive: false });
+
+  vp.addEventListener("touchend", (e) => {
+    if (e.touches.length > 0 || e.target.closest(".body-minimap-dock, .zygote-controls-dock")) return;
+    if (!moved) {
+      const ptEl = touchTarget && touchTarget.closest && touchTarget.closest("[data-zygote-pt]");
+      if (ptEl) {
+        e.preventDefault();
+        onSvgDotTap(ptEl.dataset.zygotePt);
+        return;
+      }
+      const now = Date.now();
+      if (now - lastTap < 280) {
+        const r = vp.getBoundingClientRect();
+        if (ZYGOTE_PZ.scale > 1.2) resetZygoteZoom();
+        else zoomZygoteAt(2.2, startX - r.left, startY - r.top);
+        lastTap = 0;
+      } else {
+        lastTap = now;
+      }
+    }
+  });
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && !["INPUT","TEXTAREA","SELECT"].includes((document.activeElement || {}).tagName)) {
+    e.preventDefault();
+    document.getElementById("dex-search").focus();
+  }
+  if (e.key === "Escape") closeEntryModal();
+});
+
+// ==================== 13. MOBILE UX: GAVETA DE FILTROS, MENU ⋯, DOCK QUE SE ESCONDE, VOLTAR (HISTORY), SESSÃO ====================
+const FILTER_MQ = window.matchMedia("(max-width: 959px)");
+const SEARCH_PLACEHOLDER_MOB = "Sintoma ou ponto…";
+const FS_LABELS = { "sel-pathology": "🩺 Patologia / sintoma", "sel-organ": "🫁 Reação (órgão)", "sel-channel": "🧭 Canal / Bié Tōng", "sel-zone": "📍 Zona anatômica", "sel-techsyn": "🧬 Tecido, técnica ou síndrome" };
+
+function placeFilterControls() {
+  const grid = document.querySelector(".pokedb-selects-grid");
+  const extra = document.getElementById("extra-selects-row");
+  const sheetBody = document.getElementById("filter-sheet-body");
+  const dockInner = document.querySelector(".filter-dock-inner");
+  const statusRow = document.getElementById("active-status-row");
+  if (!grid || !extra || !sheetBody || !dockInner || !statusRow) return;
+  Object.keys(FS_LABELS).forEach(id => {                       // rótulos (só aparecem dentro da gaveta)
+    const sel = document.getElementById(id);
+    if (sel && !sel.parentElement.querySelector(".fs-label")) {
+      const lb = document.createElement("label");
+      lb.className = "fs-label"; lb.htmlFor = id; lb.textContent = FS_LABELS[id];
+      sel.parentElement.insertBefore(lb, sel);
+    }
+  });
+  const inp = document.getElementById("dex-search");
+  if (inp && !inp.dataset.fullPh) inp.dataset.fullPh = inp.placeholder;   // guarda o texto original
+  if (FILTER_MQ.matches) {
+    sheetBody.appendChild(grid); sheetBody.appendChild(extra);
+    if (inp) inp.placeholder = SEARCH_PLACEHOLDER_MOB;
+  } else {
+    dockInner.insertBefore(grid, statusRow); dockInner.insertBefore(extra, statusRow);
+    if (inp) inp.placeholder = inp.dataset.fullPh || inp.placeholder;
+    closeFilterSheet(); closeMobMenu();
+  }
+}
+FILTER_MQ.addEventListener ? FILTER_MQ.addEventListener("change", placeFilterControls) : FILTER_MQ.addListener(placeFilterControls);
+
+function openFilterSheet() { document.getElementById("filter-sheet").classList.remove("hidden"); }
+function closeFilterSheet() { const el = document.getElementById("filter-sheet"); if (el) el.classList.add("hidden"); }
+
+function toggleMobMenu() {
+  const menu = document.getElementById("mob-menu"), bd = document.getElementById("mob-menu-backdrop"), btn = document.getElementById("mob-menu-btn");
+  const open = menu.classList.contains("hidden");
+  if (open) {
+    const r = btn.getBoundingClientRect();
+    menu.style.top = (r.bottom + 6) + "px";
+  }
+  menu.classList.toggle("hidden", !open); bd.classList.toggle("hidden", !open);
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+}
+function closeMobMenu() {
+  const m = document.getElementById("mob-menu"), b = document.getElementById("mob-menu-backdrop"), btn = document.getElementById("mob-menu-btn");
+  if (m) m.classList.add("hidden"); if (b) b.classList.add("hidden"); if (btn) btn.setAttribute("aria-expanded", "false");
+}
+
+function setDexSort(col) { dexSortCol = col; dexSortAsc = true; renderFullDexView(); }
+
+// ----- Dock de busca: esconde ao rolar para baixo, volta ao rolar para cima -----
+function dockReveal() { const d = document.querySelector(".pokedb-filter-dock"); if (d) d.classList.remove("dock-hidden"); }
+(function dockAutoHide() {
+  let lastY = window.scrollY, ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      const dock = document.querySelector(".pokedb-filter-dock");
+      const y = Math.max(0, window.scrollY), d = y - lastY;
+      const focused = document.activeElement && document.activeElement.id === "dex-search";
+      if (dock) {
+        if (!FILTER_MQ.matches || y < 120 || d < -6 || focused) dock.classList.remove("dock-hidden");
+        else if (d > 8) dock.classList.add("dock-hidden");
+      }
+      lastY = y; ticking = false;
+    });
+  }, { passive: true });
+})();
+
+// ----- Histórico: botão Voltar fecha gaveta/ficha e navega entre abas; aba na URL (#dex) -----
+let histOverlay = 0;   // 0 nenhuma | 1 gaveta/ficha aberta (entrada no histórico) | 2 fechando | 3 back() em andamento
+let histTab = "explore";
+const OVERLAY_IDS = ["entry-modal", "filter-sheet"];
+function tabFromHash() {
+  const h = (location.hash || "").replace("#", "");
+  return ["explore", "dex", "protocols", "balance"].includes(h) ? h : "";
+}
+function anyOverlayOpen() {
+  return OVERLAY_IDS.some(id => { const el = document.getElementById(id); return el && !el.classList.contains("hidden"); });
+}
+function onOverlayChange() {
+  if (anyOverlayOpen()) {
+    if (histOverlay === 0) { try { history.pushState({ tab: currentTab, overlay: true }, "", location.href); histOverlay = 1; } catch (e) {} }
+    else if (histOverlay === 2) histOverlay = 1;
+  } else if (histOverlay === 1) {
+    histOverlay = 2;
+    setTimeout(() => { if (histOverlay === 2) { histOverlay = 3; history.back(); } }, 0);
+  }
+}
+function navHistoryOnTab(tab, fromHistory) {
+  if (fromHistory) { histTab = tab; return; }
+  const st = { tab };
+  try {
+    if (histOverlay === 1 || histOverlay === 2) { histOverlay = 0; history.replaceState(st, "", "#" + tab); }   // aproveita a entrada da gaveta/ficha
+    else if (tab !== histTab) history.pushState(st, "", "#" + tab);
+  } catch (e) {}
+  histTab = tab;
+}
+function initHistory() {
+  const t = tabFromHash();
+  try { history.replaceState({ tab: t || "explore" }, "", t ? "#" + t : location.href); } catch (e) {}
+  histTab = t || "explore";
+  OVERLAY_IDS.forEach(id => { const el = document.getElementById(id); if (el) new MutationObserver(onOverlayChange).observe(el, { attributes: true, attributeFilter: ["class"] }); });
+  window.addEventListener("popstate", e => {
+    if (histOverlay === 3) { histOverlay = 0; return; }
+    if (histOverlay === 1 || histOverlay === 2) {               // Voltar com gaveta/ficha aberta: só fecha
+      histOverlay = 0;
+      OVERLAY_IDS.forEach(id => { const el = document.getElementById(id); if (el) el.classList.add("hidden"); });
+      return;
+    }
+    const target = (e.state && e.state.tab) || tabFromHash() || "explore";
+    histTab = target;
+    if (target !== currentTab) switchTab(target, true);
+  });
+  if (t && t !== currentTab) switchTab(t, true);
+}
+
+// ----- Sessão: filtros, modo do catálogo e ordenação sobrevivem a recarregar a página -----
+const SESSION_KEY = "tungdex_state_v1";
+function saveSessionState() {
+  try {
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+      q: BI_STATE.q, pathologies: [...BI_STATE.pathologies], organs: [...BI_STATE.organs], syndromes: [...BI_STATE.syndromes],
+      channels: [...BI_STATE.channels], zones: [...BI_STATE.zones], techs: [...BI_STATE.techs],
+      dexMode, dexSortCol, dexSortAsc
+    }));
+  } catch (e) {}
+}
+function restoreSessionState() {
+  try {
+    const raw = sessionStorage.getItem(SESSION_KEY); if (!raw) return;
+    const st = JSON.parse(raw);
+    BI_STATE.q = st.q || "";
+    ["pathologies", "organs", "syndromes", "channels", "zones", "techs"].forEach(k => { BI_STATE[k] = new Set(st[k] || []); });
+    if (["points", "daoma", "syndromes"].includes(st.dexMode)) dexMode = st.dexMode;
+    if (["auto", "code", "py", "channel", "zone"].includes(st.dexSortCol)) dexSortCol = st.dexSortCol;
+    dexSortAsc = st.dexSortAsc !== false;
+    const inp = document.getElementById("dex-search"); if (inp) inp.value = BI_STATE.q;
+    ["points", "daoma", "syndromes"].forEach(k => { const b = document.getElementById("dexmode-" + k); if (b) b.classList.toggle("active", k === dexMode); });
+  } catch (e) {}
+}
+window.addEventListener("pagehide", saveSessionState);
+
+window.addEventListener("DOMContentLoaded", () => {
+  if (!getPoints().length) {
+    document.getElementById("area-pokedb-table-box").innerHTML = `<div style="padding:20px;text-align:center;color:var(--fire);font-weight:700;">⚠️ Mantenha <code>tung_db.js</code> e <code>tung_svg_maps.js</code> na mesma pasta deste <code>index.html</code>.</div>`;
+  }
+  init5SisSelector();
+  initGlobalSelects();
+  placeFilterControls();
+  restoreSessionState();
+  renderPokemonDbFilterBar();
+  renderExploreView();
+  initHistory();
+  document.body.dataset.tab = currentTab;
+});
+</script>
+</body>
+</html>
